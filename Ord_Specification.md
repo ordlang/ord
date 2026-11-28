@@ -517,7 +517,7 @@ root
   - Other control and format characters, and whitespace other than space, are written `\uXXXX` in lowercase hex, as a surrogate pair above U+FFFF. So NBSP is `\u00a0`.
   - Everything else is written as is, `/` included.
 - **C32.** A label that is a block is written as its lines, each with the node's indent, not quoted. A label is a block when its first line is a fence with no backtick after it, its last line would end the block (C29), it has at least two lines, no line in between would end the block, and no line ends with `\r` (C1).
-- **C42.** A field line is its key, `::`, one space and its inline items (C43): `key:: value`. Without inline items it is `key::`. A field's nodes, and the fields its anonymous node holds, are its child lines (C13). A node with an empty label is written `""` (C26). Only a label that is empty and not quoted in the model is written `::`; a tool that creates a node with an empty label makes the label quoted, so `::` is left for the JSON mapping's `null` (J4, J11).
+- **C42.** A field line is its key, `::`, one space and its inline items (C43): `key:: value`. Without inline items it is `key::`. A field's nodes, and the fields its anonymous node holds, are its child lines (C13). A node with an empty label is written `""` (C26). Only a label that is empty and not quoted in the model is written `::`; a tool that creates a node with an empty label makes the label quoted, `""`, as the JSON mapping does (J11).
 - **C43.** Inline items are written in order, separated by `;` and a space: `a; b`.
 - **C44.** Root lines have no indent. In an edit, a new line copies the indent of a sibling next to it. Without one, it gets its parent's indent plus one step. A step is a tab, unless the file is indented only with spaces; then it is the most common difference in indent between a line and its parent. Writing a model and `fmt` indent with one tab per level.
 - **C45.** A new file uses `\n` line endings, ends with a line ending and has no BOM. An edit keeps the file's line ending, taken from its first line (`\n` if there is none), whether its last line has an ending, and any BOM. `fmt` edits every line (C41), so it keeps them too, and every line gets the file's line ending.
@@ -994,7 +994,7 @@ root
 ## 18. Value forms
 
 - **L21.** A text item, of a field or an inline field (L5), that is exactly one of the forms below, trailing spaces and tabs aside (C8), is a value of that form. Value forms are read only there: never in labels, keys or quoted text (L1). The text stays as written; a form is only how it reads. Every other value is of the fallback form `text` (L35).
-- **L22.** `number`: an optional `-`, then `0` or a digit from 1 to 9 followed by any digits, then optionally `.` and one or more digits. So `-12`, `0` and `9.5` are numbers, and `007`, `+46`, `1e3`, `1.`, `.5` and `1 000` are text. A year such as `2026` is a number.
+- **L22.** `number`: an optional `-`, then `0` or a digit from 1 to 9 followed by any digits, then optionally `.` and one or more digits, then optionally an exponent: `e` or `E`, an optional `+` or `-`, and one or more digits. This is JSON's number. So `-12`, `0`, `9.5`, `1e3` and `2.5E-7` are numbers, and `007`, `+46`, `1.`, `.5`, `1e` and `1 000` are text. A year such as `2026` is a number.
 - **L27.** `boolean`: `true` or `false`, in any letter case, so `True` and `FALSE` are booleans too. `yes` and `no` are text, and `1` and `0` are numbers.
 - **L23.** `date`: `YYYY-MM-DD`, a day that exists in the Gregorian calendar, e.g. `2026-10-15`.
 - **L24.** `datetime`: a date, then `T` or a space, then `HH:MM`, optionally followed by `:SS` and a fraction of a second after `.`, and optionally an offset: `Z`, or `+` or `-` followed by `HH:MM`. Hours run from 00 to 23, minutes and seconds from 00 to 59. Without an offset, the time is local. E.g. `2026-10-15T14:30`, `2026-10-15 14:30:05` and `2026-10-15T12:30Z`.
@@ -1003,8 +1003,8 @@ root
 - **L26.** Text with the digits and separators of a date, datetime, week or month, but a part out of range, is text, with a warning: `2026-02-30`, `2026-13-01`, `2026-W54`, `2026-10-15T24:00`.
 
 ```example labels L21 L22 L23 L24 L25 L26 L27 L35
-a:: -12; 0; 9.5; 2026
-b:: 007; +46; 1e3; 1.; .5
+a:: -12; 0; 9.5; 2026; 1e3; 2.5E-7
+b:: 007; +46; 1.; .5; 1e
 c:: 2026-10-15; 2026-W42; 2026-10
 d:: 2026-10-15T14:30; 2026-10-15 14:30:05.5+02:00; 2026-10-15T12:30Z
 e:: "2026-10-15"; 2026-02-30
@@ -1017,12 +1017,14 @@ root
     "0" number
     "9.5" number
     "2026" number
+    "1e3" number
+    "2.5E-7" number
   field "b"
     "007"
     "+46"
-    "1e3"
     "1."
     ".5"
+    "1e"
   field "c"
     "2026-10-15" date
     "2026-W42" week

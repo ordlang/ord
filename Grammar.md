@@ -102,6 +102,7 @@ md-target     = %x00-08 / %x0B-1F / %x21-28 / %x2A-10FFFF   ; not whitespace or 
 ; A value form is a whole text item (L21). Dates must exist (L23).
 
 number        = [ "-" ] ( "0" / %x31-39 *DIGIT ) [ "." 1*DIGIT ]
+                [ "e" [ "+" / "-" ] 1*DIGIT ]              ; e or E (L22)
 boolean       = "true" / "false"                             ; any letter case (L27)
 date          = year "-" month-num "-" day-num
 datetime      = date ( %s"T" / SP ) time [ offset ]
