@@ -119,6 +119,25 @@ A field value that is exactly one of these forms reads as that type. Labels are 
 
 Quote a value to keep it text: `"2026-10-15"`.
 
+## JSON
+
+Ord maps to JSON and back. What is under a node in Ord is under its label in JSON.
+
+| Ord | JSON |
+|---|---|
+| fields on the root | `{"client": "Acme", "hours": 6}` |
+| lines on the root | `["Call Anna", "Book room"]` |
+| a node with fields and lines | `{"Kickoff": [{"date": "2026-12-01"}, "Book room"]}` |
+| `tags:: a; b` | `"tags": ["a", "b"]` |
+| `address::` with `city:: Lund` under it | `"address": {"city": "Lund"}` |
+| a `rows::` line per record, its fields under it | `"rows": [{"a": 1}, {"a": 3}]` |
+| index fields `0::`, `1::`, for arrays nothing else holds | `["a", {"b": 2}]` |
+| `_json:: 5`, as a file's only line | `5` |
+
+- A node's array holds its fields first, as one object, then its child lines. A line is always a string. A field value that is a number or boolean is one in JSON, so quote it to keep it text: `code:: "6"`.
+- Writing Ord from JSON: a field's prose items, three words or more or ending with `.`, `!` or `?`, go on lines under the field; other items go inline. Write `[]` and `{}` as they are, and `null` as `key::`.
+- `"_ord": "fields"` or `"_ord": "node"` in JSON says how to read `{"x": [...]}` where it could be either. Tools add it only where needed; it is never an Ord field.
+
 ## Turning syntax off
 
 - `"…"` around a whole key, label or value makes it literal. JSON escapes apply inside: `\"`, `\\`, `\n`.

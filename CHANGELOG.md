@@ -62,6 +62,7 @@ The mapping is rewritten, so that the hierarchy between a node and its fields is
 
 ### LLM guide
 
+- brief.md: a JSON section, the shapes of the JSON mapping at a glance, with how to write Ord from JSON.
 - GUIDE.md: the JSON advice follows the new mapping: `{"Label": [...]}` for a node, records as a field line each, index fields for root arrays of records and nested arrays, prose items as lines. brief.md: `1e3` is a number.
 - The system types are written `+_type`, `+_tag`, `+_field` and `+_workspace`; the brief, the guide and the diagnostics list say a leading `_` is only for what is built in (M92).
 
