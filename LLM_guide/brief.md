@@ -110,7 +110,7 @@ A field value that is exactly one of these forms reads as that type. Labels are 
 
 | Form | Examples | Stays text |
 |---|---|---|
-| number | `1200`, `-12`, `9.5` | `007`, `+46`, `1e3`, `.5` |
+| number | `1200`, `-12`, `9.5`, `1e3` | `007`, `+46`, `.5` |
 | boolean | `true`, `False` | `yes`, `no` |
 | date | `2026-10-15` | `2026-02-30` (with a warning) |
 | datetime | `2026-10-15T14:30`, `2026-10-15 14:30`, `2026-10-15T12:30Z` | `2026-10-15T24:00` |
