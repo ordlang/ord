@@ -4,8 +4,9 @@ Version 0.7.0-draft, 2026-11-29. A companion spec to [Ord specification](Ord_Spe
 
 ## 1. Scope
 
-- **V1.** This spec maps CSV files to the Core data model (Spec, section 1) and back, directly, without JSON. A row is a node and a column is a field. Reading (section 3) is syntactic: columns such as `_types`, `_id` and `_parent` are fields, which the index reads as system fields (M11) as it reads them in text files. Writing (section 4) turns a model into rows, its hierarchy into `_parent` cells and its field children into path columns. Converting (section 5) writes a CSV file as a text file, with the hierarchy and label forms back in place.
+- **V1.** This spec maps CSV files to the Core data model (Spec, section 1) and back, directly, without JSON. A **CSV file** is a file whose name ends in `.csv` or `.tsv`, in any letter case. A row is a node and a column is a field. Reading (section 3) is syntactic: columns such as `_types`, `_id` and `_parent` are fields, which the index reads as system fields (M11) as it reads them in text files. Writing (section 4) turns a model into rows, its hierarchy into `_parent` cells and its field children into path columns. Converting (section 5) writes a CSV file as a text file, with the hierarchy and label forms back in place.
 - **V2.** A **CSV mapper** reads, writes and converts CSV as this spec says, and passes the tests with the `from-csv`, `to-csv` and `csv-to-ord` options (T4).
+- **V25.** A `.tsv` file is **TSV**: CSV as this spec reads and writes it, with a tab in place of `,` as its delimiter (V5) and nothing else changed. A cell that holds a tab, `"` or a line ending is written in `"` quotes, with each `"` doubled, and reads back as one cell (V15), as the macOS clipboard and spreadsheets write tab-separated text. TSV as IANA registers it (`text/tab-separated-values`), which has no quotes and no tabs or line endings in cells, reads the same, except a cell that starts with `"`, which is quoted here. So cells copied from a spreadsheet, as the macOS clipboard holds them, read as the table they were when saved as a `.tsv` file.
 
 ## 2. Settings
 
@@ -147,6 +148,24 @@ root
 ! V11.2 4:4
 ```
 
+```example from-csv V5 V25
+_label→note→tags
+Kickoff→"two→cells, ""quoted"""→a; b
+"Multi
+line"→x→
+.
+root
+  node "Kickoff"
+    field "note"
+      "two\tcells, \"quoted\""
+    field "tags"
+      "a"
+      "b"
+  node quoted "Multi\nline"
+    field "note"
+      "x"
+```
+
 ## 4. Writing CSV
 
 - **V12.** Any model can be written as CSV, except one where a field has a node item with child lines, such as `attendees::` with `Anna` under it and `role:: host` under that. A writer rejects that model.
@@ -157,7 +176,7 @@ root
 - **V24.** A field's field children (C13) are written as path columns (V18): each field under it is a column whose name is the field's key, `.` and its key, at any depth, so `address::` with `city:: Lund` under it gives the column `address.city`. Where a node has more than one field line with a key and one of them has field children, the field lines are numbered after the key, counting from 1: `lines.1.name`, `lines.2.name`, and `lines.1` for the first one's own items. In a column name, a `.` in a key is written `\.`, and a key after the first that is digits only gets `\` before it.
 - **V21.** The root's fields are written in every row, as if each node had them, after its `_id` (V13). A system field (M11) or reserved key (M92) of the root isn't, since every row would share an ID or a type: it is left out, with the warning `V21.1`. A root that has fields and no nodes is one row of its fields, without a `_label` column.
 - **V22.** A field `_label`, in any form other than the label itself, is left out, with the warning `V22.1`, since the label column holds the label.
-- **V15.** A cell that holds the delimiter, `"`, `\r` or `\n` is written in `"` quotes, with each `"` doubled; so a label that is a block is one cell over several lines. Every record ends with a line ending. A new file has `,` between cells, `\n` line endings and no BOM, except that an export for spreadsheets starts with a BOM, which they need to read UTF-8. An edit keeps the file's delimiter, line ending and BOM, as C45 says for text.
+- **V15.** A cell that holds the delimiter, `"`, `\r` or `\n` is written in `"` quotes, with each `"` doubled; so a label that is a block is one cell over several lines. Every record ends with a line ending. A new file has `,` between cells, a tab in a `.tsv` file, `\n` line endings and no BOM, except that an export for spreadsheets starts with a BOM, which they need to read UTF-8. An edit keeps the file's delimiter, line ending and BOM, as C45 says for text.
 
 ```example to-csv V13 V19 V20 V21
 client:: Acme
