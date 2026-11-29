@@ -129,6 +129,7 @@ The examples in the specs are tests. A script extracts them and runs them agains
   - `fmt` expects the input after `fmt` (C41), as Ord. With `labels`, the writer also follows Part 2 (L4).
   - `from-json` and `from-csv` read the input as JSON or CSV, as the companion specs say, and expect its dump.
   - `to-json` and `to-csv` expect the input written as JSON or CSV.
+  - `csv-to-ord` reads the input as CSV and expects it converted to Ord (CSV mapping V23).
 - **T5.** Every Ord input is also checked for stable writing (C33): `fmt` applied to the result of `fmt` changes nothing.
 - **T6.** Tests are numbered in the order they appear. The numbers change as tests are added; the rule IDs don't.
 - **T7.** A runner gives each input to the implementation on standard input and compares standard output with the expected output, byte for byte. JSON output is compared as JSON values instead, so the order of an object's members doesn't matter. The exit code isn't tested.

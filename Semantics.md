@@ -40,9 +40,9 @@ The Spec says how text becomes a tree of nodes and fields. This spec says what t
 ## 4. Ownership
 
 - **M13.** A graph node's owner is the node it is indented under (C9), or, for a node item, the node that has the field (C13). A file's root has no owner.
-- **M14.** In CSV, a `_parent` cell names the owner of the row, and a `_children` cell names the rows it owns, in order. Both hold references (section 6). Only a file's top-level node can be re-owned this way; a node that has an owner by indentation keeps it, with the warning `M14.1`. A `_parent` cell and a `_children` cell that give one node different owners is the warning `M14.2`; the first one read wins.
-- **M15.** Ownership never loops. Nodes in a `_parent` or `_children` loop get the error `M15` and have no owner.
-- **M16.** A node's `_children` are the nodes it owns: by indentation in file order, then by `_children` cells in the order written, then by `_parent` cells in file order.
+- **M14.** In CSV, a `_parent` cell names the owner of the row. It holds a reference (section 6). Only a file's top-level node can be re-owned this way; a node that has an owner by indentation keeps it, with the warning `M14.1`. `_children` is only what M16 says it is: a `_children` cell is the warning `M14.3`, and is ignored.
+- **M15.** Ownership never loops. Nodes in a `_parent` loop get the error `M15` and have no owner.
+- **M16.** A node's `_children` are the nodes it owns: by indentation in file order, then by `_parent` cells in file order.
 
 ## 5. Types and IDs
 
@@ -209,7 +209,7 @@ Journal nodes, where tools put things for a date, are ordinary nodes found by th
   	description:: The node's owner: the node it is indented under, or the node a CSV cell names.
   Children +_field
   	key:: _children
-  	description:: The nodes it owns, in order: by indentation, then by CSV cells.
+  	description:: The nodes it owns, in order: by indentation, then by CSV `_parent` cells.
   File +_field
   	key:: _file
   	description:: The path of the node's file, relative to the workspace folder; it can't be written.
@@ -219,7 +219,7 @@ Journal nodes, where tools put things for a date, are ordinary nodes found by th
   ```
 
 - **M88.** A node with the type `_workspace` (M53) in the workspace file (Spec F5) is the **workspace node**. Its `name` value is the workspace's **name**, which an editor shows for the workspace in place of its folder's name, as `Notes +_workspace` with `name:: Pontus's notes` under it. Its settings are those of `_workspace`: `name`, and `icon` and `description` (M52). Only the first one in the workspace file counts; a second one, and one in any other file, is the warning `M88.1` and names nothing. A workspace without one has no name, and an editor shows its folder's.
-- **M89.** **Workspace properties.** A `pinned files` or `pinned nodes` field line in the workspace file, at any depth, under a node or not, lists what an editor shows first, as pinned. Their values are written as child lines under the field line, one value each (C13), as in `pinned files::` with `notes/projects.ord` and `journal.ord` under it. A `pinned files` value is a file's path, relative to the workspace folder, with `/` between folders; a `pinned nodes` value is a reference (M21), as `[[^apollo]]` or `[[Project Apollo]]`. The values of every such field in the file count, in file order, and one given twice counts once. They are not settings: they configure nothing else, and the node they are written on keeps them as ordinary fields. A value that names no file or no node is left out, without a diagnostic. A value's node item is no query result (Queries and Views) and no suggestion for a reference or a mirror: it only says what is pinned. In any other file, `pinned files` and `pinned nodes` are ordinary fields.
+- **M89.** **Workspace properties.** A `pinned files` or `pinned nodes` field line in the workspace file, at any depth, under a node or not, lists what an editor shows first, as pinned. Their values are written as child lines under the field line, one value each (C13), as in `pinned files::` with `notes/projects.ord` and `journal.ord` under it. A `pinned files` value is a file's path, relative to the workspace folder, with `/` between folders; a `pinned nodes` value is a reference (M21), as `[[^apollo]]` or `[[Project Apollo]]`. The values of every such field in the file count, in file order, and one given twice counts once. They are not settings: they configure nothing else, and the node they are written on keeps them as ordinary fields. A value that names no file or no node is left out, without a diagnostic. A value's node item is no query result (Queries and Views) and no suggestion for a reference or a mirror: it only says what is pinned. In any other file, `pinned files` and `pinned nodes` are ordinary fields. A `csv` field line there holds the settings of the workspace's CSV files, their label column and delimiter ([CSV mapping](CSV_mapping.md) V16).
 
 ## 6. References
 
@@ -228,7 +228,7 @@ Journal nodes, where tools put things for a date, are ordinary nodes found by th
   - a plain text value of the `_link` field
   - a plain text value of the `_mirror` field, read as inside `[[` and `]]` (L10), and a mirror value (L31)
   - a plain text value of a reference field (M24), quoted or not in a field line, and unquoted in an inline field (L5)
-  - a `_parent` or `_children` cell (M14)
+  - a `_parent` cell (M14)
 - **M22.** A reference names a node by ID, by label, or both, as in L10. A plain text value that is a reference (M21), in a field line, an inline field or a cell, is read as inside `[[` and `]]`, as a `_mirror` value is: `follows:: Send proof^p1` names the node by ID and label, as `[[Send proof^p1]]` does, and `follows:: ^p1` by ID alone. `$node()` (M74) reads its text so too. It resolves:
   - by ID alone (`^x1`, or ID and label): the node with that ID. If none has it, the error `M22.1`. The label is never a fallback; when it no longer matches the node (M23), the warning `M22.2`.
   - by label alone (`"Anna Smith"`, or a quoted link): the node with that label, as in M23.
@@ -380,8 +380,8 @@ Codes, severities and positions work as in the Spec (C35 to C37). Positions are 
 | `M10` | error | A node has a second `_label`, `_id`, `_state` or `_mirror` value | the second value |
 | `M11.1` | error | A node writes a `_name` value | the value |
 | `M11.2` | error | A node writes a `_file` value | the value |
-| `M14.1` | warning | A `_parent` or `_children` cell names a node owned by indentation | the cell |
-| `M14.2` | warning | `_parent` and `_children` cells give a node different owners | the later cell |
+| `M14.1` | warning | A `_parent` cell names a node owned by indentation | the cell |
+| `M14.3` | warning | A CSV file has a `_children` cell | the cell |
 | `M15` | error | A node is in an ownership loop | the node |
 | `M17.1` | error | A type definition's `name` isn't a name, or a tag definition's isn't a tag | the value |
 | `M17.2` | error | A type or a tag is defined twice, or a system type in a file | the second `name` field |
