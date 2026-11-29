@@ -25,8 +25,9 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `M10` | A second `_label`, `_id`, `_state` or `_mirror` on one node | Remove one, e.g. a `_state::` line under a `[x]` node |
 | `M11.1` | A `_name` value written on a node | Remove it: `_name` is read from the label |
 | `M11.2` | A `_file` value written on a node | Remove it: `_file` is the path of the node's file |
-| `M14.1`, `M14.2` | A CSV `_parent`/`_children` cell names a node owned by indentation, or the two disagree | Point at a top-level node, or make the cells agree |
-| `M15` | An ownership loop through `_parent`/`_children` cells | Break the loop |
+| `M14.1` | A CSV `_parent` cell names a node owned by indentation | Point at a top-level node |
+| `M14.3` | A CSV `_children` cell, which is ignored | Put a `_parent` cell on each child row instead |
+| `M15` | An ownership loop through `_parent` cells | Break the loop |
 | `M17.1` | A type or tag definition's `name` isn't a name | Rename it |
 | `M17.2` | A type or tag defined twice, or a system type defined in a file | Merge the definitions, or remove the one for a system type |
 | `M17.3` | A `+_type` without a `name` | Add `name::` |
@@ -63,9 +64,13 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 
 | Code | Means |
 |---|---|
+| `V4.1` | The file isn't UTF-8 and was read as Windows-1252 |
 | `V5.1` to `V5.3` | A stray `"`, text after a quoted cell, or an unclosed quoted cell |
+| `V6.1` | A column name with spaces or tabs at its start or end |
 | `V11.1`, `V11.2` | A row with fewer or more cells than the header |
-| `V11.3`, `V11.4` | A second `_label` column, or a column without a name |
+| `V11.3`, `V11.4`, `V11.5` | A second `_label` column, a column without a name, or a name used twice |
+| `V16.1` | A CSV setting in the workspace file names a missing column or an unknown delimiter |
+| `V21.1`, `V22.1` | Writing CSV left out a system field on the root, or a `_label` field |
 
 ## Mistakes that give no diagnostic
 

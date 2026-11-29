@@ -2,9 +2,22 @@
 
 From 0.4.0-draft, the specs in this repository share one version: the [Ord specification](Ord_Specification.md), [Test format](Test_format.md), [Semantics](Semantics.md), [JSON mapping](JSON_mapping.md), [CSV mapping](CSV_mapping.md), the informative [Grammar](Grammar.md) and, from 0.6.0-draft, the informative [LLM guide](LLM_guide/GUIDE.md). Before that, each spec had its own version, listed under its name below.
 
-**Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16.
+**Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2.
 
 ## Unreleased
+
+### CSV mapping
+
+The mapping is reworked so that any model can be written, simple Ord is simple CSV, and CSV from spreadsheets reads as expected. It stays direct, not through JSON, which would read an array of rows as index fields and give cells types CSV doesn't have.
+
+- V9: an empty cell gives no field, where before it gave a field without items. A field without items is written as an empty cell, so it doesn't round-trip.
+- V8, V9, V10 retired: a label cell is read with Part 2, as a label line is, and is quoted only where a writer would quote it, so `Send draft +task` has a type. Other cells are read as a field line's value, with value triggers: links, mirror values, URLs and formulas, where before they were text.
+- V3, V16, new: without a `_label` column, the label column is the first one whose name doesn't start with `_`. A `csv::` field line in the workspace file sets each file's label column and delimiter; an editor writes its guesses there.
+- V5: the delimiter is `,`, `;` or tab, from the setting, a `.tsv` name or the header, and an edit keeps it. V4: a file that isn't UTF-8 is read as Windows-1252, with the warning `V4.1`. V15: an export for spreadsheets starts with a BOM.
+- V6: column names are trimmed, with the warning `V6.1`, and compared as written. V11: a cell after the last column is a field named by its position, and a repeated column name gives a field of its own, with the warning `V11.5`.
+- V18, V24, new: a column name with `.` is a path, so `address.city` is `city` under `address::`, and a number in it picks a field line: `lines.1.name`. `\.` is a dot in a key.
+- V12, V19, V20, V21, V22, new: a model doesn't have to be flat. Child nodes are rows with a `_parent` cell holding their owner's `_id`, and an owner without one gets `r` and its row number. A label's ID, types, state, end tags and inline fields are written in their columns. Root fields are written in every row, except system fields (`V21.1`), and a root with only fields is one row. Only a field's node items with lines under them are rejected. V14: a one-item list is written `a;`, and a field's node items as items of its cell.
+- V23, new: converting CSV to Ord puts a row under the row its `_parent` names, and writes `_state`, `_types`, `_tags` and `_id` back on the line: the built-in states `new`, `in-progress`, `waiting` and `done` as `[ ]`, `[-]`, `[?]` and `[x]`, then `+type`, `#tag` and `^id`. Test_format T4: the `csv-to-ord` option.
 
 ### JSON mapping
 
@@ -34,6 +47,7 @@ The mapping is rewritten, so that the hierarchy between a node and its fields is
 
 ### Semantics
 
+- M14, M15, M16, M21: hierarchy in CSV is `_parent` cells only. A `_children` cell is the warning `M14.3` and is ignored; `M14.2` is retired. M89: the `csv` field line in the workspace file holds CSV settings.
 - M11: `_json`, as a file's only line, is the JSON value the file is (JSON mapping J19), in place of what a node is in JSON. M39: an object in a formula's result is always fields, never a node (J26). M85: several objects in a one-time result are written as index fields, as M39 and its test say, where the text said `::` lines.
 - Section 9 is no longer a draft outline: tests in Appendix A cover M60 to M65. M65: a scope is `$query(text, under)` (M76), and a mirror owned in the scope puts its source in; a query has no scope terms of its own. A search node never matches a query. M64: text sorts compare digits as numbers. M72: a search node's `result` lines and its `footer` in the graph dump.
 - M94: tests with the `change` option give a workspace and a person's edit, and expect every file after the tools' edits (M19, M37, M51, M84, M85, M93). M70: graph and change tests see 2026-10-15T14:30 as now, or the date of `today:YYYY-MM-DD`. New tests cover the rest of section 8 (M37, M42, M43, M45, M56, M58, M75 to M81, M84, M85, M91, M93), which is no longer a draft. LLM guide: no change.
@@ -62,6 +76,7 @@ The mapping is rewritten, so that the hierarchy between a node and its fields is
 
 ### LLM guide
 
+- csv.md, GUIDE.md and diagnostics.md follow the CSV mapping and the `_parent`-only hierarchy.
 - brief.md: a JSON section, the shapes of the JSON mapping at a glance, with how to write Ord from JSON.
 - GUIDE.md: the JSON advice follows the new mapping: `{"Label": [...]}` for a node, records as a field line each, index fields for root arrays of records and nested arrays, prose items as lines. brief.md: `1e3` is a number.
 - The system types are written `+_type`, `+_tag`, `+_field` and `+_workspace`; the brief, the guide and the diagnostics list say a leading `_` is only for what is built in (M92).
