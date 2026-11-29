@@ -17,7 +17,7 @@ More detail, loaded when needed:
 
 ## What a workspace means
 
-- **Files (F1 to F5).** A folder with an `Ord.workspace` file is a workspace. In it, `.txt`, `.ord` and extensionless files are Ord, and `.csv` files are nodes, one row each. Name new files `.txt`. The workspace file usually holds the definitions, by convention only; a definition works in any file.
+- **Files (F1 to F5).** A folder with an `Ord.workspace` file is a workspace. In it, `.txt`, `.ord` and extensionless files are Ord, and `.csv` and `.tsv` files are nodes, one row each. Name new files `.txt`. The workspace file usually holds the definitions, by convention only; a definition works in any file.
 - **Type definitions (M17, M19, M53).** A `+_type` node with a `name` defines a type:
   ```
   Task +_type

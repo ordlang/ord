@@ -2,7 +2,7 @@
 
 Rules: [CSV mapping](../../CSV_mapping.md) (V1 to V24), Semantics M14 to M16.
 
-Inside a workspace, every `.csv` file is part of the graph: each row after the header is a node, and each column a field. Use CSV for many rows of the same shape (time logs, line items, contacts); use text files for prose and deep nesting.
+Inside a workspace, every `.csv` and `.tsv` file is part of the graph: each row after the header is a node, and each column a field. Use CSV for many rows of the same shape (time logs, line items, contacts); use text files for prose and deep nesting.
 
 ```
 _id,_types,_label,_parent,date,hours,_tags
@@ -12,7 +12,7 @@ l1,timelog,Design work,i42,2026-10-20,3.5,
 
 ## Reading
 
-- **Format.** UTF-8 (a file that isn't is read as Windows-1252, with a warning), RFC 4180 quoting (`"…"` with `""` for a quote). The first row is the header. The delimiter is `,`, `;` or tab, whichever the header uses most, or tab for `.tsv`; the workspace file can set it (V16).
+- **Format.** UTF-8 (a file that isn't is read as Windows-1252, with a warning), RFC 4180 quoting (`"…"` with `""` for a quote). The first row is the header. The delimiter is `,`, `;` or tab, whichever the header uses most, or tab for `.tsv`; the workspace file can set it (V16). A `.tsv` file is CSV with tabs between cells and the same quoting, as the macOS clipboard writes it (V25).
 - **Label column.** The `_label` column, or the column the workspace file names, or else the first column whose name doesn't start with `_` (V3). Its cell is read as a label line is: `Review +task #urgent` has a type and a tag, `[[Anna]]` is a link.
 - **Settings** live in `Ord.workspace`, and an editor writes its guesses there:
   ```
