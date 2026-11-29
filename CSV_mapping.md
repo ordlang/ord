@@ -151,7 +151,7 @@ root
 
 - **V12.** Any model can be written as CSV, except one where a field has a node item with child lines, such as `attendees::` with `Anna` under it and `role:: host` under that. A writer rejects that model.
 - **V19.** Each node is a row, in file order, a node's row before the rows of the nodes under it, and the root has no row (V21). A node under another node gets a `_parent` cell with that node's ID. A node with nodes under it and no ID gets one, written in its `_id` cell: `r` and its row's number, counting the rows after the header from 1, such as `r2`, or, when that is taken in the model, that and `-` and the smallest number from 2 that makes it unique. A mirror (L30) is a row like any other, with its label, so `@ Anna` reads back as a mirror (V8).
-- **V20.** A node's label is written without the forms that Part 2 reads from it into these fields (L19), which go in its cells as those fields' items: its ID (`^s1`) in `_id`, its types (`+task`) in `_types`, its state (`[x]`, `[ ]`) in `_state`, as `done` or `new` or its name, the tags at the end of its name (M11) in `_tags`, and its inline fields (L5), `[#Ord notes]` included (L29), in columns of their keys. Runs of spaces and tabs left where a form was are made one space, and none are left at the label's start and end. The other forms stay in the label: links, URLs, mirrors, formulas, and tags elsewhere in it, such as `#budget` in `Call #budget soon`.
+- **V20.** A node's label is written without the forms that Part 2 reads from it into these fields (L19), which go in its cells as those fields' items: its ID (`^s1`) in `_id`, its types (`+task`) in `_types`, its state (`[ ]`, `[-]`, `[?]`, `[x]` or a custom marker) in `_state`, as the state it reads as (L11): `new`, `in-progress`, `waiting`, `done`, or the marker, the tags at the end of its name (M11) in `_tags`, and its inline fields (L5), `[#Ord notes]` included (L29), in columns of their keys. Runs of spaces and tabs left where a form was are made one space, and none are left at the label's start and end. The other forms stay in the label: links, URLs, mirrors, formulas, and tags elsewhere in it, such as `#budget` in `Call #budget soon`.
 - **V13.** The header has a `_label` column first, when any node has a label that isn't empty after V20, and then each column the rows have, in the order it first appears, going through the rows in order and each row's columns in this order: `_id`, the root's fields (V21), the fields from the label in the order written, the node's fields in order, and `_parent`. A writer that rewrites a file of the workspace whose label column is set (V16) writes that column's name in place of `_label`.
 - **V14.** A node's label is written as it is after V20, without Ord quotes. A field's cell is its items, written as in a field line (C43), separated by `;` and a space: its text items, quoted with `"` where C26 says, and its node items, which have no child lines (V12), each as a text item of its label. A list with one item gets `;` after it (C16), so `tags:: design;` gives `design;`, and a list without items gives `;`. Fields with the same key on one node share a cell, their items in order, unless they have field children (V24). A key the node doesn't have, and a field without items that isn't a list, give an empty cell, which reads back as no field (V9). A formula is written as written, so it reads back as a formula; a tool may offer an export with each formula's result in its place, as text (M39), for spreadsheets, which read a cell that starts with `=` as a formula of their own.
 - **V24.** A field's field children (C13) are written as path columns (V18): each field under it is a column whose name is the field's key, `.` and its key, at any depth, so `address::` with `city:: Lund` under it gives the column `address.city`. Where a node has more than one field line with a key and one of them has field children, the field lines are numbered after the key, counting from 1: `lines.1.name`, `lines.2.name`, and `lines.1` for the first one's own items. In a column name, a `.` in a key is written `\.`, and a key after the first that is digits only gets `\` before it.
@@ -211,19 +211,23 @@ Anna,anna@x.se
 
 - **V23.** A tool that converts a CSV file to a text file writes the model that section 3 reads (Spec, section 10), with these changes:
   - A row whose `_parent` cell has one item, the `_id` of one other row of the file, is written under that row, after its field lines and the rows written under it before, and its `_parent` field is left out. Rows in a loop of such cells (M15), and rows whose `_parent` names anything else, stay where they are and keep the field.
-  - The fields that V20 writes from the label are written back in it, and left out as fields: a `_state` of `done` or `new` as `[x]` or `[ ]` at its start, after any list marker (L16); `_types` items that are names (L3) as `+type`; `_tags` items as `#tag`, or `[#tag]` when they aren't names (L29); and an `_id` that is a name as `^id`, in that order, after the label, each with a space before it. Inline fields come back as field lines.
+  - The fields that V20 writes from the label are written back in it, and left out as fields: a `_state` that is a built-in state (M26) as its marker at its start, after any list marker (L16): `new` as `[ ]`, `in-progress` as `[-]`, `waiting` as `[?]` and `done` as `[x]`; `_types` items that are names (L3) as `+type`; `_tags` items as `#tag`, or `[#tag]` when they aren't names (L29); and an `_id` that is a name as `^id`, in that order, after the label, each with a space before it. Inline fields come back as field lines.
 
 ```example csv-to-ord V23
 _id,_label,_state,_types,_tags,_parent,due
 acme,Acme,,,,,
 r2,Planning,done,task,urgent,acme,
 ,Book room,,,,r2,2026-12-01
+,Draft,in-progress,,,,
+,Reply,waiting,,,,
 ,Lone,,,,elsewhere,
 .
 Acme ^acme
 →[x] Planning +task #urgent ^r2
 →→Book room
 →→→due:: 2026-12-01
+[-] Draft
+[?] Reply
 Lone
 →_parent:: elsewhere
 ```
@@ -236,6 +240,7 @@ Lone
 | `tags:: a; b`, or `a` and `b` as lines under `tags::` | the cell `a; b` |
 | `tags:: a;` | the cell `a;` |
 | `Send draft +task #urgent [x] ^s1` | `_label` `Send draft`, and `_types`, `_tags`, `_state` and `_id` cells |
+| `[ ]`, `[-]`, `[?]`, `[x]` | `_state` `new`, `in-progress`, `waiting`, `done` |
 | a node under another node | a row with a `_parent` cell holding the other's `_id` |
 | `address::` with `city:: Lund` under it | the column `address.city` |
 | a field line per record, `lines::` with fields under it, twice | the columns `lines.1.name`, `lines.2.name` |

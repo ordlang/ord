@@ -17,7 +17,7 @@ The mapping is reworked so that any model can be written, simple Ord is simple C
 - V6: column names are trimmed, with the warning `V6.1`, and compared as written. V11: a cell after the last column is a field named by its position, and a repeated column name gives a field of its own, with the warning `V11.5`.
 - V18, V24, new: a column name with `.` is a path, so `address.city` is `city` under `address::`, and a number in it picks a field line: `lines.1.name`. `\.` is a dot in a key.
 - V12, V19, V20, V21, V22, new: a model doesn't have to be flat. Child nodes are rows with a `_parent` cell holding their owner's `_id`, and an owner without one gets `r` and its row number. A label's ID, types, state, end tags and inline fields are written in their columns. Root fields are written in every row, except system fields (`V21.1`), and a root with only fields is one row. Only a field's node items with lines under them are rejected. V14: a one-item list is written `a;`, and a field's node items as items of its cell.
-- V23, new: converting CSV to Ord puts a row under the row its `_parent` names, and writes `_state`, `_types`, `_tags` and `_id` back on the line as `[x]`, `+type`, `#tag` and `^id`. Test_format T4: the `csv-to-ord` option.
+- V23, new: converting CSV to Ord puts a row under the row its `_parent` names, and writes `_state`, `_types`, `_tags` and `_id` back on the line: the built-in states `new`, `in-progress`, `waiting` and `done` as `[ ]`, `[-]`, `[?]` and `[x]`, then `+type`, `#tag` and `^id`. Test_format T4: the `csv-to-ord` option.
 
 ### JSON mapping
 
