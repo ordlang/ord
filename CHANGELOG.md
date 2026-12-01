@@ -72,6 +72,7 @@ The mapping is rewritten, so that the hierarchy between a node and its fields is
 - M61: a field term with no value, `[key::]`, is the formula `=($exists(key))`: the nodes that have the field.
 - M89: a workspace property's values, the node items under `pinned files::`, `pinned nodes::` and `pinned searches::` in the workspace file, are no query results and no suggestions for a reference or a mirror.
 - M91: `$ancestors(node?)` gives a node's ancestors, the nearest first, its file's root last, without mirrors; M42 lists it. As a field's `value`, a one-time formula over it lets a field start with a value from the node's ancestors: `project:: ~($ancestors()["project" in _types][0])`.
+- M23: a link in a label is its text in the node's name, `See [[Anna^a1]] now` named `See Anna now`, so a link can name a node whose label has a link: `[[See Anna now]]`. Before, such a node could only be linked by its ID, since its name held `]]`.
 - M85: in a field, a one-time formula whose result is empty, nothing, text of only spaces or a list of only such, is written as nothing, leaving the field without that item, as `x:: ~(missing ?: "")` becomes `x::`. Before, it stayed with an error, and `""` was written as `""`. In a label it still stays, with the error.
 - M85: a node in a field's one-time result is written as a reference to it, by its name, or `Label^id` when the name alone doesn't name it, given an ID when it has none.
 - M56: `initialize` is not a setting. It was added in this version and is replaced by `$ancestors()` in `value`, so `M91.1` is gone too.
