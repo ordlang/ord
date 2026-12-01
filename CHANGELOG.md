@@ -2,11 +2,18 @@
 
 From 0.4.0-draft, the specs in this repository share one version: the [Ord specification](Ord_Specification.md), [Test format](Test_format.md), [Semantics](Semantics.md), [JSON mapping](JSON_mapping.md), [CSV mapping](CSV_mapping.md), the informative [Grammar](Grammar.md) and, from 0.6.0-draft, the informative [LLM guide](LLM_guide/GUIDE.md). Before that, each spec had its own version, listed under its name below.
 
-**Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2.
+**Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2, M88.1.
 
 ## Unreleased
 
+### Semantics
+
+- M53, M88: `_workspace` is no longer a system type. The workspace's name, icon and description are field lines under a `workspace::` field line in the workspace file, as the journal's are under `journal::`: `workspace::` with `name:: Pontus's notes` under it. Only the first counts. `+_workspace` is now the error `M92`. The warning `M88.1` is retired.
+- M89: `pinned searches::` is a workspace property, as `pinned files::` and `pinned nodes::` are: its values are queries, as written after `?` in a search.
+
 ### LLM guide
+
+- GUIDE.md, brief.md and diagnostics.md: the workspace's name is under `workspace::`, not on a `+_workspace` node; `+_workspace` is gone from the system types, and `M88.1` from the diagnostics.
 
 - GUIDE.md and diagnostics.md no longer call `=$sum(x)` text: since 0.7, an expression without spaces is a formula without parentheses (L12). diagnostics.md lists what is still text: `=>`, `==`, `= 4`, and an expression with spaces outside parentheses.
 - GUIDE.md: the gotchas for the system types and `+search` are marked (0.8), not (Unreleased).

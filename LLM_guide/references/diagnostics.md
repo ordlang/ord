@@ -57,7 +57,6 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `M87.1` | A node writes a field its type calculates | Remove the line: the value is calculated |
 | `M87.2` | A calculated field's definition has a nested field, or a definition has a formula alone on a child line | Write the formula on the key's line; drop the nested field |
 | `M85.1` | A field definition's `value` is `auto expr` | Write `~(expr)` |
-| `M88.1` | A second `+_workspace` node, or one outside the workspace file | Keep one, in `Ord.workspace` |
 | `M92` | A name or key of your own that starts with `_`, as `_due::`, `+_task`, `#_x` or `^_x` | Drop the `_`: it is only for system fields and system types |
 
 ## CSV (CSV mapping)
