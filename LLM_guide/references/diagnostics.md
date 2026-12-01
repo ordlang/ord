@@ -79,7 +79,7 @@ These read fine but mean something else. Check for them yourself; the Gotchas in
 - `due: 2026-10-10` (one colon) is a node, not a field.
 - `Call note:: two words` makes the whole line a field with the key `Call note`. Write `Call` with `note:: two words` on a field line under it.
 - `Use std::vector` in prose is a field line; write ``Use `std::vector` ``.
-- `=$sum(x)` is text; write `=($sum(x))`.
+- `=>`, `==` and `= 4` are text, and so is `=price * qty`, where the formula ends at the first space: write `=(price * qty)`.
 - `@anna` in a label is text.
 - `+urgent` makes a type; a tag is `#urgent`.
 - `state:: done` is an ordinary field, not the node's state; write `[x]` or `_state:: done`.
