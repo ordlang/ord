@@ -4,7 +4,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 **Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2.
 
-## Unreleased
+## 0.8.0-draft (2026-12-01)
 
 ### CSV mapping
 
