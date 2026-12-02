@@ -8,11 +8,14 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Semantics
 
+- M95, new: built-in IDs. `^_index`, `^_workspace`, `^_built-in`, `^_settings`, `^_problems` and `^_unresolved` name built-in nodes the tool makes from the workspace: a mirror of one, `@ ^_index`, shows them, virtual and read-only. `^_today` is today's journal node. A reference to one resolves without a diagnostic; written on a node, one is `M92`.
+
 - M53, M88: `_workspace` is no longer a system type. The workspace's name, icon and description are field lines under a `workspace::` field line in the workspace file, as the journal's are under `journal::`: `workspace::` with `name:: Pontus's notes` under it. Only the first counts. `+_workspace` is now the error `M92`. The warning `M88.1` is retired.
 - M89: `pinned searches::` is a workspace property, as `pinned files::` and `pinned nodes::` are: its values are queries, as written after `?` in a search.
 
 ### LLM guide
 
+- GUIDE.md: built-in IDs (M95).
 - GUIDE.md, brief.md and diagnostics.md: the workspace's name is under `workspace::`, not on a `+_workspace` node; `+_workspace` is gone from the system types, and `M88.1` from the diagnostics.
 
 - GUIDE.md and diagnostics.md no longer call `=$sum(x)` text: since 0.7, an expression without spaces is a formula without parentheses (L12). diagnostics.md lists what is still text: `=>`, `==`, `= 4`, and an expression with spaces outside parentheses.
