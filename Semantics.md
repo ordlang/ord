@@ -89,7 +89,7 @@ Journal nodes, where tools put things for a date, are ordinary nodes found by th
 ## 5a. System types and fields
 
 - **M92.** **Reserved names.** What this spec builds in is named with a leading `_`: the system fields (M11) and the system types (M53), other than `search`. A name (L3) or key that starts with `_` is **reserved** for them, wherever it is written, and one that names nothing built in is the error `M92`: a field's key, as `_due::` or `[_due:: …]`, a type, as `+_task`, a tag or any part of a nested tag, as `#_draft`, an ID, as `^_x1`, a custom state (M27), a type or tag definition's `name` and a field definition node's `key`. The form is read as written, with the error. Defining a built-in name again is an error of its own: a system type is `M17.2` and a system field `M55.2`. Later versions of this spec may build in more names that start with `_`, so a workspace never uses them for its own.
-- **M53.** `_type`, `_tag`, `_field`, `_workspace` and `search` are **system types**, built into every workspace. This spec defines them, as if these definitions were in the workspace file, and a file that defines one of them is the error `M17.2`. Their color is `white`, so editors show them apart from a workspace's own types. Their settings are local field definitions (M36), and are settings only on their own nodes: on any other node, `name::`, `key::`, `color::` and the others are ordinary fields, and a node that has them without the system type defines nothing. The system field definitions (M11) are built in the same way.
+- **M53.** `_type`, `_tag`, `_field` and `search` are **system types**, built into every workspace. This spec defines them, as if these definitions were in the workspace file, and a file that defines one of them is the error `M17.2`. Their color is `white`, so editors show them apart from a workspace's own types. Their settings are local field definitions (M36), and are settings only on their own nodes: on any other node, `name::`, `key::`, `color::` and the others are ordinary fields, and a node that has them without the system type defines nothing. The system field definitions (M11) are built in the same way.
 
   ```
   Type definition +_type
@@ -140,16 +140,6 @@ Journal nodes, where tools put things for a date, are ordinary nodes found by th
   		tags::
   			options:: true; false
   			description:: Whether the field's options can be written as tags.
-  		icon::
-  			description:: An emoji shown with it.
-  		description::
-  			description:: Text about it.
-  Workspace +_type
-  	name:: _workspace
-  	color:: white
-  	fields::
-  		name::
-  			description:: The workspace's name.
   		icon::
   			description:: An emoji shown with it.
   		description::
@@ -218,8 +208,8 @@ Journal nodes, where tools put things for a date, are ordinary nodes found by th
   	description:: As a file's only line, the JSON value the file is in the JSON mapping (J19); nothing else reads it.
   ```
 
-- **M88.** A node with the type `_workspace` (M53) in the workspace file (Spec F5) is the **workspace node**. Its `name` value is the workspace's **name**, which an editor shows for the workspace in place of its folder's name, as `Notes +_workspace` with `name:: Pontus's notes` under it. Its settings are those of `_workspace`: `name`, and `icon` and `description` (M52). Only the first one in the workspace file counts; a second one, and one in any other file, is the warning `M88.1` and names nothing. A workspace without one has no name, and an editor shows its folder's.
-- **M89.** **Workspace properties.** A `pinned files` or `pinned nodes` field line in the workspace file, at any depth, under a node or not, lists what an editor shows first, as pinned. Their values are written as child lines under the field line, one value each (C13), as in `pinned files::` with `notes/projects.ord` and `journal.ord` under it. A `pinned files` value is a file's path, relative to the workspace folder, with `/` between folders; a `pinned nodes` value is a reference (M21), as `[[^apollo]]` or `[[Project Apollo]]`. The values of every such field in the file count, in file order, and one given twice counts once. They are not settings: they configure nothing else, and the node they are written on keeps them as ordinary fields. A value that names no file or no node is left out, without a diagnostic. A value's node item is no query result (Queries and Views) and no suggestion for a reference or a mirror: it only says what is pinned. In any other file, `pinned files` and `pinned nodes` are ordinary fields. A `csv` field line there holds the settings of the workspace's CSV files, their label column and delimiter ([CSV mapping](CSV_mapping.md) V16).
+- **M88.** **The workspace's name.** A `workspace` field line in the workspace file (Spec F5), at any depth, under a node or not, holds the workspace's own settings as field lines under it: `name`, the workspace's **name**, which an editor shows for the workspace in place of its folder's name; `icon`, an emoji; and `description`, text about it. `icon` and `description` are informative, as in M52. As in `workspace::` with `name:: Pontus's notes` and `icon:: 📒` under it. Only the first `workspace` field line in the file counts. A workspace without a name has none, and an editor shows its folder's. In any other file, `workspace` is an ordinary field. `_workspace` is no system type (before 0.9.0-draft it was, and a node with it named the workspace), so `+_workspace` is the error `M92`.
+- **M89.** **Workspace properties.** A `pinned files`, `pinned nodes` or `pinned searches` field line in the workspace file, at any depth, under a node or not, lists what an editor shows first, as pinned. Their values are written as child lines under the field line, one value each (C13), as in `pinned files::` with `notes/projects.ord` and `journal.ord` under it. A `pinned files` value is a file's path, relative to the workspace folder, with `/` between folders; a `pinned nodes` value is a reference (M21), as `[[^apollo]]` or `[[Project Apollo]]`; a `pinned searches` value is a query, as written after `?` in a search (M60), as `+task !done`. The values of every such field in the file count, in file order, and one given twice counts once. They are not settings: they configure nothing else, and the node they are written on keeps them as ordinary fields. A value that names no file or no node is left out, without a diagnostic. A value's node item is no query result (Queries and Views) and no suggestion for a reference or a mirror: it only says what is pinned. In any other file, `pinned files`, `pinned nodes` and `pinned searches` are ordinary fields. A `csv` field line there holds the settings of the workspace's CSV files, their label column and delimiter ([CSV mapping](CSV_mapping.md) V16).
 
 ## 6. References
 
@@ -416,7 +406,6 @@ Codes, severities and positions work as in the Spec (C35 to C37). Positions are 
 | `M87.1` | error | A node writes a field that one of its types calculates | the value |
 | `M87.2` | error | A calculated field's definition has a nested field, or a local field definition has a formula alone on a child line | the line |
 | `M85.1` | warning | A field definition's `value` is `auto expr`, now written `~(expr)` | the value |
-| `M88.1` | warning | A second `_workspace` node in the workspace file, or one in another file | the type |
 | `M92` | error | A name or key that starts with `_` names no system field or system type | the type, tag or ID, the field's key, or the `name` or `key` value |
 
 ---
