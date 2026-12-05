@@ -15,7 +15,7 @@ A search node is a saved search (M60), written one way: `? query` (L28), on its 
 
 - Nothing after `? ` is read as a form, so the line gets no type, tags or ID, and no label: a search is named by its query.
 - `?x`, `??` and `\?` are text.
-- Never write `+search` or a `query::` line: both are the error M60.1, and make no search. Older files used them; rewrite them as `? query`.
+- Never write `+search` or a `query::` line: they make no search, and no problem points them out. Older files used them; rewrite them as `? query`.
 
 ## Query terms (M61, M62, M65)
 
