@@ -89,7 +89,8 @@ Call the venue +task
 - `nodes::` on a type definition is a template: a tool that adds the type to a node copies the nodes under `nodes::` under it.
 - A field that several types share is defined once, as a `+_field` node with a `key` field and the field's settings, and listed by its key under each type's `fields::`. It applies on every node that has the field.
 - A tag's color is set by a `+_tag` node: `Urgent +_tag` with `name:: urgent` and `color:: red` under it.
-- Names that start with `_` are built in: the system fields, which the marks are short for, such as `_types`, `_id` and `_state`, and the system types `+_type`, `+_tag` and `+_field`. Never use a leading `_` for your own field, type, tag or ID: it is the error `M92`. `type::`, `state::` and `id::` are ordinary fields.
+- A formula every formula can call is a `+_formula` node: `Double +_formula` with `name:: double` and `formula:: =(function($x){ $x * 2 })` under it, then `$double(21)` anywhere.
+- Names that start with `_` are built in: the system fields, which the marks are short for, such as `_types`, `_id` and `_state`, and the system types `+_type`, `+_tag`, `+_field` and `+_formula`. Never use a leading `_` for your own field, type, tag or ID: it is the error `M92`. `type::`, `state::` and `id::` are ordinary fields.
 
 ## Mirrors and searches
 

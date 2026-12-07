@@ -40,7 +40,18 @@ A type's formula is calculated on its nodes without being written there (M87); e
 - Keys that aren't plain JSONata names go in backticks: `` `Project lead`.email ``. That includes every key with a `-`: `days-left` reads as `days - left`, so write `` `days-left` ``. Prefer keys without `-` for fields other formulas use.
 - A node has only the fields written on it; a type adds nothing at read time.
 - A result can be a function, and other formulas call it: `double:: =(function($x){ $x * 2 })` on `Lib`, then `$node("Lib").double(21)` is 42. Its `$` and bare names are `Lib`'s, so pass the caller in: `$node("Lib").label($$)`, since `$` inside the path is `Lib`. Editors show it as `ƒ($x)`. A one-time formula can't give one.
-- Workspace formulas: fields under a `formulas::` line in `Ord.workspace`, at any depth, are `$` names in every formula: `formulas::` with `double:: =(function($x){ $x * 2 })`, `events:: =($nodes()["event" in _types])` and `rate:: 0.25` under it, then `$double(21)`, `$count($events)`, `100 * $rate` anywhere. In them, `$` is `$root`, wherever they are written. Keys must be `$` names and not a function's (`sum`, `node`): M41.1; given twice: M41.2.
+- Workspace formulas: a `+_formula` node, in any file, gives a `$` name to every formula: its `name` is the name, without `$`, and its `formula` the value or formula. Then `$double(21)` works anywhere:
+
+  ```ord
+  Double +_formula
+  	name:: double
+  	formula:: =(function($x){ $x * 2 })
+  Rate +_formula
+  	name:: rate
+  	formula:: 0.25
+  ```
+
+  In `formula`, `$` is `$root`, wherever it is written. Names must be `$` names and not a function's (`sum`, `node`): M41.1; given twice: M41.2; no `name`: M41.3. `formulas::` is an ordinary field.
 - A workspace function can take the calling node without it being passed: give it a signature with `o-` on its first parameter, which is then the caller's `$` when left out. `inh:: =(function($n, $f)<o-s:x>{ $lookup($ancestors($n), $f)[0] })`, then `$inh("project")` on any node, and `$ancestors().$label()` with `label:: =(function($n)<o-:s>{ $n._label })` calls it on each. Bare `$` in its body is still `$root`; use the parameter. Use `x-` instead of `o-` if it may be given a list (in a group-by `{…}`). A signature also checks the argument count: `?` marks one optional.
 - Everything else is JSONata: mapping `_children.(price * qty)`, filtering `_children[_state != "done"]`, `&` for text, `+` for numbers only, `and`, `or`, `$not()`, `? :`, `in`, array literals, `$x := …` bindings, and `$`-functions.
 

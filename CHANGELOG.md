@@ -13,10 +13,12 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - M95, new: built-in IDs. `^_index`, `^_workspace`, `^_built-in`, `^_settings`, `^_problems` and `^_unresolved` name built-in nodes the tool makes from the workspace: a mirror of one, `@ ^_index`, shows them, virtual and read-only. `^_today` is today's journal node. A reference to one resolves without a diagnostic; written on a node, one is `M92`.
 
 - M53, M88: `_workspace` is no longer a system type. The workspace's name, icon and description are field lines under a `workspace::` field line in the workspace file, as the journal's are under `journal::`: `workspace::` with `name:: Pontus's notes` under it. Only the first counts. `+_workspace` is now the error `M92`. The warning `M88.1` is retired.
+- M41, M53: workspace formulas are `+_formula` nodes, a new system type, in any file: `name` is the `$` name and `formula` its value or formula, as `Double +_formula` with `name:: double` and `formula:: =(function($x){ $x * 2 })` under it. `formulas::` in the workspace file is now an ordinary field. M41.1 and M41.2 are about `name`; new: the warning `M41.3`, a `+_formula` node without a name. M39: a `+_formula` node's `formula` holds a formula.
 - M89: `pinned searches::` is a workspace property, as `pinned files::` and `pinned nodes::` are: its values are queries, as written after `?` in a search.
 
 ### LLM guide
 
+- formulas.md, diagnostics.md, brief.md, GUIDE.md: workspace formulas are `+_formula` nodes (M41).
 - GUIDE.md: built-in IDs (M95).
 - GUIDE.md, brief.md and diagnostics.md: the workspace's name is under `workspace::`, not on a `+_workspace` node; `+_workspace` is gone from the system types, and `M88.1` from the diagnostics.
 
