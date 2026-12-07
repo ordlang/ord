@@ -134,7 +134,7 @@ Things that read fine but mean something else, or that models get wrong. Add to 
 - `summary:: we agreed X; then Y` is two items. Quote it, or make it a child line. (0.4)
 - `+urgent` is a type and `#task` a tag: the reverse of Ord before 0.5. (0.5)
 - `[defines:: task]`, `target::`, `claims::`, `sigil::`, `search::` and `?? query` are gone. Write `+_type` with `name::`, `options:: +type`, `tags:: true`, a link, and `? query`. (0.6)
-- The system types are `+_type`, `+_tag` and `+_field` (and `+search`); `+ord-type` and the others are ordinary types now. A name that starts with `_` is built in, and one you make up (`_due::`, `+_task`, `#_x`, `^_x`) is the error M92. (0.8)
+- The system types are `+_type`, `+_tag`, `+_field` and `+_formula` (and `+search`); `+ord-type` and the others are ordinary types now. A name that starts with `_` is built in, and one you make up (`_due::`, `+_task`, `#_x`, `^_x`) is the error M92. (0.8)
 - `+search` with `query::` is gone. Write `? query`, with the view settings under it. (0.8)
 - `@anna` in a label is text. `@ Anna` alone on a line is a mirror; `@Anna` as a field item is a reference. (0.6)
 - `state::`, `type::`, `id::` and `label::` are ordinary fields. The system fields are `_state` and the rest. In formulas, write `_children`, `_parent` and `_state`, not `children`. (0.6)
@@ -148,7 +148,7 @@ Things that read fine but mean something else, or that models get wrong. Add to 
 - Indentation matches the file's, and each new line sits under the right parent.
 - Node lines keep the fixed order: state, label with its tags, inline fields, types, ID.
 - Values with `tags:: true` are written as tags, and typed nodes with a project field carry their project's tag.
-- Types are `+name`, tags `#name`; definitions are `+_type`, `+_tag` and `+_field` nodes; nothing from the Gotchas list slipped in.
+- Types are `+name`, tags `#name`; definitions are `+_type`, `+_tag`, `+_field` and `+_formula` nodes; nothing from the Gotchas list slipped in.
 - New references resolve: the label is unique, or you used an ID. New IDs are unused.
 - No formula sits on a setting (other than a field definition's `value` or `valid`), and no computed result was written.
 - Lines you didn't need to change are unchanged.
