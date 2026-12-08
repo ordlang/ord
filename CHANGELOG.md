@@ -4,6 +4,25 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 **Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2, M88.1, M60.1, M85.1.
 
+## Unreleased
+
+### Semantics
+
+- M96, new: settings. A node with the new system type `_setting` (M53) holds settings as field lines, in any file of the workspace: `workspace`, the workspace's own, and `editor`, an editor's, with groups as field lines under them. Every one counts, merged at every depth; a setting written twice takes the first value, the workspace file's first, then the other files' by path. Anywhere else, `workspace` and `editor` are ordinary fields.
+- M96: the workspace settings are `name`, `icon` and `description` (M88), `pinned` (M89), `journal`, `csv` (CSV mapping V16) and, new, `time zone`: the time zone the clock reads (M77), a name, as `Europe/Stockholm`, or an offset, as `+01:00`. One that is neither is the warning `M96.1`. JSONata's `$now()` and `$millis()` stay UTC.
+- M88: the workspace's name, icon and description are settings under `workspace` on a `+_setting` node, not a `workspace::` field line anywhere in the workspace file.
+- M89: pins are `pinned` under `workspace` on a `+_setting` node, one value per child line, each told by how it is written: a search node, a reference, a URL, a folder or a file. `pinned files`, `pinned nodes` and `pinned searches` are ordinary fields now.
+- M77: local time is the workspace's `time zone`, else the tool's.
+- M95: `^_settings` lists the settings (M96).
+
+### CSV mapping
+
+- V16: the CSV files' settings are `csv` under `workspace` on a `+_setting` node (Semantics M96), not a `csv::` field line anywhere in the workspace file.
+
+### LLM guide
+
+- GUIDE.md, brief.md: settings on a `+_setting` node (M96); pins under `workspace › pinned`.
+
 ## 0.9.0-draft (2026-12-08)
 
 ### Semantics
