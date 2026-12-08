@@ -38,7 +38,7 @@ A query looks like the node lines it matches.
 - **Mirrors.** A query matches a node in its own place, never a mirror, so a node mirrored in three places is one result.
 - **Archived nodes (M63).** Nodes tagged `archived` are left out unless the query names `#archived`.
 - **System fields (M11)** keep their `_` keys in terms and filters: `[_state:: done]`, `[_id:: t9x1]`, `[_tags:: urgent]`, `=(_parent._label = "Inbox")`.
-- **Filters are formulas.** There are no comparison operators in the query itself: write `=(due < $today() and hours > 2)`. Formulas in queries may use `$today()` and `$date("this-week")`, not generators. See formulas.md.
+- **Filters are formulas.** There are no comparison operators in the query itself: write `=(due < $date() and hours > 2)`. Formulas in queries may use `$date()` and `$date("this-week")`, not generators. See formulas.md.
 - **Hyphenated keys in filters** need backticks: ``=(`days-left` < 3)``.
 
 ## View settings (M64)
@@ -64,7 +64,7 @@ View settings (Semantics M64); how they look is up to the editor:
 		date::
 		client::
 		hours::
-		daysago:: =($days(date, $today()))
+		daysago:: =($days(date, $date()))
 ```
 
 - `key::` shows a field. System fields keep their `_` keys: `_label::`, `_id::`, `_state::`, `_tags::`. `key:: =expr` is a template field, computed per row, output only.
