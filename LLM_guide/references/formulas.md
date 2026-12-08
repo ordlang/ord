@@ -32,7 +32,7 @@ A type's formula is calculated on its nodes without being written there (M87); e
 - `$` is the current node, so bare names are its fields: `due`, `hours`, `client`.
 - `$` and `$$` are JSONata's: the formula's node at the top level. `$$$` is the workspace; its `_children` are each file's root node. There is no `$root`.
 - A field with one value is that value; several values are an array.
-- Numbers are numbers, booleans booleans. Dates, datetimes, weeks and months are ISO text, so `due < $date()` compares correctly.
+- Numbers are numbers, booleans booleans. Dates, datetimes, weeks and months are ISO text, so `due < $date()` compares correctly. Text compares character by character, and a space sorts before `T`, so write datetimes with a space, as `$datetime()` gives them: `start:: 2026-10-15 14:30`, not `2026-10-15T14:30`. Mixed, `"2026-10-15T09:00" < "2026-10-15 14:30"` is false.
 - System fields have their `_` keys: `_label` (with its tags), `_name` (the label without the tags at its end, each formula replaced by its result, as links match it: `Send proof #mail` is `Send proof`, `Parent =("bad")` is `Parent bad`; alias `N`), `_result` (the results of the label's formulas, alias `R`; an object result's members are read through it, `R.a`, not as the node's fields), `_id`, `_types` (an array of types), `_state`, `_tags` (nested tags as `project/apollo`), `_parent` (the owner) and `_children` (child nodes, not field items). A mirror child stands for its source in `_children` (M49).
 - A reference field's value is the node it refers to: `client._label`, `owner.email`.
 - A field with field children is an object: with `contact::` holding `primary:: anna` on a child line, `contact.primary` is `anna`. A formula in such a nested field line is evaluated on the node, not on the field: `$`, `_label`, `_parent` and the rest are the node's, at any depth (M41). Steps continue through references only when the field is a reference field (`options:: +person`).
@@ -66,8 +66,9 @@ A type's formula is calculated on its nodes without being written there (M87); e
 | `$date()`, `$datetime()`, `$time()` | Today, now, the time now, local: `2026-10-22`, `2026-10-22 14:30`, `14:30` (no seconds) |
 | `$now()` | JSONata's: the date and time in UTC, `2026-10-22T12:30:05.123Z`; with a picture and zone, `$now("[H01]:[m01]", "+0200")` |
 | `$date(text, days?)` | The date of ISO text or a date name, shifted by whole days: `$date(due, 7)`, `$date("tomorrow")`, `$date("next-monday")`; of a datetime, its date |
-| `$datetime(text, days?)` | The same as a datetime, a date at midnight: `$datetime(start, 1)` keeps the time |
-| `$time(text)` | A datetime's time, `09:15`; a date's is `00:00` |
+| `$datetime(text, days?, precision?)` | The same as a datetime, a date at midnight: `$datetime(start, 1)` keeps the time |
+| `$time(text, precision?)` | A datetime's time, `09:15`; a date's is `00:00` |
+| precision | `"minutes"` (the default for now) or `"seconds"`: `$time("seconds")` is `14:30:05`; `$datetime(due, 0, "seconds")` writes `due` to the second, with a space before the time |
 | `$date(period)` | A period name gives all its dates: `due in $date("this-week")` |
 | `$days(a, b?)` | Whole days from a to b, or from today to a: `$days(due)` |
 | `$format(x, picture)` | A number or date with a JSONata picture: `$format(1234.5, "#,##0.00")` gives `1,234.50` |
@@ -83,6 +84,7 @@ JSONata's built-ins work as usual: text (`$uppercase`, `$lowercase`, `$substring
 ## Rules
 
 - **Date arithmetic.** Dates are text, so `due + 7` doesn't work. Use `$date(due, 7)` and `$days(start, end)`.
+- **Datetimes with a space.** Write `2026-10-15 14:30`, the form `$datetime()` gives, so datetimes compare correctly with `<` and `>`.
 - **Purity.** Only `$date()`, `$datetime()` and `$time()` without an argument or with a date name, `$days()` with one argument, `$now()` and `$millis()` follow the clock. Ord's are local time; JSONata's `$now()` is UTC. There is no `$today()`: write `$date()`.
 - **Generators.** `$uuid`, `$id` and `$sid` work in `=` formulas as `$random()` does: the value changes whenever the formula is evaluated again. For a value that stays, use `~`. `$seq` in `=` counts its calls in one evaluation (M93).
 - **`~` writes once.** `~$date()` becomes the date once the cursor leaves it; `=$date()` stays a formula and follows the clock. A result is written as any field is: `~(["a"])` gives `a;`, text with `;` or a line break is quoted. In a field, an empty result (nothing, `""`, `[]`) leaves the field empty: `x:: ~(missing ?: "")` becomes `x::`; an error keeps the formula. `auto expr` is gone: write `~(expr)`.
