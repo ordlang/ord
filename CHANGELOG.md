@@ -6,7 +6,13 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ## Unreleased
 
+### Spec
+
+- L36, new: JSONata 2.3 template strings, `<<text {expression}>>` and `«…»`, are a `_result` formula alone, without `=`, in a label, an inline field or a field's item, as `this <<foo {foo}>> line`. Read as JSONata reads them; one after which a space or tab follows its `<<` is text. C15: a template hides `;`.
+
 ### Semantics
+
+- M41: formulas are JSONata 2.3, with template strings.
 
 - M96, new: settings. A node with the new system type `_setting` (M53) holds settings as field lines, in any file of the workspace: `workspace`, the workspace's own, and `editor`, an editor's, with groups as field lines under them. Every one counts, merged at every depth; a setting written twice takes the first value, the workspace file's first, then the other files' by path. Anywhere else, `workspace` and `editor` are ordinary fields.
 - M96: the workspace settings are `name`, `icon` and `description` (M88), `pinned` (M89), `journal`, `csv` (CSV mapping V16) and, new, `time zone`: the time zone the clock reads (M77), a name, as `Europe/Stockholm`, or an offset, as `+01:00`. One that is neither is the warning `M96.1`. JSONata's `$now()` and `$millis()` stay UTC.

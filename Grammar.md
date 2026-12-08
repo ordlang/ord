@@ -77,7 +77,9 @@ link-label    = quoted-string / 1*( link-char / "]" link-char )
                 ; a label that ends in "^" and a name is split into label and ID
 link-char     = %x00-09 / %x0B-5C / %x5E-10FFFF             ; not LF or "]"
 
-formula       = ( "=" / "~" ) ( paren-group / formula-start *formula-part )   ; L12, L32
+formula       = ( "=" / "~" ) ( paren-group / formula-start *formula-part ) / template   ; L12, L32, L36
+template      = ( "<<" tpl-first *( tpl-part ) ">>" ) / ( "«" tpl-first *( tpl-part ) "»" )   ; L36
+                ; tpl-part: a "\\" escape, text, or "{" a JSONata expression "}"; ends at the first closing delimiter; not after a space or tab
                 ; without parentheses, "." "," ":" "?" "!" at its end aren't part of it
 formula-start = letter / DIGIT / "_" / "$" / "!" / "[" / "{" / "'" / quoted-string / bt-span / "-" DIGIT
 formula-part  = paren-group / quoted-string / bt-span / path-char
