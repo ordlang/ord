@@ -20,7 +20,7 @@ Task +_type
 			options:: +project
 			tags:: true
 			value:: ~($ancestors()["project" in _types][0])
-		late:: =($exists(due) and due < $today() and _state != "done")
+		late:: =($exists(due) and due < $date() and _state != "done")
 Person +_type
 	name:: person
 	fields::
@@ -172,7 +172,7 @@ Plant +_type
 		watered::
 		every::
 		next:: =($date(watered, every))
-		thirsty:: =(next <= $today())
+		thirsty:: =(next <= $date())
 ```
 
 Then `? +plant =(thirsty)` lists the plants to water.

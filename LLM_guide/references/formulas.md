@@ -20,19 +20,19 @@ A node line that is only the formula can run over lines the same way, and keeps 
 |---|---|---|
 | Computed field, on a node | `total:: =($sum(_children.amount))` on the node's field line, or `=(…)` alone on a child line of `total::` | Written by hand, for that node only. Each formula is an item: its result, one item per list element (M39). Mix with plain items: `tags:: draft; =(project._tags)` |
 | Calculated field, on a type | `total:: =($sum(_children.amount))` under `fields::`, the formula on the key's line | Every node of the type has it, never written on them (M87); editors show `total = 1200` first under the node. A node can't write it (M87.1). Changing the formula changes no file |
-| One-time formula | `due:: ~$today()`, `code:: ~("T-" & $seq(3))`, `_id:: ~$slug(_label)` on a type | Evaluated once and replaced in the file by its result (M85); on a type, written on each node and replaced there. An error stays, shown after it |
+| One-time formula | `due:: ~$date()`, `code:: ~("T-" & $seq(3))`, `_id:: ~$slug(_label)` on a type | Evaluated once and replaced in the file by its result (M85); on a type, written on each node and replaced there. An error stays, shown after it |
 | Check, under a field definition | `valid:: =($value in ["low", "high"])` | A result that isn't true is the error M40; the value stays |
 | Inline, in a label | `Total =(a + b)` | Output only |
-| Query, template column, footer | `=(due < $today())` | Output only, see queries.md |
+| Query, template column, footer | `=(due < $date())` | Output only, see queries.md |
 
 A type's formula is calculated on its nodes without being written there (M87); everything else a node has is written on it (M37). On a node, a formula can go wherever a value goes, inline fields included, and a field can hold several; editors show each result after its formula. A node can't override a calculated field: writing `total:: 12` on it is the error M87.1. A type can't calculate `_label` (M58.1). Not on settings: `footer:: =(…)` or `color:: =(…)` on a type, tag or field definition, or on a search, is the error M39 and isn't evaluated; a field definition's `value` and `valid` are the exceptions.
 
 ## The data model a formula sees
 
 - `$` is the current node, so bare names are its fields: `due`, `hours`, `client`.
-- `$root` is the graph root; its `_children` are each file's root node.
+- `$` and `$$` are JSONata's: the formula's node at the top level. `$$$` is the workspace; its `_children` are each file's root node. There is no `$root`.
 - A field with one value is that value; several values are an array.
-- Numbers are numbers, booleans booleans. Dates, datetimes, weeks and months are ISO text, so `due < $today()` compares correctly.
+- Numbers are numbers, booleans booleans. Dates, datetimes, weeks and months are ISO text, so `due < $date()` compares correctly. Text compares character by character, and a space sorts before `T`, so write datetimes with a space, as `$datetime()` gives them: `start:: 2026-10-15 14:30`, not `2026-10-15T14:30`. Mixed, `"2026-10-15T09:00" < "2026-10-15 14:30"` is false.
 - System fields have their `_` keys: `_label` (with its tags), `_name` (the label without the tags at its end, each formula replaced by its result, as links match it: `Send proof #mail` is `Send proof`, `Parent =("bad")` is `Parent bad`; alias `N`), `_result` (the results of the label's formulas, alias `R`; an object result's members are read through it, `R.a`, not as the node's fields), `_id`, `_types` (an array of types), `_state`, `_tags` (nested tags as `project/apollo`), `_parent` (the owner) and `_children` (child nodes, not field items). A mirror child stands for its source in `_children` (M49).
 - A reference field's value is the node it refers to: `client._label`, `owner.email`.
 - A field with field children is an object: with `contact::` holding `primary:: anna` on a child line, `contact.primary` is `anna`. A formula in such a nested field line is evaluated on the node, not on the field: `$`, `_label`, `_parent` and the rest are the node's, at any depth (M41). Steps continue through references only when the field is a reference field (`options:: +person`).
@@ -51,7 +51,7 @@ A type's formula is calculated on its nodes without being written there (M87); e
   	formula:: 0.25
   ```
 
-  In `formula`, `$` is `$root`, wherever it is written. Names must be `$` names and not a function's (`sum`, `node`): M41.1; given twice: M41.2; no `name`: M41.3. `formulas::` is an ordinary field.
+  In `formula`, `$` is `$$$`, the workspace, wherever it is written. Names must be `$` names and not a function's (`sum`, `node`): M41.1; given twice: M41.2; no `name`: M41.3. `formulas::` is an ordinary field.
 - A workspace function can take the calling node without it being passed: give it a signature with `o-` on its first parameter, which is then the caller's `$` when left out. `inh:: =(function($n, $f)<o-s:x>{ $lookup($ancestors($n), $f)[0] })`, then `$inh("project")` on any node, and `$ancestors().$label()` with `label:: =(function($n)<o-:s>{ $n._label })` calls it on each. Bare `$` in its body is still `$root`; use the parameter. Use `x-` instead of `o-` if it may be given a list (in a group-by `{…}`). A signature also checks the argument count: `?` marks one optional.
 - Everything else is JSONata: mapping `_children.(price * qty)`, filtering `_children[_state != "done"]`, `&` for text, `+` for numbers only, `and`, `or`, `$not()`, `? :`, `in`, array literals, `$x := …` bindings, and `$`-functions.
 
@@ -63,16 +63,19 @@ A type's formula is calculated on its nodes without being written there (M87); e
 | `$nodes(under?)` | Every node, at any depth, in file order; with `under` (a node or its ID or label), the nodes under it. Filter on any field: `$nodes()["task" in _types and _state != "done"]` |
 | `$ancestors(node?)` | The node's ancestors, the nearest first, its file's root last; of the formula's node without `node`. `$ancestors()["project" in _types][0]` is the nearest project (M91) |
 | `$query(text, under?)` | The nodes an Ord query matches, by the query rules (queries.md): `$query("+task #project [ ]")`. No formula inside: filter the result instead |
-| `$today()` | Today's date, local: `2026-10-22` |
-| `$now()` | The date and time, local: `2026-10-22T14:30` |
-| `$date(text, days?)` | A date from ISO text or a date name, shifted by whole days: `$date(due, 7)`, `$date("tomorrow")`, `$date("next-monday")` |
+| `$date()`, `$datetime()`, `$time()` | Today, now, the time now, local: `2026-10-22`, `2026-10-22 14:30`, `14:30` (no seconds) |
+| `$now()` | JSONata's: the date and time in UTC, `2026-10-22T12:30:05.123Z`; with a picture and zone, `$now("[H01]:[m01]", "+0200")` |
+| `$date(text, days?)` | The date of ISO text or a date name, shifted by whole days: `$date(due, 7)`, `$date("tomorrow")`, `$date("next-monday")`; of a datetime, its date |
+| `$datetime(text, days?, precision?)` | The same as a datetime, a date at midnight: `$datetime(start, 1)` keeps the time |
+| `$time(text, precision?)` | A datetime's time, `09:15`; a date's is `00:00` |
+| precision | `"minutes"` (the default for now) or `"seconds"`: `$time("seconds")` is `14:30:05`; `$datetime(due, 0, "seconds")` writes `due` to the second, with a space before the time |
 | `$date(period)` | A period name gives all its dates: `due in $date("this-week")` |
 | `$days(a, b?)` | Whole days from a to b, or from today to a: `$days(due)` |
 | `$format(x, picture)` | A number or date with a JSONata picture: `$format(1234.5, "#,##0.00")` gives `1,234.50` |
 | `$slug(text)` | A slug (M45): lowercase, accents removed, other runs to `-`, leading digits dropped. `"Åsa Öberg!"` gives `asa-oberg`. `$slug()`, no argument: the slug of the node's name (M82) |
 | `$first(x)`, `$last(x)` | The first or last value |
-| `$seq(n)` | `~` only (M93): the next number of the field on the type's nodes, at least n digits |
-| `$uuid()`, `$id()`, `$sid()` | `~` only (M93): a UUID, six random characters, the name's slug plus three random characters (`buy-milk-y7k`) |
+| `$seq(n)` | In `~` (M93): the next number of the field on the type's nodes; in `=`: the nth call in this evaluation. At least n digits |
+| `$uuid()`, `$id()`, `$sid()` | (M93) A UUID, six random characters, the name's slug plus three random characters (`buy-milk-y7k`) |
 
 Date names: `today`, `tomorrow`, `yesterday`, `monday` to `sunday` (the next one, today included), `this-monday`, `next-monday`, `last-monday` and so on, and the periods `this-week`, `next-week`, `last-week`, and the same for `month` and `year`. Weeks start on Monday (ISO 8601).
 
@@ -81,9 +84,10 @@ JSONata's built-ins work as usual: text (`$uppercase`, `$lowercase`, `$substring
 ## Rules
 
 - **Date arithmetic.** Dates are text, so `due + 7` doesn't work. Use `$date(due, 7)` and `$days(start, end)`.
-- **Purity.** Only `$today()`, `$now()`, `$date()` with a date name and `$days()` with one argument follow the clock.
-- **Generators only in `~`.** `$seq`, `$uuid`, `$id` and `$sid` would change on every evaluation, so they are errors in `=` formulas and queries (M43).
-- **`~` writes once.** `~$today()` becomes the date once the cursor leaves it; `=$today()` stays a formula and follows the clock. A result is written as any field is: `~(["a"])` gives `a;`, text with `;` or a line break is quoted. In a field, an empty result (nothing, `""`, `[]`) leaves the field empty: `x:: ~(missing ?: "")` becomes `x::`; an error keeps the formula. `auto expr` is gone: write `~(expr)`.
+- **Datetimes with a space.** Write `2026-10-15 14:30`, the form `$datetime()` gives, so datetimes compare correctly with `<` and `>`.
+- **Purity.** Only `$date()`, `$datetime()` and `$time()` without an argument or with a date name, `$days()` with one argument, `$now()` and `$millis()` follow the clock. Ord's are local time; JSONata's `$now()` is UTC. There is no `$today()`: write `$date()`.
+- **Generators.** `$uuid`, `$id` and `$sid` work in `=` formulas as `$random()` does: the value changes whenever the formula is evaluated again. For a value that stays, use `~`. `$seq` in `=` counts its calls in one evaluation (M93).
+- **`~` writes once.** `~$date()` becomes the date once the cursor leaves it; `=$date()` stays a formula and follows the clock. A result is written as any field is: `~(["a"])` gives `a;`, text with `;` or a line break is quoted. In a field, an empty result (nothing, `""`, `[]`) leaves the field empty: `x:: ~(missing ?: "")` becomes `x::`; an error keeps the formula. `auto expr` is gone: write `~(expr)`.
 - **Errors and cycles (M44).** A failing formula (M44.3), a cycle (M44.1) or a dependency on a cycle (M44.2) leaves the field empty with a diagnostic. Cycles are per node, so `hours:: =($sum(_children.hours))` on a tree is fine.
 - **`valid` checks (M40).** Each written value is checked on its own as `$value`, with all of the field's values as `$values`; a calculated field's result is checked once.
 
@@ -102,7 +106,7 @@ Task +_type
 	name:: task
 	fields::
 		due::
-		late:: =($exists(due) and due < $today() and _state != "done")
+		late:: =($exists(due) and due < $date() and _state != "done")
 		daysleft:: =($days(due))
 		thisweek:: =(due in $date("this-week"))
 		priority::
@@ -113,7 +117,7 @@ Plant +_type
 		watered::
 		every::
 		next:: =($date(watered, every))
-		thirsty:: =(next <= $today())
+		thirsty:: =(next <= $date())
 Person +_type
 	name:: person
 	fields::
@@ -133,6 +137,6 @@ More one-liners:
 - `=($count($query("+task [ ]")))`: open tasks in the workspace, by the query rules (`#project` also matches `#project/apollo`)
 - `=($sum($query("+task", "Apollo").hours))`: hours of the tasks under the node `Apollo`
 - `=(_parent._label)`: the owner's label
-- `=($node("journal-" & $today()))`: today's journal node
+- `=($node("journal-" & $date()))`: today's journal node
 - `=($sum(_children.(price * qty)))`: a sum of products
 - `=($format(net, "#,##0.00") & " SEK")`: formatted text

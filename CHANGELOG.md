@@ -14,10 +14,17 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - M53, M88: `_workspace` is no longer a system type. The workspace's name, icon and description are field lines under a `workspace::` field line in the workspace file, as the journal's are under `journal::`: `workspace::` with `name:: Pontus's notes` under it. Only the first counts. `+_workspace` is now the error `M92`. The warning `M88.1` is retired.
 - M41, M53: workspace formulas are `+_formula` nodes, a new system type, in any file: `name` is the `$` name and `formula` its value or formula, as `Double +_formula` with `name:: double` and `formula:: =(function($x){ $x * 2 })` under it. `formulas::` in the workspace file is now an ordinary field. M41.1 and M41.2 are about `name`; new: the warning `M41.3`, a `+_formula` node without a name. M39: a `+_formula` node's `formula` holds a formula.
+- M41: `$root` is gone. The workspace is `$$$`, which JSONata reads as the variable `$$`; `$` and `$$` are JSONata's, the formula's node. A `+_formula` node's `formula` runs with `$` as `$$$`.
+- M42, M77, M79: `$today()` is gone: `$date()` without an argument is today. New: `$datetime(text?, days?)`, the date and time now, local, to the minute with a space before the time, as `2026-10-22 14:30`, or a value as a datetime, a date at midnight, and `$time(text?)`, the time now, local, or a datetime's time. Both take a precision as their last argument, `"minutes"` or `"seconds"`; alone, it means now: `$time("seconds")`. `$date()` of a datetime now gives its date; `$datetime()` keeps the time. A missing argument, `$date(due)` without `due`, is nothing, not now.
+- M42, M77: Ord's `$now()` is gone; `$now()` is JSONata's, in UTC with milliseconds and an offset, as `2026-10-22T12:30:05.123Z`, and takes a picture and a time zone. `$today()` and date names stay local.
+- M43, M93: the generators `$uuid()`, `$id()` and `$sid()` work in `=` formulas, as `$random()` does; in a `=` formula, `$seq(n)` is the nth call in one evaluation, padded to n digits. They are no longer an evaluation error there.
 - M89: `pinned searches::` is a workspace property, as `pinned files::` and `pinned nodes::` are: its values are queries, as written after `?` in a search.
 
 ### LLM guide
 
+- formulas.md, queries.md, recipes.md, GUIDE.md: `$date()` replaces `$today()`; `$datetime()` and `$time()`.
+- formulas.md, brief.md: write datetimes with a space, `2026-10-15 14:30`, as `$datetime()` gives them, so they compare correctly.
+- formulas.md: `$$$` for the workspace, JSONata's `$now()`, the generators in `=` formulas.
 - formulas.md, diagnostics.md, brief.md, GUIDE.md: workspace formulas are `+_formula` nodes (M41).
 - GUIDE.md: built-in IDs (M95).
 - GUIDE.md, brief.md and diagnostics.md: the workspace's name is under `workspace::`, not on a `+_workspace` node; `+_workspace` is gone from the system types, and `M88.1` from the diagnostics.
