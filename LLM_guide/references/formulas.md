@@ -63,11 +63,11 @@ A type's formula is calculated on its nodes without being written there (M87); e
 | `$nodes(under?)` | Every node, at any depth, in file order; with `under` (a node or its ID or label), the nodes under it. Filter on any field: `$nodes()["task" in _types and _state != "done"]` |
 | `$ancestors(node?)` | The node's ancestors, the nearest first, its file's root last; of the formula's node without `node`. `$ancestors()["project" in _types][0]` is the nearest project (M91) |
 | `$query(text, under?)` | The nodes an Ord query matches, by the query rules (queries.md): `$query("+task #project [ ]")`. No formula inside: filter the result instead |
-| `$date()`, `$datetime()`, `$time()` | Today, now, the time now, local: `2026-10-22`, `2026-10-22T14:30:05`, `14:30:05` |
+| `$date()`, `$datetime()`, `$time()` | Today, now, the time now, local: `2026-10-22`, `2026-10-22 14:30`, `14:30` (no seconds) |
 | `$now()` | JSONata's: the date and time in UTC, `2026-10-22T12:30:05.123Z`; with a picture and zone, `$now("[H01]:[m01]", "+0200")` |
 | `$date(text, days?)` | The date of ISO text or a date name, shifted by whole days: `$date(due, 7)`, `$date("tomorrow")`, `$date("next-monday")`; of a datetime, its date |
 | `$datetime(text, days?)` | The same as a datetime, a date at midnight: `$datetime(start, 1)` keeps the time |
-| `$time(text)` | A datetime's time, `09:15`; a date's is `00:00:00` |
+| `$time(text)` | A datetime's time, `09:15`; a date's is `00:00` |
 | `$date(period)` | A period name gives all its dates: `due in $date("this-week")` |
 | `$days(a, b?)` | Whole days from a to b, or from today to a: `$days(due)` |
 | `$format(x, picture)` | A number or date with a JSONata picture: `$format(1234.5, "#,##0.00")` gives `1,234.50` |
