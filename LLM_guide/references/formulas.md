@@ -22,7 +22,7 @@ A node line that is only the formula can run over lines the same way, and keeps 
 | Calculated field, on a type | `total:: =($sum(_children.amount))` under `fields::`, the formula on the key's line | Every node of the type has it, never written on them (M87); editors show `total = 1200` first under the node. A node can't write it (M87.1). Changing the formula changes no file |
 | One-time formula | `due:: ~$date()`, `code:: ~("T-" & $seq(3))`, `_id:: ~$slug(_label)` on a type | Evaluated once and replaced in the file by its result (M85); on a type, written on each node and replaced there. An error stays, shown after it |
 | Check, under a field definition | `valid:: =($value in ["low", "high"])` | A result that isn't true is the error M40; the value stays |
-| Inline, in a label | `Total =(a + b)` | Output only |
+| A whole label, as a template | `<<Total {a + b}>>` | Output only; `=(…)` in a label is text |
 | Query, template column, footer | `=(due < $date())` | Output only, see queries.md |
 
 A type's formula is calculated on its nodes without being written there (M87); everything else a node has is written on it (M37). On a node, a formula can go wherever a value goes, inline fields included, and a field can hold several; editors show each result after its formula. A node can't override a calculated field: writing `total:: 12` on it is the error M87.1. A type can't calculate `_label` (M58.1). Not on settings: `footer:: =(…)` or `color:: =(…)` on a type, tag or field definition, or on a search, is the error M39 and isn't evaluated; a field definition's `value` and `valid` are the exceptions.

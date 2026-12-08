@@ -8,7 +8,8 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Spec
 
-- L36, new: JSONata 2.3 template strings, `<<text {expression}>>` and `«…»`, are a `_result` formula alone, without `=`, in a label, an inline field or a field's item, as `this <<foo {foo}>> line`. Read as JSONata reads them; one after which a space or tab follows its `<<` is text. C15: a template hides `;`.
+- L36, new: JSONata 2.3 template strings, `<<text {expression}>>` and `«…»`, are a `_result` formula as a whole label (its types, ID, tags and inline fields may follow) or a whole field item, as a quoted one is whole, and inside any formula. Inside other text, they are text. Read as JSONata reads them; one whose `<<` a space or tab follows is text. A tool shows the result in the template's place and doesn't write it. C15: a template hides `;`.
+- L12: in a node's label, `=` starts no formula: `Total =(a + b)` is text. Formulas in labels are `~` one-time ones (L32) and templates (L36); inline fields keep theirs. C52: a node line that is only `=(` continues over lines only under a field line.
 
 ### Semantics
 

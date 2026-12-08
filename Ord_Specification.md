@@ -175,7 +175,7 @@ root
   node "'''"
 `````
 
-- **C52.** A field's value, or a node line that is only a formula, can hold a formula over several lines, read like a block between its `=(` or `~(` and the matching `)`. A line opens one when it is a field line whose value has an item that starts with `=(` or `~(` (L12, L32) and whose parentheses, counted as C15 counts a formula item's groups, are still open at the end of the line; or when it is a node line whose text after the indent is only such an item (C9), under a field line, under a node or at the root. The formula runs through the first following line where its parentheses close. Those later lines, blank ones included, are content of the value: they don't affect the tree and have no key or value of their own (C30). The value, or the label of the line under a field, is the lines joined with `\n`, each after the first with up to as many leading spaces and tabs removed as the opening line's indent (C31). The rest of the closing line after the `)` is the rest of the value, read as C15 says. A formula whose parentheses never close is not continued: the line is read on its own. A formula after other text in a label ends with its line, so prose such as `Price =(see below` never takes the lines under it. A node whose label is such a formula keeps its child lines, after the closing line. A writer writes a formula item over several lines, an item that is one `=(…)` or `~(…)` closing at its end with a line break inside, and a node whose label is one, as its lines, each at the line's indent, not quoted.
+- **C52.** A field's value, or a node line that is only a formula, can hold a formula over several lines, read like a block between its `=(` or `~(` and the matching `)`. A line opens one when it is a field line whose value has an item that starts with `=(` or `~(` (L12, L32) and whose parentheses, counted as C15 counts a formula item's groups, are still open at the end of the line; or when it is a node line whose text after the indent is only such an item (C9): under a field line, `=(` or `~(`; under a node or at the root, where `=` is text (L12), only `~(`. The formula runs through the first following line where its parentheses close. Those later lines, blank ones included, are content of the value: they don't affect the tree and have no key or value of their own (C30). The value, or the label of the line under a field, is the lines joined with `\n`, each after the first with up to as many leading spaces and tabs removed as the opening line's indent (C31). The rest of the closing line after the `)` is the rest of the value, read as C15 says. A formula whose parentheses never close is not continued: the line is read on its own. A formula after other text in a label ends with its line, so prose such as `Price =(see below` never takes the lines under it. A node whose label is such a formula keeps its child lines, after the closing line. A writer writes a formula item over several lines, an item that is one `=(…)` or `~(…)` closing at its end with a line break inside, and a node whose label is one, as its lines, each at the line's indent, not quoted.
 
 ```example C52
 Inv
@@ -188,7 +188,7 @@ Inv
 →note:: sad =(
 →Total =(
 →→1)
-→=(2 *
+→~(2 *
 →→3)
 →→kid
 .
@@ -203,7 +203,7 @@ root
       "sad =("
     node "Total =("
       node "1)"
-    node "=(2 *\n\t3)"
+    node "~(2 *\n\t3)"
       node "kid"
 ```
 
@@ -427,7 +427,7 @@ root
 
 ## 9. Items in a field's value
 
-- **C15.** In a field's own value, a `;` that is not inside a span (C25) or a bracket (C51) separates items. Spaces and tabs touching a `;` belong to it. In a **formula item**, one that starts with `=` or `~` (L12, L32), a `;` inside a **group** is content too: a `(` outside spans opens a group that ends at its matching `)`, counting nested parentheses and skipping spans and **strings**: a `"` or `'` inside a group starts a string that ends at the next same character not escaped by `\`, as in JSONata. A `(` without a match is ordinary text. So `=$f(a; b); c` has two items, `=($a & "x; y")` one, and `x(a; b)` two, since it is not a formula. A template string (L36) hides `;` too: alone in any item, and in a formula item, as a string does inside a group.
+- **C15.** In a field's own value, a `;` that is not inside a span (C25) or a bracket (C51) separates items. Spaces and tabs touching a `;` belong to it. In a **formula item**, one that starts with `=` or `~` (L12, L32), a `;` inside a **group** is content too: a `(` outside spans opens a group that ends at its matching `)`, counting nested parentheses and skipping spans and **strings**: a `"` or `'` inside a group starts a string that ends at the next same character not escaped by `\`, as in JSONata. A `(` without a match is ordinary text. So `=$f(a; b); c` has two items, `=($a & "x; y")` one, and `x(a; b)` two, since it is not a formula. A template string (L36) hides `;` too: at the start of an item, and in a formula item, as a string does inside a group.
 - **C16.** Each part between separators, and before and after them, is an item unless it is empty. So an empty value gives no item, `a;;b` has two items, and `a;`, `;a` and `;` have one, one and none. A value with a separator and fewer than two items is a **list**: the field's `list` is true, so `a;` is a list of one item and `;` an empty list, where `a` is one item and an empty value none. A field with two or more items is a list without it. A writer writes a list's `;` after its inline items, as `key:: a;` and `key:: ;`.
 - **C19.** `;` splits only a field's own value. Node labels are never split.
 
@@ -740,7 +740,7 @@ root
 - **L31.** An unquoted text item of a field line or an inline field that starts with `@`, followed by text other than spaces and tabs, is a **mirror value**: a reference to a node, as a link is. The reference is the rest of the item without the spaces and tabs after `@`, read as inside `[[` and `]]` (L10), and nothing in it is read as a form. The item is split from its neighbours at `;` first (C15), so a label with `;` is written as a link. A quoted item such as `"@psu"` is text, as is `@` later in an item. A writer writes a mirror value with no space after `@`, as in `attendees:: @Anna Smith; @Erik`. What it means is in [Semantics](Semantics.md) M21 and M49.
 
 - **L32.** `_result` also has a **one-time** form: `~` followed by an expression, read as L12 reads one after `=`, as `~(…)` or, without spaces, `~expr`, in a label, an inline field or a field's item. The value keeps the `~`. So `~$date()`, `~("BE" & $seq(3))` and `~$uuid()` are one-time formulas, and `~` before a space, or inside a word, is text. A tool evaluates it once and writes its result in its place ([Semantics](Semantics.md) M85).
-- **L36.** A JSONata **template string**, `<<` or `«`, text with expressions in `{…}`, and `>>` or `»`, is a `_result` formula alone, without `=`, in a label, an inline field or a field's item, as `this <<foo {foo}>> line` or `title:: <<{name} ({year})>>`. It is read as JSONata 2.3 reads one: in its text, `\` escapes the next character, `{` starts an expression and the first closing delimiter ends it; in an expression, strings, comments, braces and nested templates are skipped, so `<<a {">>"} b>>` is one template. A `<<` or `«` followed by a space or tab, or by the end of the line, is text, so `x << y` is prose; so is one that never closes. It starts at a word start, as `=` does (L12). The value keeps the template as written, and its result is JSONata's: the text with each expression's value in its place, cast as `&` casts it. Inside a formula, `=(…)`, a template is JSONata's own and these limits don't apply; a template there hides `(`, `)`, quotes and `;` as a string does (C15). `~<<…>>` and `=<<…>>` are formulas too (L12, L32).
+- **L36.** A JSONata **template string**, `<<` or `«`, text with expressions in `{…}`, and `>>` or `»`, is a `_result` formula without `=` when it is a whole label or a whole field item, as a quoted label or item is a whole one (C21, C26): `<<{name} ({year})>>` as a node's label, or `title:: <<{name} ({year})>>`. A label's template may be followed by its types, ID, tags and inline fields, each after a space or tab, as `<<{n} items>> +task ^t #x`; inside other text, as `this <<a {b}>> c`, it is text. It is read as JSONata 2.3 reads one: in its text, `\` escapes the next character, `{` starts an expression and the first closing delimiter ends it; in an expression, strings, comments, braces and nested templates are skipped, so `<<a {">>"} b>>` is one template. A `<<` or `«` followed by a space or tab, or by the end of the line, is text, so `<< x >>` is too; so is one that never closes. The value keeps the template as written, and its result is JSONata's: the text with each expression's value in its place, cast as `&` casts it. A tool shows the result in the template's place, and doesn't write it into the file ([Semantics](Semantics.md) M39). Inside a formula, `=(…)` or `~(…)`, a template is JSONata's own and these limits don't apply; there a template hides `(`, `)`, quotes and `;` as a string does (C15). `~<<…>>` is a one-time formula (L32).
 
 ```example labels L20 L31 D13
 attendees:: @Anna Smith; @ Erik; "@quoted"
@@ -795,7 +795,7 @@ meeting:: @Anna Smith; @Erik
 
   In a reference field, a plain value is a reference too, without the brackets, and so is a quoted one in a field line, where the quotes mark a label, but not in an inline field (L5). Brackets and `^` are only needed where plain text would otherwise be read as text. Reference fields and how references resolve are in [Semantics](Semantics.md), section 6.
 - **L11.** `_state`: `[`, one character and a closing `]` at the start of a label, after any list marker (L16), followed by a space, a tab or the end. `[ ]` reads as `new`, `[-]` as `in-progress`, `[?]` as `waiting` and `[x]` as `done`, the built-in states. Any other character is a custom marker, defined by a type's custom state ([Semantics](Semantics.md) M27), and reads as itself, for the index to map to that state. A marker no type defines is a diagnostic.
-- **L12.** `_result`: `=` followed by an expression: by `(`, or without parentheses by a letter, a digit, `_`, `$`, `!`, `[`, `{`, `"`, `'`, `` ` ``, or `-` and a digit. The value keeps the `=`. `=(…)` ends at the matching `)`, which is required. Without parentheses, the expression has no spaces: it ends before the next space, tab or `;` outside parentheses and quoted strings (JSONata's `"…"`, `'…'` and `` `…` ``), its parentheses must balance, and `.`, `,`, `:`, `?` and `!` at its end are not part of it, as after a URL (L14). So `=$sum(_children.amount)`, `=price*qty`, `=_name`, `=2*x`, `="a"&b` and `=node("i42").total` are formulas wherever `=(…)` is, in a label, an inline field or a field's item, and `=x.` at the end of a sentence is `=x`. `=>`, `==`, `====` and `= 4` stay text, and so does `a=b`, where `=` doesn't start a word (L3). A formula with an `(` that is never closed is text, with a warning, unless it is a field value that continues on the lines after it (C52). `2 + 2 = 4` stays text. What formulas mean is in [Semantics](Semantics.md), section 8.
+- **L12.** `_result`: `=` followed by an expression, in a field's item or an inline field's value. In a node's label, outside an inline field, `=` starts no formula and is text, as `Total =(a + b)`; a label's formulas are one-time ones (L32) and templates (L36). An expression is by `(`, or without parentheses by a letter, a digit, `_`, `$`, `!`, `[`, `{`, `"`, `'`, `` ` ``, or `-` and a digit. The value keeps the `=`. `=(…)` ends at the matching `)`, which is required. Without parentheses, the expression has no spaces: it ends before the next space, tab or `;` outside parentheses and quoted strings (JSONata's `"…"`, `'…'` and `` `…` ``), its parentheses must balance, and `.`, `,`, `:`, `?` and `!` at its end are not part of it, as after a URL (L14). So `=$sum(_children.amount)`, `=price*qty`, `=_name`, `=2*x`, `="a"&b` and `=node("i42").total` are formulas wherever `=(…)` is, in an inline field or a field's item, and `=x.` at the end of a sentence is `=x`. `=>`, `==`, `====` and `= 4` stay text, and so does `a=b`, where `=` doesn't start a word (L3). A formula with an `(` that is never closed is text, with a warning, unless it is a field value that continues on the lines after it (C52). `2 + 2 = 4` stays text. What formulas mean is in [Semantics](Semantics.md), section 8. In a node's label, outside an inline field, `=` starts no formula: `Total =(a + b)` is text. A label's formulas are one-time ones (L32) and templates (L36).
 - **L13.** `_tags`: `#` followed by a name, then any number of `/` and a name, for a nested tag such as `#project/apollo`. It ends after its last name, unlike other forms (L3), so punctuation after it is text: `#projectX.` at the end of a sentence is the tag `projectX` and a `.`. `#` followed by a space (a list marker at the start of a label, L16), a digit (`#123`, an issue number) or another `#` is not a tag, and neither is a `#` that doesn't start a form, as in `C#` or a URL. A tag stays in the label (L19).
 - **L14.** `_url`: a bare URL (a scheme of a letter, then letters, digits, `+`, `-` and `.`, then `://`), a bare path (`./`, `../`, `~/` or `/`, then a character that is neither whitespace nor `/`), or a Markdown link `[text](target)`, which can start anywhere and reads as the target. A target with spaces goes in `<…>`. A bare URL or path doesn't include a trailing `.`, `,`, `;`, `:`, `!`, `?` or `)`. A URL is a value, never a reference to a node.
 
@@ -921,9 +921,10 @@ Plan [due:: 2026-10-20] ["Project lead":: anna] [parts:: a;b] [note:: "two words
 #key:: +task #x
 who:: [[Anna]]
 See https://example.com/a. and ./spec.pdf, not //x
-Total =(a + b) then =sum(x
+Total ~(a + b) then ~sum(x
 Broken [[link
-Sum =$sum(x)*2. Not => or ==
+Sum ~$sum(x)*2. Not => or ==, =(a + b) is text
+<<{a} and b>> +task
 .
 root
   node "Plan [due:: 2026-10-20] [\"Project lead\":: anna] [parts:: a;b] [note:: \"two words\"] [memo:: two words]"
@@ -951,13 +952,19 @@ root
       "https://example.com/a"
     field "_url" embedded
       "./spec.pdf"
-  node "Total =(a + b) then =sum(x"
+  node "Total ~(a + b) then ~sum(x"
     field "_result" embedded
-      "=(a + b)"
+      "~(a + b)"
   node "Broken [[link"
-  node "Sum =$sum(x)*2. Not => or =="
+  node "Sum ~$sum(x)*2. Not => or ==, =(a + b) is text"
     field "_result" embedded
-      "=$sum(x)*2"
+      "~$sum(x)*2"
+  node "<<{a} and b>> +task"
+    label "<<{a} and b>>"
+    field "_result" embedded
+      "<<{a} and b>>"
+    field "_types" inline
+      "task"
 ! L12 7:21
 ! L10 8:8
 ```
