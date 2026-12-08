@@ -8,7 +8,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Semantics
 
-- M96, new: settings. A node with the new system type `_setting` (M53) holds settings as field lines, in any file of the workspace: `workspace`, the workspace's own, and `editor`, an editor's, with groups as field lines under them. Only the first of each counts: the workspace file's, else the other files' by path. Anywhere else, `workspace` and `editor` are ordinary fields.
+- M96, new: settings. A node with the new system type `_setting` (M53) holds settings as field lines, in any file of the workspace: `workspace`, the workspace's own, and `editor`, an editor's, with groups as field lines under them. Every one counts, merged at every depth; a setting written twice takes the first value, the workspace file's first, then the other files' by path. Anywhere else, `workspace` and `editor` are ordinary fields.
 - M96: the workspace settings are `name`, `icon` and `description` (M88), `pinned` (M89), `journal`, `csv` (CSV mapping V16) and, new, `time zone`: the time zone the clock reads (M77), a name, as `Europe/Stockholm`, or an offset, as `+01:00`. One that is neither is the warning `M96.1`. JSONata's `$now()` and `$millis()` stay UTC.
 - M88: the workspace's name, icon and description are settings under `workspace` on a `+_setting` node, not a `workspace::` field line anywhere in the workspace file.
 - M89: pins are `pinned` under `workspace` on a `+_setting` node, one value per child line, each told by how it is written: a search node, a reference, a URL, a folder or a file. `pinned files`, `pinned nodes` and `pinned searches` are ordinary fields now.
