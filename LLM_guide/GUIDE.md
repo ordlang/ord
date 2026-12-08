@@ -95,7 +95,7 @@ More detail, loaded when needed:
 
 ## Formulas in brief
 
-A formula is a JSONata 2.x expression written `=(…)` (M41, L12). `=(…)` is always safe; without spaces it needs no parentheses, so `=$sum(x)` and `=price*qty` are formulas too, and an expression with spaces must be wrapped: `=(price * qty)` ([formulas](references/formulas.md)). `$` is the current node, bare names are its fields, and system fields have their `_` keys: `_children`, `_parent`, `_state`, `_types`, `_label`. Dates are ISO text: compare with `<`, shift with `$date(due, 7)`, count with `$days(a, b)`, never `due + 7`.
+A formula is a JSONata 2.x expression written `=(…)` (M41, L12). In a node's label, `=(…)` is text: a label's formula is a JSONata template string as the whole label (types, an ID, tags and inline fields may follow it), `<<{name} is {age}>>` or `«…»`, text with each `{…}` expression's value in its place (L36); one is also a whole field item, and works inside any formula. Write `\{`, `\}` and `\>` for those characters in its text. `=(…)` is always safe; without spaces it needs no parentheses, so `=$sum(x)` and `=price*qty` are formulas too, and an expression with spaces must be wrapped: `=(price * qty)` ([formulas](references/formulas.md)). `$` is the current node, bare names are its fields, and system fields have their `_` keys: `_children`, `_parent`, `_state`, `_types`, `_label`. Dates are ISO text: compare with `<`, shift with `$date(due, 7)`, count with `$days(a, b)`, never `due + 7`.
 
 ```
 Invoice +_type
