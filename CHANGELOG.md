@@ -13,6 +13,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Semantics
 
+- M24: a field definition's new `reference` setting. `reference:: true` makes a field a reference field to any node, so a plain value is a reference without `[[…]]`; with `options` that name types, to nodes of those types. `reference:: false` with `options` that name a type is the new error `M24.1`. M56 and the `_field` system type list it. A nested field definition named `reference` is now this setting. M47: on a reference field whose `options` name no type, a tag never names a node.
 - M41: formulas are JSONata 2.3, with template strings.
 - M97, new: a type's `template` settings, each a `pattern` with templates in its text and a `target`, `_name` or a field: a node's target is fitted to the pattern, the pattern's spaces and missing templates put back after an edit, an edited template kept, and its value is its text with the templates' results, spaces collapsed and trimmed. In a target, templates may stand inside text.
 
