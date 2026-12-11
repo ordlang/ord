@@ -2,7 +2,7 @@
 
 From 0.4.0-draft, the specs in this repository share one version: the [Ord specification](Ord_Specification.md), [Test format](Test_format.md), [Semantics](Semantics.md), [JSON mapping](JSON_mapping.md), [CSV mapping](CSV_mapping.md), the informative [Grammar](Grammar.md) and, from 0.6.0-draft, the informative [LLM guide](LLM_guide/GUIDE.md). Before that, each spec had its own version, listed under its name below.
 
-**Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2, M88.1, M60.1, M85.1.
+**Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2, M88.1, M60.1, M85.1, M90.
 
 ## Unreleased
 
@@ -13,6 +13,10 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Semantics
 
+- M90 retired: a tool may warn about paths that only work on one machine, as a diagnostic of its own (M3).
+- M10.1, new: the warning for a field given different values on one node, on its lines, inline or by a tag (M47).
+- M48.1 widened: a path link (L14) that names no file is the warning too.
+- M89.1 to M89.3, new: the pins' warnings, a mirror, a reference with more text, and a path that names nothing.
 - M24: a field definition's new `reference` setting. `reference:: true` makes a field a reference field to any node, so a plain value is a reference without `[[…]]`; with `options` that name types, to nodes of those types. `reference:: false` with `options` that name a type is the new error `M24.1`. M56 and the `_field` system type list it. A nested field definition named `reference` is now this setting. M47: on a reference field whose `options` name no type, a tag never names a node.
 - M41: formulas are JSONata 2.3, with template strings.
 - M97, new: a type's `template` settings, each a `pattern` with templates in its text and a `target`, `_name` or a field: a node's target is fitted to the pattern, the pattern's spaces and missing templates put back after an edit, an edited template kept, and its value is its text with the templates' results, spaces collapsed and trimmed. In a target, templates may stand inside text.
