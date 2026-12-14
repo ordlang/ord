@@ -67,7 +67,7 @@ root
     field "_types" inline
       "task"
     field "client"
-      "[[Acme]]" _link
+      "[[Acme]]" _reference
     field "site"
       "https://acme.com" _url
     field "host"

@@ -13,6 +13,8 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Semantics
 
+- M11, L2, L10, M21: the system field `_link` is now `_reference`. `[[Anna]]` is short for `[_reference:: [[Anna]]]`; `_link` is a reserved key (M92) like any other.
+- M11, M41: the new system field `_backlinks`, `B`, the nodes that refer to a node by the referring field's key, and `F` for `_file`.
 - M90 retired: a tool may warn about paths that only work on one machine, as a diagnostic of its own (M3).
 - M10.1, new: the warning for a field given different values on one node, on its lines, inline or by a tag (M47).
 - M48.1 widened: a path link (L14) that names no file is the warning too.
