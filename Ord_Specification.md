@@ -623,7 +623,7 @@ A field can be written in three ways: as a field line (`key:: value`, Part 1), a
 ## 12. Scope
 
 - **L1.** Part 2 reads unquoted node labels and unquoted text items of fields. Quoted labels and items (C21), blocks (C29) and keys are never read.
-- **L2.** In a label, every form in this part applies. In a field item, only the value triggers apply: `_link`, `_url` and `_result`, mirror values (L31), and value forms (L21). Inline fields and the `_types`, `_id`, `_state` and `_tags` triggers belong to nodes.
+- **L2.** In a label, every form in this part applies. In a field item, only the value triggers apply: `_reference`, `_url` and `_result`, mirror values (L31), and value forms (L21). Inline fields and the `_types`, `_id`, `_state` and `_tags` triggers belong to nodes.
 - **L3.** Unless a rule says otherwise, a form starts at the beginning of the text or right after a space or tab, and ends before the next space or tab or at the end of the text. A **name** is a letter followed by letters, digits, `_` and `-`, or such a name with a `_` before it. Letters are any Unicode letters. A name that starts with `_` is **reserved**: it is how the specs name what is built in, such as the system fields `_types` and `_id` and the system type `_type` ([Semantics](Semantics.md) M11, M53). It is read as any other name, and Semantics M92 makes one that names nothing built in an error, wherever names are written: field keys, types, tags, IDs and the rest.
 - **L4.** Inline fields and triggers are read wherever they are written on a node line. A writer keeps the line in a fixed order: the list marker (L16), the `_state` trigger, the label (L19), then inline fields, `_types` triggers and the `_id` trigger. It moves forms that are out of place and keeps the written order within each group. To move a form, it cuts the form with the whitespace L19 removes with it, and writes it into its group with one space between it and its neighbours. It edits the line this way rather than building it from the label, so escapes (L18) and other spacing stay as written, and writing stays stable (C33). An inline field for `_types`, `_id` or `_state` whose value can be written as the trigger is written as the trigger, in its group. Links, URLs, formulas and tags stay where they are written, as they are part of the label. An inline `_tags` field stays an inline field, since writing it as a tag would put it in the label. The `_state` trigger is only read at the start (L11), so `[x]` later in a line is text. A line with an inline search (L28) is written as it is: nothing on it is read as a form, so nothing is moved.
 
@@ -754,7 +754,7 @@ root
     quoted "@quoted"
   field "see"
     "[[Anna]] and @Erik"
-      field "_link" embedded
+      field "_reference" embedded
         "[[Anna]]"
   node "- Meet [with:: @Anna]"
     label "Meet"
@@ -780,7 +780,7 @@ meeting:: @Anna Smith; @Erik
 |---|---|---|---|
 | `_types` | `+task` | `[_types:: task]` | a type name |
 | `_id` | `^t9x1` | `[_id:: t9x1]` | an ID |
-| `_link` | `[[Node label]]`, `[[anna-47xu]]`, `[[Node label^anna-47xu]]` | `[_link:: [[Node label]]]`, `[_link:: [[anna-47xu]]]` | a node's label or ID, or both |
+| `_reference` | `[[Node label]]`, `[[anna-47xu]]`, `[[Node label^anna-47xu]]` | `[_reference:: [[Node label]]]`, `[_reference:: [[anna-47xu]]]` | a node's label or ID, or both |
 | `_state` | `[ ]`, `[x]` | `[_state:: new]`, `[_state:: done]` | a state name |
 | `_result` | `=sum(x)`, `=(a + b)` | `[_result:: =sum(x)]`, `[_result:: =(a + b)]` | an expression |
 | `_tags` | `#blue`, `#project/apollo`, `[#Ord notes]` (L29) | `[_tags:: blue]`, `[_tags:: project/apollo]`, `[_tags:: Ord notes]` | ordinary text |
@@ -788,7 +788,7 @@ meeting:: @Anna Smith; @Erik
 
 - **L7.** `_types`: `+` followed by a name. `+46`, `C++` and a list marker `+ ` (L16) are not types.
 - **L8.** `_id`: `^` followed by a name. More than one on a label is an error.
-- **L10.** `_link`: `[[`, a reference, and a closing `]]`, which is required: without it, the `[[` is text, with a warning. It can start anywhere and ends at the first `]]`. The reference is one of:
+- **L10.** `_reference`: `[[`, a reference, and a closing `]]`, which is required: without it, the `[[` is text, with a warning. It can start anywhere and ends at the first `]]`. The reference is one of:
   - `[[Node label]]` or `[[anna-47xu]]`: a label or an ID. It refers to the node with that ID, or else to the node with that label.
   - `[[Node label^anna-47xu]]`: a label and an ID. The text ends with `^` directly followed by a name, with no space before the ID, the form Tana Paste uses.
   - `[[^anna-47xu]]`, `[["Node label"]]` and `[["Node label"^anna-47xu]]` are allowed but usually redundant: `^` says the rest is an ID, and quotes (C21) say the text is a label. They settle the case where an ID and a label match different nodes.
@@ -946,7 +946,7 @@ root
   field "#key"
     "+task #x"
   field "who"
-    "[[Anna]]" _link
+    "[[Anna]]" _reference
   node "See https://example.com/a. and ./spec.pdf, not //x"
     field "_url" embedded
       "https://example.com/a"
@@ -977,25 +977,25 @@ client:: [[Acme Corp]]; see [[Globex]] now
 root
   node "Call Anna about [[Acme Corp]] +task [client:: [[Acme Corp]]] [due:: 2026-10-20]"
     label "Call Anna about [[Acme Corp]]"
-    field "_link" embedded
+    field "_reference" embedded
       "[[Acme Corp]]"
     field "_types" inline
       "task"
     field "client" inline
-      "[[Acme Corp]]" _link
+      "[[Acme Corp]]" _reference
     field "due" inline
       "2026-10-20" date
   node "See [[anna-47xu]], [[Anna Smith^anna-47xu]] and [[^x1]]"
-    field "_link" embedded
+    field "_reference" embedded
       "[[anna-47xu]]"
-    field "_link" embedded
+    field "_reference" embedded
       "[[Anna Smith^anna-47xu]]"
-    field "_link" embedded
+    field "_reference" embedded
       "[[^x1]]"
   field "client"
-    "[[Acme Corp]]" _link
+    "[[Acme Corp]]" _reference
     "see [[Globex]] now"
-      field "_link" embedded
+      field "_reference" embedded
         "[[Globex]]"
 ```
 

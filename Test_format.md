@@ -106,7 +106,7 @@ root
     label "Send draft to [[Anna]]"
     field "_state" inline @1:3-1:6
       "done" @1:4-1:5
-    field "_link" embedded @1:21-1:29
+    field "_reference" embedded @1:21-1:29
       "[[Anna]]" @1:21-1:29
     field "_types" inline @1:30-1:35
       "task" @1:31-1:35
