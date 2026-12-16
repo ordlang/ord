@@ -67,7 +67,6 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `V6.1` | A column name with spaces or tabs at its start or end |
 | `V11.1`, `V11.2` | A row with fewer or more cells than the header |
 | `V11.3`, `V11.4`, `V11.5` | A second `_label` column, a column without a name, or a name used twice |
-| `V16.1` | A CSV setting in the workspace file names a missing column or an unknown delimiter |
 | `V21.1`, `V22.1` | Writing CSV left out a system field on the root, or a `_label` field |
 
 ## Mistakes that give no diagnostic

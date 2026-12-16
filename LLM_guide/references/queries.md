@@ -73,7 +73,7 @@ View settings (Semantics M64); how they look is up to the editor:
 
 ## Writing searches well
 
-- Put the search where the user will look for it: a project node, the workspace file, or today's journal day for a quick `?`.
+- Put the search where the user will look for it: a project node, the workspace file, or today's date node for a quick `?`.
 - Prefer types, tags and states over words; words only search labels.
 - Use `![x]` for "not done": it also covers custom states based on done.
 - When a filter repeats, make it a calculated field on the type (`late:: =(…)`) and query `=(late)`.

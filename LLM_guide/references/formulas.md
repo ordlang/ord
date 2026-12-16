@@ -137,6 +137,6 @@ More one-liners:
 - `=($count($query("+task [ ]")))`: open tasks in the workspace, by the query rules (`#project` also matches `#project/apollo`)
 - `=($sum($query("+task", "Apollo").hours))`: hours of the tasks under the node `Apollo`
 - `=(_parent._label)`: the owner's label
-- `=($node("journal-" & $date()))`: today's journal node
+- `=($node("date-" & $date()))`: today's date node
 - `=($sum(_children.(price * qty)))`: a sum of products
 - `=($format(net, "#,##0.00") & " SEK")`: formatted text

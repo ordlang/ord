@@ -8,31 +8,20 @@ Version 0.9.0-draft, 2026-12-08. A companion spec to [Ord specification](Ord_Spe
 - **V2.** A **CSV mapper** reads, writes and converts CSV as this spec says, and passes the tests with the `from-csv`, `to-csv` and `csv-to-ord` options (T4).
 - **V25.** A `.tsv` file is **TSV**: CSV as this spec reads and writes it, with a tab in place of `,` as its delimiter (V5) and nothing else changed. A cell that holds a tab, `"` or a line ending is written in `"` quotes, with each `"` doubled, and reads back as one cell (V15), as the macOS clipboard and spreadsheets write tab-separated text. TSV as IANA registers it (`text/tab-separated-values`), which has no quotes and no tabs or line endings in cells, reads the same, except a cell that starts with `"`, which is quoted here. So cells copied from a spreadsheet, as the macOS clipboard holds them, read as the table they were when saved as a `.tsv` file.
 
-## 2. Settings
+## 2. Options
 
-- **V16.** A CSV file's **settings** are a workspace setting ([Semantics](Semantics.md) M96): `csv`, under `workspace` on a `+_setting` node, has a child line for each file, its path relative to the workspace folder with `/` between folders, and the file's settings as field lines under it:
-  - `label column::` the name of the column whose cells are the labels (V3)
-  - `delimiter::` `comma`, `semicolon` or `tab` (V5)
-
-  A file without a setting uses the guess that V3 or V5 makes. An editor that opens a file of the workspace without a setting writes its guesses there, so that they can be seen and changed, and its CSV view has a command that sets the label column. A setting for a column the header doesn't have, or with another delimiter, is the warning `V16.1` and is ignored. Outside a workspace, as in tests, the guesses are used. Anywhere else, `csv` is an ordinary field.
-
-```
-csv::
-	contacts.csv
-		label column:: Name
-		delimiter:: semicolon
-```
+- **V16.** A CSV mapper takes two **options** for a file from the tool that gives it the file: `label column`, the name of the column whose cells are the labels (V3), and `delimiter`, `comma`, `semicolon` or `tab` (V5). Without them it uses the guesses V3 and V5 make. They are written in no file, so a file read with them reads otherwise in a tool that doesn't give them: a file whose labels aren't in its first column is better given a `_label` column (V3).
 
 ## 3. Reading CSV
 
 - **V4.** A CSV file is UTF-8 (C49), with an optional BOM (C2). A file that isn't valid UTF-8 is read as Windows-1252, as old spreadsheet exports are written, with the warning `V4.1`. It is a list of records. Outside quoted cells, a record ends at `\n` or `\r\n`, and the last one may have no ending. A blank line is skipped.
-- **V5.** Cells are separated by the file's **delimiter**: its setting (V16), or else a tab for a file whose name ends in `.tsv`, in any letter case, or else whichever of `,`, `;` and tab is found most often in the first record outside quoted cells, with `,` on a tie and when there is none. A cell that starts with `"` is quoted: it runs to the next `"` that isn't doubled, `""` in it stands for one `"`, and it can hold the delimiter and line endings. Mistakes are kept as text, with a warning:
+- **V5.** Cells are separated by the file's **delimiter**: its `delimiter` option (V16), or else a tab for a file whose name ends in `.tsv`, in any letter case, or else whichever of `,`, `;` and tab is found most often in the first record outside quoted cells, with `,` on a tie and when there is none. A cell that starts with `"` is quoted: it runs to the next `"` that isn't doubled, `""` in it stands for one `"`, and it can hold the delimiter and line endings. Mistakes are kept as text, with a warning:
   - a `"` in a cell that isn't quoted is kept
   - text after a quoted cell's closing `"`, up to the next delimiter, is added to the cell
   - a quoted cell that is never closed runs to the end of the file
 - **V6.** The first record is the **header**. Its cells are the column names, without spaces and tabs at their start and end, which give the warning `V6.1`. Names are compared as written, so `_ID` and `_Label` are ordinary columns. A name with a `.` is a path (V18).
 - **V7.** The file is the root node (C14). Each record after the header is a node, a child of the root, in file order.
-- **V3.** The **label column** is the first column named `_label`, or the column that the file's setting names (V16). Without either, it is the first column whose name doesn't start with `_`, so a file that starts with `_id` doesn't take its IDs as labels; when every name starts with `_`, there is none. Every other column is a field.
+- **V3.** The **label column** is the first column named `_label`, or the column its `label column` option names (V16). Without either, it is the first column whose name doesn't start with `_`, so a file that starts with `_id` doesn't take its IDs as labels; when every name starts with `_`, there is none. Every other column is a field.
 - **V8.** The label column's cell is the node's label, as written, and Part 2 reads it as it reads a label in a text file: `Send draft +task` has the type `task`, `[[Anna]]` is a link and `@ Anna` a mirror. The label is quoted (Spec, section 1) only where a writer would quote it (C26) or drop spaces or tabs at its end (C34), so it means in the model what it would mean written as a line; a label that is a block (C32) isn't quoted. An empty cell, or no label column, gives an empty label that is quoted, so a writer writes it `""` (C42).
 - **V9.** Every other column gives each node a field, in column order, whose key is the column name, unless the node's cell is empty: an empty cell, quoted or not, gives no field. The field's value is the cell, read as a field line's value in a text file (Spec, section 9, and Part 2): split into items at `;`, with spans, quotes, value triggers, mirror values and value forms as there. So `Anna; Erik` is two items, `design;` a list, `"x; y"` one quoted item, `[[Acme Corp]]` a link, `@anna` a mirror value, `https://example.com` a URL, `=(hours * rate)` a formula and `2026-10-10` a date.
 - **V18.** A column name with a `.` is a **path**: the text between the dots are keys, and the column gives the fields they name, each under the one before it as its field children (C13). So `address.city` gives the field `address` with `city` under it, holding the cell's value. Columns whose paths start alike share their fields: `address.street` and `address.city` give one `address` with both under it, at the place of the first. A part after the first that is digits only, without a leading zero, is a number n, and picks the nth field line with the key before it, counting from 1: `lines.1.name` and `lines.2.name` give two `lines` field lines, each with a `name`, and `lines.1` gives the first one's own items. `\.` in a name is a `.` in a key, and `\` before a part that is digits only makes it a key: `v1\.2` is the key `v1.2`, and `year.\2026` gives `2026` under `year`. A field whose cells are all empty is left out, with the fields above it that are left with nothing under them.
@@ -288,7 +277,7 @@ What CSV → Ord → CSV loses:
 
 ## 8. Diagnostics
 
-Codes and severities work as in the Spec (C35 to C37). Positions are in the input: the CSV text when reading CSV, the Ord file when writing CSV, and the workspace file for settings. Lines and columns are counted as in the Spec (D9).
+Codes and severities work as in the Spec (C35 to C37). Positions are in the input: the CSV text when reading CSV, and the Ord file when writing CSV. Lines and columns are counted as in the Spec (D9).
 
 | Code | Severity | Given when | Position |
 |---|---|---|---|
@@ -302,6 +291,5 @@ Codes and severities work as in the Spec (C35 to C37). Positions are in the inpu
 | `V11.3` | warning | The header has a second `_label` column | that column's name |
 | `V11.4` | warning | A column's name is empty | the delimiter before it, or 1:1 for the first column |
 | `V11.5` | warning | A column has the same name as a column before it | the later name |
-| `V16.1` | warning | A setting names a column the header doesn't have, or another delimiter | the setting's value |
 | `V21.1` | warning | A system field or reserved key on the root is left out of the rows | the field's key |
 | `V22.1` | warning | A field `_label` is left out | the field's key |
