@@ -6,7 +6,14 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ## Unreleased
 
+### Editor behaviour
+
+- New informative companion, [Editor behaviour](Editor_behaviour.md): how editors show things, what they suggest and when they write, moved out of the normative specs so that they say only what files mean and what is written into them. Rules start with `E`. Nothing in it changes what a file means or what a tool writes. LLM guide: no change.
+- E1 to E10 hold what M19, M24, M39, M41, M46, M48, M50, M52, M84, M85, M87, M88, M89, M95, M97, L36, F3 and V16 said about editors. W2 and W3 move here from the Spec and keep their IDs.
+
 ### Spec
+
+- W2, W3: moved to Editor behaviour. L36, F3, section 20: what editors do is in Editor behaviour.
 
 - C22: a backslash in `"` quotes that starts no escape is kept, with the next character, without a warning. The diagnostic `C22` is gone.
 - L36, new: JSONata 2.3 template strings, `<<text {expression}>>` and `«…»`, are a `_result` formula as a whole label (its types, ID, tags and inline fields may follow) or a whole field item, as a quoted one is whole, and inside any formula. Inside other text, they are text. Read as JSONata reads them; one whose `<<` a space or tab follows is text unless it has a `{…}` expression, so `« {1+1}»` is a template and `« Bonjour »` is text. A tool shows the result in the template's place and doesn't write it. C15: a template hides `;`.
@@ -14,6 +21,13 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Semantics
 
+- M2, M3: a rule is normative when what it decides can be checked from the files: the graph dump, the diagnostics, or what a tool writes (`change` tests). How things are shown, suggestions, and when a tool writes are implementation; the recommendations are in Editor behaviour.
+- M39: an item's **text**, a node as its label, a function as `ƒ($x)` and an object in one line, is defined here, not as what an editor shows. M72: the graph dump's `calc` lines use it, and list a search's results in its result order (M62), not as an editor lists them.
+- M62: a search node's result order without `sort` is normative, not an editor's.
+- M23: references resolve from the names as written, then again after the formulas are evaluated, at most twice, so the graph doesn't depend on how the workspace was edited.
+- M43: when a formula is evaluated again is implementation. M93: a tool may evaluate an `_id` formula again before it makes an ID up.
+- M95: what each built-in node holds is the tool's; Editor behaviour E4 lists it.
+- M94: a checkbox is M66, not M19.
 - M11, L2, L10, M21: the system field `_link` is now `_reference`. `[[Anna]]` is short for `[_reference:: [[Anna]]]`; `_link` is a reserved key (M92) like any other.
 - M11, M41: the new system field `_backlinks`, `B`, the nodes that refer to a node by the referring field's key, and `F` for `_file`.
 - M90 retired: a tool may warn about paths that only work on one machine, as a diagnostic of its own (M3).
@@ -34,6 +48,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### CSV mapping
 
+- V16: an editor writing its guesses for a CSV file's settings is in Editor behaviour E9.
 - V16: the CSV files' settings are `csv` under `workspace` on a `+_setting` node (Semantics M96), not a `csv::` field line anywhere in the workspace file.
 
 ### LLM guide

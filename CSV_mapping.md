@@ -14,7 +14,7 @@ Version 0.9.0-draft, 2026-12-08. A companion spec to [Ord specification](Ord_Spe
   - `label column::` the name of the column whose cells are the labels (V3)
   - `delimiter::` `comma`, `semicolon` or `tab` (V5)
 
-  A file without a setting uses the guess that V3 or V5 makes. An editor that opens a file of the workspace without a setting writes its guesses there, so that they can be seen and changed, and its CSV view has a command that sets the label column. A setting for a column the header doesn't have, or with another delimiter, is the warning `V16.1` and is ignored. Outside a workspace, as in tests, the guesses are used. Anywhere else, `csv` is an ordinary field.
+  A file without a setting uses the guess that V3 or V5 makes. An editor may write its guesses there ([Editor behaviour](Editor_behaviour.md) E9). A setting for a column the header doesn't have, or with another delimiter, is the warning `V16.1` and is ignored. Outside a workspace, as in tests, the guesses are used. Anywhere else, `csv` is an ordinary field.
 
 ```
 csv::

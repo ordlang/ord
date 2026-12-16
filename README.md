@@ -23,12 +23,13 @@ Version **0.9.0-draft**. The specs are drafts: before 1.0.0, any version can cha
 | [Semantics.md](Semantics.md) | normative | What a workspace means: ownership, types, IDs, references, states, formulas and queries. |
 | [JSON_mapping.md](JSON_mapping.md) | normative | How JSON maps to and from the data model. |
 | [CSV_mapping.md](CSV_mapping.md) | normative | How CSV files map to and from the data model, a row per node. |
+| [Editor_behaviour.md](Editor_behaviour.md) | informative | What editors are recommended to do: how they show results, mirrors and states, what they suggest, and when they write what the specs say tools write. |
 | [Grammar.md](Grammar.md) | informative | An ABNF grammar and a parsing strategy. |
 | [LLM_guide/brief.md](LLM_guide/brief.md) | informative | Ord in brief: the syntax on one page, with rules and right and wrong examples. Published at ordlang.org/brief.md. |
 | [LLM_guide/GUIDE.md](LLM_guide/GUIDE.md) | informative | Writing Ord, for language models, building on the brief: what a workspace means, editing well, formulas, queries and gotchas, with references. The brief and the guide are copied by tools such as Claude skills, pinned by commit. |
 | [CHANGELOG.md](CHANGELOG.md) | informative | What changed in each version, and retired rule IDs. |
 
-Every rule has a permanent ID, such as `C5` (Core), `L11` (label syntax), `F3` (files), `D` and `T` (test format), `M` (Semantics), `J` (JSON) and `V` (CSV). IDs never change and are never reused.
+Every rule has a permanent ID, such as `C5` (Core), `L11` (label syntax), `F3` (files), `D` and `T` (test format), `M` (Semantics), `J` (JSON), `V` (CSV) and `E` (editor behaviour). IDs never change and are never reused.
 
 ## Conformance
 
