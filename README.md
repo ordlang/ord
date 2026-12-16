@@ -23,7 +23,7 @@ Version **0.9.0-draft**. The specs are drafts: before 1.0.0, any version can cha
 | [Semantics.md](Semantics.md) | normative | What a workspace means: ownership, types, IDs, references, states, formulas and queries. |
 | [JSON_mapping.md](JSON_mapping.md) | normative | How JSON maps to and from the data model. |
 | [CSV_mapping.md](CSV_mapping.md) | normative | How CSV files map to and from the data model, a row per node. |
-| [Ord_web_editor.md](Ord_web_editor.md) | informative | The Ord web editor, Ord's reference editor: features that aren't part of the language (settings, the workspace's name, pins, the journal and built-in nodes), how it shows things, what it suggests, and when it writes what the specs say tools write. |
+| [Ord_web_editor.md](Ord_web_editor.md) | informative | The Ord web editor, Ord's reference editor: features that aren't part of the language (settings, the workspace's name, pins, date nodes and built-in nodes), how it shows things, what it suggests, when it writes what the specs say tools write, and how its commands are named in files. |
 | [Grammar.md](Grammar.md) | informative | An ABNF grammar and a parsing strategy. |
 | [LLM_guide/brief.md](LLM_guide/brief.md) | informative | Ord in brief: the syntax on one page, with rules and right and wrong examples. Published at ordlang.org/brief.md. |
 | [LLM_guide/GUIDE.md](LLM_guide/GUIDE.md) | informative | Writing Ord, for language models, building on the brief: what a workspace means, editing well, formulas, queries and gotchas, with references. The brief and the guide are copied by tools such as Claude skills, pinned by commit. |

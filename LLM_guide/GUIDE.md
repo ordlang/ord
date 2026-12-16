@@ -13,7 +13,7 @@ More detail, loaded when needed:
 - [references/queries.md](references/queries.md): query terms, search nodes, view settings.
 - [references/csv.md](references/csv.md): CSV files in a workspace.
 - [references/diagnostics.md](references/diagnostics.md): what each diagnostic code means and how to fix it, and mistakes that give none.
-- [references/recipes.md](references/recipes.md): worked examples: a workspace, journal days, tasks, meetings, a small database.
+- [references/recipes.md](references/recipes.md): worked examples: a workspace, date nodes, tasks, meetings, a small database.
 
 ## What a workspace means
 
@@ -35,7 +35,7 @@ More detail, loaded when needed:
   ```
   Settings: `name`, `fields`, `state`, `color` (a color name, `#rrggbb`, or a field's name such as `color:: project`), `checkbox`, `nodes` (a template copied under new nodes of the type, M51), `icon` and `description`. Prose children are documentation. There is no inheritance; a node can have several types, and a type without a definition is allowed.
 - **Tag definitions (M59).** `Urgent +_tag` with `name:: urgent` and `color:: red` under it.
-- **Settings, the workspace's name and pins (Ord web editor M96, M88, M89).** These are the Ord web editor's, not the language's. Settings are field lines on a `+_setting` node, in any file of the workspace: `Settings +_setting` with `workspace::` under it, and under that `name:: My notes` (and `icon::`, `description::`), `time zone:: Europe/Stockholm`, `journal::` and `pinned::`, whose child lines are the pins: a search node (`? +task !done`), a reference (`[[^id]]` or `[[Label]]`), a URL, a folder (`./notes/`) or a file (`./plan.ord`). An editor's settings go under `editor::` on the same node. There may be several such nodes, in different files: their `workspace::` and `editor::` are merged, and a setting written twice takes the first value, in the order of the files' paths. Written anywhere else, without `+_setting`, they are ordinary fields. `+_workspace` is gone, and is the error M92.
+- **Settings, the workspace's name and pins (Ord web editor M96, M88, M89).** These are the Ord web editor's, not the language's. Settings are field lines on a `+_setting` node, in any file of the workspace: `Settings +_setting` with `workspace::` under it, and under that `name:: My notes` (and `icon::`, `description::`), `time zone:: Europe/Stockholm`, `date::` and `pinned::`, whose child lines are the pins: a search node (`? +task !done`), a reference (`[[^id]]` or `[[Label]]`), a URL, a folder (`./notes/`) or a file (`./plan.ord`). An editor's settings go under `editor::` on the same node. There may be several such nodes, in different files: their `workspace::` and `editor::` are merged, and a setting written twice takes the first value, in the order of the files' paths. Written anywhere else, without `+_setting`, they are ordinary fields. `+_workspace` is gone, and is the error M92.
 - **Built-in nodes (Ord web editor M95).** In the Ord web editor, `@ ^_index` mirrors a list of the workspace's files that it keeps current; `^_workspace`, `^_built-in`, `^_settings`, `^_shortcuts`, `^_problems` and `^_unresolved` likewise, read-only and never written into a file. Don't write these IDs on your own nodes (M92).
 - **Field definitions (M36 to M47, M55 to M58, M84).** Each field line under `fields::` defines a field for the type. A type's fields are written on its nodes (M37): when a node gets the type, each field it lacks is written under it, with the `value` setting as written, so the file holds what the node has. Nothing comes from the type at read time, except calculated fields.
   - `~expr` is written as is, then replaced once by its result (M85); any other value as text; none as `key::`.
@@ -59,7 +59,7 @@ More detail, loaded when needed:
 - **States (M26 to M31).** Built in: `new`, `in-progress`, `waiting`, `done`. A type's `state` setting adds custom states, `name [marker] > base`, with `|` between them. A node is done when its base is `done`.
 - **Ownership (M13 to M16).** A node's owner is the node it is indented under, or a CSV `_parent` cell. Ownership never loops.
 - **Searches (M60 to M65).** A line `? query`, with its view settings as field lines under it. See [references/queries.md](references/queries.md).
-- **Journal nodes.** Day nodes are ordinary nodes found by ID, not by place: `Monday 12, 2026 ^journal-2026-10-12`, under a week (`^journal-2026-W42`) or a month (`^journal-2026-10`). Which file holds them is up to the tool; see [references/recipes.md](references/recipes.md).
+- **Date nodes (Ord web editor E1).** Day nodes are ordinary nodes found by ID, not by place: `Monday 12, 2026 ^date-2026-10-12`, under a week (`^date-2026-W42`) or a month (`^date-2026-10`). Which file holds them is up to the tool; see [references/recipes.md](references/recipes.md).
 - **One-time formulas (L32, M85).** `~$date()` or `~(expr)` is evaluated once and replaced in the file by its value. When you write a file yourself, write the value: `due:: 2026-10-23`. On a type, `~` makes a value each node gets once: `_id:: ~("BE" & $seq(3))`.
 
 ## Writing and updating
@@ -81,7 +81,7 @@ More detail, loaded when needed:
 - **Project tag on typed nodes.** When a type has a `project` reference field with `tags:: true`, give each of its nodes the project's tag, even under the project node: `[ ] Send mapping draft #apollo +task`, with `due:: 2026-10-26` under it. Use the project's label or ID as written. When the field's `value` is a one-time formula over `$ancestors()`, a node under its project gets the field line `project:: Apollo` instead (M91), and needs no tag; a node elsewhere still gets the tag.
 - **Define types when fields repeat.** Several nodes with the same fields get a type. Don't invent a type for a single node.
 - **References, not copies.** Link to a node, or mirror it, rather than copying its text. Reference by label when it is unique; give the target an ID and reference that when it isn't, or may change.
-- **No IDs by default.** Add `^id` only when a reference by label wouldn't resolve or a tool must address the node by ID. Journal nodes always get their `^journal-…` ID.
+- **No IDs by default.** Add `^id` only when a reference by label wouldn't resolve or a tool must address the node by ID. Date nodes always get their `^date-…` ID.
 - **Long text.** One paragraph per child line. Code and tables in a fenced block.
 
 **Never write computed results into files.** Computed fields, search results and inline formula results are shown by tools, not stored. The exceptions are a computed `_label`, which an editor writes into the node line, and one-time formulas (`~…`), which tools replace with their result. `key:: =expr` on an ordinary node is the error M39: formulas belong on definitions.
@@ -94,7 +94,7 @@ More detail, loaded when needed:
 - **Rename a node.** References by ID keep working. References by label (links, reference field values, mirrors, tags on reference fields) must be updated: search the workspace for them. Adding or removing a tag doesn't break them.
 - **Add or rename an ID.** Pick one that isn't used. Renaming updates every `^id`, `[[…^id]]`, mirror and reference value that uses it.
 - **Change a type's fields.** Edit the definition only. Nodes keep their values.
-- **Add to a day.** Find the day node by its ID (`^journal-2026-10-22`) and add the line under it. Create it, in date order, if it is missing.
+- **Add to a day.** Find the day node by its ID (`^date-2026-10-22`) and add the line under it. Create it, in date order, if it is missing.
 
 ## Formulas in brief
 
@@ -118,7 +118,7 @@ Full rules and functions: [references/formulas.md](references/formulas.md).
 
 ## Searches in brief
 
-A query looks like the node lines it matches: `+task`, `#urgent`, `[ ]`, `[[Acme Corp]]`, `[due:: 2026-10-10]`, `=(late)`, plain words (`jour*` for what starts with `jour`, `^journal*` for IDs only). Space is and, `|` or, `!` not, parentheses group.
+A query looks like the node lines it matches: `+task`, `#urgent`, `[ ]`, `[[Acme Corp]]`, `[due:: 2026-10-10]`, `=(late)`, plain words (`jour*` for what starts with `jour`, `^date*` for IDs only). Space is and, `|` or, `!` not, parentheses group.
 
 ```
 ? +task ![x]

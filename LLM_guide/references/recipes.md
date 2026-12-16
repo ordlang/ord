@@ -51,15 +51,15 @@ Urgent +_tag
 - `owner:: Anna Smith` is a reference to the `+person` node `Anna Smith`.
 - Add a `.txt` file per topic.
 
-## Journal days
+## Date nodes
 
-Day nodes are found by ID: `^journal-2026-10-22` for a day, `^journal-2026-W43` for a week, `^journal-2026-10` for a month. A day's label is `Thursday 22, 2026`. Which file and parent hold them is a tool setting; a common layout is one file per week, with the week at the top and its days in date order:
+Day nodes are found by ID: `^date-2026-10-22` for a day, `^date-2026-W43` for a week, `^date-2026-10` for a month. A day's label is `Thursday 22, 2026`. Which file and parent hold them is a tool setting; a common layout is one file per week, with the week at the top and its days in date order:
 
 ```
-Week 43, 2026 ^journal-2026-W43
-	Wednesday 21, 2026 ^journal-2026-10-21
+Week 43, 2026 ^date-2026-W43
+	Wednesday 21, 2026 ^date-2026-10-21
 		Called the plumber
-	Thursday 22, 2026 ^journal-2026-10-22
+	Thursday 22, 2026 ^date-2026-10-22
 		[ ] Buy tiles +task
 			due:: 2026-10-24
 		Meeting with Anna +meeting
@@ -68,7 +68,7 @@ Week 43, 2026 ^journal-2026-W43
 		? [ ] +task [[Anna]]
 ```
 
-- To add to a day: find `^journal-YYYY-MM-DD`. If it is missing, add it under its week or month in date order, labelled like its neighbours; if that is missing too, create it, in a file named like the existing journal files.
+- To add to a day: find `^date-YYYY-MM-DD`. If it is missing, add it under its week or month in date order, labelled like its neighbours; if that is missing too, create it, in a file named like the existing date files.
 - A week belongs to the year and month of its Thursday (ISO 8601).
 - Write the actual date; never `~today`.
 
@@ -119,7 +119,7 @@ Kitchen planning #home +meeting
 To list a task under today without moving it from its project:
 
 ```
-Thursday 22, 2026 ^journal-2026-10-22
+Thursday 22, 2026 ^date-2026-10-22
 	@ Send mapping draft to Anna
 ```
 
