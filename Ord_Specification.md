@@ -210,7 +210,7 @@ root
 ## 5. Quoting and spans
 
 - **C21.** The **quote character** is `"`. A **quoted string** is a `"`, content, and a `"`, and the content holds `"` only escaped (C22). A key, label, value or item is **quoted** when it is exactly one quoted string. The quotes are removed and the content is taken literally, whitespace included. Anything else is literal: `"a" and "b"` is unchanged, and so is `'a'`, since `'` is not a quote character. A backtick doesn't quote: `` `a` `` is the text `` `a` ``, backticks included, and only hides what is inside it (C25).
-- **C22.** Inside `"` quotes, JSON string escapes apply: `\"`, `\\`, `\/`, `\b`, `\f`, `\n`, `\r`, `\t`, `\uXXXX`. A backslash followed by anything else is not an escape: it is kept, with the next character, and gives a warning. `\u` without four hex digits after it is not an escape either. So `"\q"` reads as `\q`. Outside quoted strings, backtick spans included, a backslash is ordinary text in Core.
+- **C22.** Inside `"` quotes, JSON string escapes apply: `\"`, `\\`, `\/`, `\b`, `\f`, `\n`, `\r`, `\t`, `\uXXXX`. A backslash followed by anything else is not an escape: it is kept, with the next character, without a warning. `\u` without four hex digits after it is not an escape either. So `"\q"` reads as `\q`. Outside quoted strings, backtick spans included, a backslash is ordinary text in Core.
 - **C23.** Inside quotes and backtick spans, `::` and `;` are content.
 - **C24.** Spaces and tabs after a closing quote at the end of a line are ignored. This is the only exception to C8.
 - **C25.** A **span** hides `::` and `;`: they are content inside it (C5, C15). There are two kinds.
@@ -300,7 +300,6 @@ root
   field "e"
     "x `a;b` y"
     "z"
-! C22 2:6
 ```
 
 ## 6. Line
@@ -610,7 +609,6 @@ These are recommendations for writers and editors. A file that doesn't follow th
 |---|---|---|---|
 | `C3.1` | warning | A whitespace character other than space or tab starts a line's text, after the indent | that character |
 | `C3.2` | warning | A whitespace character other than space or tab is next to a `::` outside spans, or separated from it only by spaces and tabs | that character |
-| `C22` | warning | A backslash in `"` quotes is not followed by an escape character | the backslash |
 | `C29` | warning | A block has no closing line and runs to the end of the file | the opening line's first character after the indent |
 | `C49` | warning | A line holds bytes that aren't valid UTF-8, once per line | the first character read from them |
 
