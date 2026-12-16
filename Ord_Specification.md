@@ -10,7 +10,7 @@ The spec has three parts:
 
 - **Part 1, Core Ord.** The syntax and the data model: everything a parser and a writer need.
 - **Part 2, Label syntax.** Inline fields and triggers, the shortform for system fields such as `+type`, `#tag`, `^id` and `[x]`, read out of labels and items, and value forms such as numbers and dates. Core doesn't depend on it.
-- **Part 3, Files.** Which files are Ord: workspaces, `.txt` and `.ord`, and their types.
+- **Part 3, Files and workspaces.** What a workspace is, how a folder with an `Ord.workspace` file defines one, and which files are Ord.
 
 Companion documents build on it:
 
@@ -593,7 +593,7 @@ c:: d⟨U+000D⟩
 
 ## 10a. Writing conventions (non-normative)
 
-These are recommendations for writers. A file that doesn't follow them is still valid. How editors cycle and show states, W2 and W3, is in [Editor behaviour](Editor_behaviour.md).
+These are recommendations for writers. A file that doesn't follow them is still valid. How editors cycle and show states, W2 and W3, is in [Ord web editor](Ord_web_editor.md).
 
 - **W1.** Write a node's fields before its child nodes. Readers accept them in any order (C12).
 
@@ -1070,14 +1070,15 @@ Codes, severities and positions work as in section 11.
 
 ---
 
-# Part 3: Files
+# Part 3: Files and workspaces
 
-## 20. Files
+## 20. Files and workspaces
 
-These rules are for tools that find files. A reader is given a file and reads it as Ord.
+These rules say what a workspace is, and are for tools that find files. A reader is given a file and reads it as Ord.
 
-- **F1.** An Ord file has no header line and states no version: the workspace (F3), or the extension `.ord`, is what makes a file Ord. Tools don't guess from the content. `.txt` is the usual extension; `.ord` tells an editor to treat a file as Ord anywhere, and is redundant inside a workspace.
+- **F6.** A **workspace** is a set of files read together, each with a path and its text. How a tool gets them is its own: the files of a folder (F4), text fields in a web page, or the files of a test ([Semantics](Semantics.md) M70) are all workspaces, and one file alone is a workspace of one. A path is relative, with `/` between folders, as `notes/plan.txt`, and names one file of the workspace. A file whose path ends in `.csv` or `.tsv`, in any letter case, is a CSV file ([CSV mapping](CSV_mapping.md) V1), and every other file is an Ord file. What the specs say about a workspace holds for any workspace, however it is defined.
+- **F1.** An Ord file has no header line and states no version: being in a workspace (F6), or the extension `.ord`, is what makes a file Ord. Tools don't guess from the content. `.txt` is the usual extension; `.ord` tells an editor to treat a file as Ord anywhere, and is redundant inside a workspace.
 - **F2.** Its media type is `text/plain; charset=utf-8`, since no media type is registered for Ord. On Apple platforms, `.ord` is the uniform type `com.pensiveworks.ord`, which conforms to `public.plain-text`, so apps that don't know Ord open it as text.
-- **F3.** In a workspace, `.txt` files, files without an extension and `.ord` files are read as Ord, so `.ord.txt` is too. Outside a workspace, only `.ord` files are, so a tool never claims `.txt` or extensionless files in general. Which language an editor opens a file in is the editor's ([Editor behaviour](Editor_behaviour.md) E10).
-- **F4.** A **workspace** is a folder that holds a workspace file, with everything under it. A file belongs to the nearest workspace above it, its own folder included.
-- **F5.** A **workspace file** is named `Ord.workspace`, in any letter case, such as `ord.workspace`. It is an Ord file, though its name doesn't end in `.ord`. What it holds is a convention, not a requirement. Other names, such as `workspace.ord`, are ordinary files.
+- **F3.** In a folder workspace (F4), its `.txt` files, files without an extension and `.ord` files are its Ord files, so `.ord.txt` is too, and its `.csv` and `.tsv` files are its CSV files; other files aren't in it. Their paths are relative to the folder. Outside a folder workspace, only `.ord` files are Ord, so a tool never claims `.txt` or extensionless files in general. Which language an editor opens a file in is the editor's ([Ord web editor](Ord_web_editor.md) E8).
+- **F4.** Ord defines workspaces in files: a folder that holds a workspace file (F5) is a **folder workspace**, with everything under it. A file belongs to the nearest folder workspace above it, its own folder included.
+- **F5.** A **workspace file** is named `Ord.workspace`, in any letter case, such as `ord.workspace`. It marks the folder of a workspace (F4) and has no other role: it is an Ord file of the workspace, though its name doesn't end in `.ord`, read as any other. Other names, such as `workspace.ord`, are ordinary files.

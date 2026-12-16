@@ -2,18 +2,26 @@
 
 From 0.4.0-draft, the specs in this repository share one version: the [Ord specification](Ord_Specification.md), [Test format](Test_format.md), [Semantics](Semantics.md), [JSON mapping](JSON_mapping.md), [CSV mapping](CSV_mapping.md), the informative [Grammar](Grammar.md) and, from 0.6.0-draft, the informative [LLM guide](LLM_guide/GUIDE.md). Before that, each spec had its own version, listed under its name below.
 
-**Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2, M88.1, M60.1, M85.1, M90.
+**Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2, M88.1, M60.1, M85.1, M90, V16.1.
 
 ## Unreleased
 
-### Editor behaviour
+### Workspaces
 
-- New informative companion, [Editor behaviour](Editor_behaviour.md): how editors show things, what they suggest and when they write, moved out of the normative specs so that they say only what files mean and what is written into them. Rules start with `E`. Nothing in it changes what a file means or what a tool writes. LLM guide: no change.
-- E1 to E10 hold what M19, M24, M39, M41, M46, M48, M50, M52, M84, M85, M87, M88, M89, M95, M97, L36, F3 and V16 said about editors. W2 and W3 move here from the Spec and keep their IDs.
+- F6, new: a **workspace** is a set of files read together, each with a path and its text, however a tool gets them: a folder, text fields in a web page, the files of a test, or one file alone. Everything the specs say about a workspace holds for any of them. F3 to F5: a folder with an `Ord.workspace` file is Ord's own way to define one, a **folder workspace**. The workspace file marks the folder and has no other role: it is read as any other Ord file, and its settings no longer come first (M96).
+- M5, M11 (`_file`), M41: paths are the files' paths in the workspace, not relative to a folder.
+- M77: formulas are evaluated in a time zone the tool gives, as it gives the time now; the `time zone` setting is the Ord web editor's.
+- V16: CSV files have no settings. A CSV mapper takes `label column` and `delimiter` as options from the tool, else the guesses V3 and V5 make; a file whose labels aren't in its first column is better given a `_label` column. `V16.1` is retired.
+
+### Ord web editor
+
+- New informative companion, [Ord web editor](Ord_web_editor.md): the reference editor's spec. It holds what isn't part of the language, moved out of the normative specs so that they say only what files mean and what is written into them.
+- Workspace features: settings (M96), the workspace's name (M88), pins (M89, with `M89.1` to `M89.3`) and built-in nodes (M95) move here from Semantics and keep their IDs, and the journal (E1) from its informative note. `_today` is gone. Semantics keeps `_setting` as a system type whose field lines are data, and leaves IDs that start with `_` for nodes a tool makes (M92).
+- Editor behaviour, E2 to E8: how the editor shows things, what it suggests and when it writes, from M19, M24, M39, M41, M46, M48, M50, M52, M84, M85, M87, M97, L36 and F3. W2 and W3 move here from the Spec and keep their IDs.
 
 ### Spec
 
-- W2, W3: moved to Editor behaviour. L36, F3, section 20: what editors do is in Editor behaviour.
+- W2, W3: moved to the Ord web editor. L36, F3: what editors do is in the Ord web editor.
 
 - C22: a backslash in `"` quotes that starts no escape is kept, with the next character, without a warning. The diagnostic `C22` is gone.
 - L36, new: JSONata 2.3 template strings, `<<text {expression}>>` and `«…»`, are a `_result` formula as a whole label (its types, ID, tags and inline fields may follow) or a whole field item, as a quoted one is whole, and inside any formula. Inside other text, they are text. Read as JSONata reads them; one whose `<<` a space or tab follows is text unless it has a `{…}` expression, so `« {1+1}»` is a template and `« Bonjour »` is text. A tool shows the result in the template's place and doesn't write it. C15: a template hides `;`.
@@ -21,12 +29,11 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Semantics
 
-- M2, M3: a rule is normative when what it decides can be checked from the files: the graph dump, the diagnostics, or what a tool writes (`change` tests). How things are shown, suggestions, and when a tool writes are implementation; the recommendations are in Editor behaviour.
+- M2, M3: a rule is normative when what it decides can be checked from the files: the graph dump, the diagnostics, or what a tool writes (`change` tests). How things are shown, suggestions, and when a tool writes are implementation; the Ord web editor's are in its spec.
 - M39: an item's **text**, a node as its label, a function as `ƒ($x)` and an object in one line, is defined here, not as what an editor shows. M72: the graph dump's `calc` lines use it, and list a search's results in its result order (M62), not as an editor lists them.
 - M62: a search node's result order without `sort` is normative, not an editor's.
 - M23: references resolve from the names as written, then again after the formulas are evaluated, at most twice, so the graph doesn't depend on how the workspace was edited.
 - M43: when a formula is evaluated again is implementation. M93: a tool may evaluate an `_id` formula again before it makes an ID up.
-- M95: what each built-in node holds is the tool's; Editor behaviour E4 lists it.
 - M94: a checkbox is M66, not M19.
 - M11, L2, L10, M21: the system field `_link` is now `_reference`. `[[Anna]]` is short for `[_reference:: [[Anna]]]`; `_link` is a reserved key (M92) like any other.
 - M11, M41: the new system field `_backlinks`, `B`, the nodes that refer to a node by the referring field's key, and `F` for `_file`.
@@ -48,12 +55,12 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### CSV mapping
 
-- V16: an editor writing its guesses for a CSV file's settings is in Editor behaviour E9.
 - V16: the CSV files' settings are `csv` under `workspace` on a `+_setting` node (Semantics M96), not a `csv::` field line anywhere in the workspace file.
 
 ### LLM guide
 
 - GUIDE.md, brief.md: settings on a `+_setting` node (M96); pins under `workspace › pinned`.
+- GUIDE.md: a workspace is any set of files; settings, pins and built-in nodes are the Ord web editor's; `^_today` is gone. csv.md, diagnostics.md: CSV files have no settings.
 
 ## 0.9.0-draft (2026-12-08)
 

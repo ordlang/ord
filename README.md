@@ -18,18 +18,18 @@ Version **0.9.0-draft**. The specs are drafts: before 1.0.0, any version can cha
 
 | File | Status | What it covers |
 |---|---|---|
-| [Ord_Specification.md](Ord_Specification.md) | normative | The syntax and data model (Part 1), label syntax: inline fields, triggers and value forms (Part 2), and which files are Ord (Part 3). Start here. |
+| [Ord_Specification.md](Ord_Specification.md) | normative | The syntax and data model (Part 1), label syntax: inline fields, triggers and value forms (Part 2), and workspaces and which files are Ord (Part 3). Start here. |
 | [Test_format.md](Test_format.md) | normative | The AST dump that tests compare against, and how tests are written and run. |
 | [Semantics.md](Semantics.md) | normative | What a workspace means: ownership, types, IDs, references, states, formulas and queries. |
 | [JSON_mapping.md](JSON_mapping.md) | normative | How JSON maps to and from the data model. |
 | [CSV_mapping.md](CSV_mapping.md) | normative | How CSV files map to and from the data model, a row per node. |
-| [Editor_behaviour.md](Editor_behaviour.md) | informative | What editors are recommended to do: how they show results, mirrors and states, what they suggest, and when they write what the specs say tools write. |
+| [Ord_web_editor.md](Ord_web_editor.md) | informative | The Ord web editor, Ord's reference editor: features that aren't part of the language (settings, the workspace's name, pins, the journal and built-in nodes), how it shows things, what it suggests, and when it writes what the specs say tools write. |
 | [Grammar.md](Grammar.md) | informative | An ABNF grammar and a parsing strategy. |
 | [LLM_guide/brief.md](LLM_guide/brief.md) | informative | Ord in brief: the syntax on one page, with rules and right and wrong examples. Published at ordlang.org/brief.md. |
 | [LLM_guide/GUIDE.md](LLM_guide/GUIDE.md) | informative | Writing Ord, for language models, building on the brief: what a workspace means, editing well, formulas, queries and gotchas, with references. The brief and the guide are copied by tools such as Claude skills, pinned by commit. |
 | [CHANGELOG.md](CHANGELOG.md) | informative | What changed in each version, and retired rule IDs. |
 
-Every rule has a permanent ID, such as `C5` (Core), `L11` (label syntax), `F3` (files), `D` and `T` (test format), `M` (Semantics), `J` (JSON), `V` (CSV) and `E` (editor behaviour). IDs never change and are never reused.
+Every rule has a permanent ID, such as `C5` (Core), `L11` (label syntax), `F3` (files), `D` and `T` (test format), `M` (Semantics), `J` (JSON), `V` (CSV) and `E` (the Ord web editor). IDs never change and are never reused.
 
 ## Conformance
 
