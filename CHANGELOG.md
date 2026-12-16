@@ -16,7 +16,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - M11, L2, L10, M21: the system field `_link` is now `_reference`. `[[Anna]]` is short for `[_reference:: [[Anna]]]`; `_link` is a reserved key (M92) like any other.
 - M11, M41: the new system field `_backlinks`, `B`, the nodes that refer to a node by the referring field's key, and `F` for `_file`.
 - M90 retired: a tool may warn about paths that only work on one machine, as a diagnostic of its own (M3).
-- M10.1, new: the warning for a field given different values on one node, on its lines, inline or by a tag (M47).
+- M10: a field key written more than once on a node is normal: each value, from its lines, inline fields or a tag (M47), adds to the field's list. There is no warning for it.
 - M48.1 widened: a path link (L14) that names no file is the warning too.
 - M89.1 to M89.3, new: the pins' warnings, a mirror, a reference with more text, and a path that names nothing.
 - M24: a field definition's new `reference` setting. `reference:: true` makes a field a reference field to any node, so a plain value is a reference without `[[…]]`; with `options` that name types, to nodes of those types. `reference:: false` with `options` that name a type is the new error `M24.1`. M56 and the `_field` system type list it. A nested field definition named `reference` is now this setting. M47: on a reference field whose `options` name no type, a tag never names a node.
