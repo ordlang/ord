@@ -4,6 +4,12 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 **Retired IDs.** These rule IDs were removed and are never reused: C17, C18, C20, C28, C39, L9, L15, J13, J14, M9, M19.1, M19.2, M20.2, M30.1 to M30.4, M32 to M35, M38, J1, J1.1, J1.2, J1.3, J3a, J16, V10, M14.2, M88.1, M60.1, M85.1, M90, V16.1.
 
+## Unreleased
+
+### Spec
+
+- L14: a **URL or path in angle brackets**, `<./local file.txt>` or `<https://example.com>`, is a `_url` too, read without the brackets, so a path to a file with spaces needs no Markdown link. It starts as a bare URL or path does, holds no `<` or `>`, and ends at its `>` on the same line; `<local file.txt>` and an unclosed `<./x` are text. A URL or path, bare or in angle brackets, may also start right after a `(` or `[` that starts as L3 says, so `(https://example.com)` and `[./a.pdf]` are URLs, and a trailing `]` is not part of a bare one, as `)` isn't. Grammar: `angle-url`, `angle-path`.
+
 ## 0.10.0-draft (2026-12-17)
 
 ### Workspaces
@@ -24,7 +30,6 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Spec
 
-- L14: a **URL or path in angle brackets**, `<./local file.txt>` or `<https://example.com>`, is a `_url` too, read without the brackets, so a path to a file with spaces needs no Markdown link. It starts as a bare URL or path does, holds no `<` or `>`, and ends at its `>` on the same line; `<local file.txt>` and an unclosed `<./x` are text. A URL or path, bare or in angle brackets, may also start right after a `(` or `[` that starts as L3 says, so `(https://example.com)` and `[./a.pdf]` are URLs, and a trailing `]` is not part of a bare one, as `)` isn't. Grammar: `angle-url`, `angle-path`.
 - W2, W3: moved to the Ord web editor. L36, F3: what editors do is in the Ord web editor.
 
 - C22: a backslash in `"` quotes that starts no escape is kept, with the next character, without a warning. The diagnostic `C22` is gone.
