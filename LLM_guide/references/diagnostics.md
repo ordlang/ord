@@ -33,7 +33,6 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `M20.1` | Two nodes share an ID | Rename one ID and its references |
 | `M20.3` | An ID isn't a name (`^12`) | Start it with a letter |
 | `M22.1` | A reference's ID matches no node | Fix the ID, or add it to the intended node |
-| `M22.2` | `[[Label^id]]` whose label no longer matches | Update the label in the link |
 | `M22.3` | Text that is one node's ID and another's label; the ID wins | Use `[[^id]]` or `[["Label"]]` to say which |
 | `M23.1` | A label matches no node (of the field's types) | Fix the spelling, create the node, or reference by ID |
 | `M23.2` | A label matches several nodes | Reference by ID |
