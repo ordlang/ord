@@ -17,6 +17,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - New informative companion, [Ord web editor](Ord_web_editor.md): the reference editor's spec. It holds what isn't part of the language, moved out of the normative specs so that they say only what files mean and what is written into them.
 - Workspace features: settings (M96), the workspace's name (M88), pins (M89, with `M89.1` to `M89.3`) and built-in nodes (M95) move here from Semantics and keep their IDs, and date nodes (E1) from the journal's informative note. `_today` is gone. Semantics keeps `_setting` as a system type whose field lines are data, and leaves IDs that start with `_` for nodes a tool makes (M92).
+- M95: `_version` is a built-in node too: the versions of the specification, the editor and its server.
 - E1: the journal is now **date nodes**: their IDs are `date-` and the date, as `^date-2026-10-12`, and their setting is `date`, not `journal`. Semantics M74's example follows.
 - Commands, new (section 5): E9, each command has a stable **name**, as `today` or `cycle-state`, that files use in place of its palette label; E10, the `shortcut` editor setting, a field line per command name with its keys; M89, a pin can be a command, `command:: today`, by its name. W2 moves into this section.
 - Editor behaviour, E2 to E8: how the editor shows things, what it suggests and when it writes, from M19, M24, M39, M41, M46, M48, M50, M52, M84, M85, M87, M97, L36 and F3. W2 and W3 move here from the Spec and keep their IDs.

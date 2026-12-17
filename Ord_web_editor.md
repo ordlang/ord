@@ -23,6 +23,7 @@ Other editors may follow it, so that a person moving between them finds the same
   - `_shortcuts`: the editor's keyboard shortcuts in effect, each key with its command's name (E9) and what it does, those `shortcut` sets (E10) first
   - `_problems`: every error and warning, by file
   - `_unresolved`: the references, mirrors and paths that name nothing (M22.1, M23.1, M23.2, M48.1)
+  - `_version`: the versions of the Ord specification the editor implements, of the editor, and of any server it uses
 
   In the editor, a reference to one, as `[[^_index]]` or `@ ^_index`, resolves without a diagnostic. A built-in node is in no file: a mirror of it shows the lines the editor makes for it, which are virtual (M86) and read-only, never written into a file, no query result (M60) and no suggestion for a reference.
 
