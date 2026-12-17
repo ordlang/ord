@@ -53,7 +53,17 @@ Urgent +_tag
 
 ## Date nodes
 
-Day nodes are found by ID: `^date-2026-10-22` for a day, `^date-2026-W43` for a week, `^date-2026-10` for a month. A day's label is `Thursday 22, 2026`. Which file and parent hold them is a tool setting; a common layout is one file per week, with the week at the top and its days in date order:
+Day nodes are found by ID: `^date-2026-10-22` for a day, `^date-2026-W43` for a week, `^date-2026-10` for a month. A day's label is `Thursday 22, 2026`. Which file and parent hold them is a tool setting. In the Ord web editor (E1) it is `date::` under `workspace::` on a `+_setting` node, with `file:: year` (the default: `date-2026.ord`, days under months), `month` (`date-2026-10.ord`, days under weeks under the month) or `week` (`date-2026-W43.ord`), and `folder::` for where the files go:
+
+```
+Settings +_setting
+	workspace::
+		date::
+			file:: week
+			folder:: dates/
+```
+
+One file per week has the week at the top and its days in date order:
 
 ```
 Week 43, 2026 ^date-2026-W43

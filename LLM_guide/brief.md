@@ -2,7 +2,7 @@
 
 Version 0.10.0-draft, 2026-12-17.
 
-> Ord is a plain-text outline format. One line is one node, indentation makes the tree, and `key:: value` lines make the outline structured data. Files are UTF-8 text, usually `.txt` in a workspace (a folder with an `Ord.workspace` file) or `.ord` anywhere. This page is enough to read and write Ord correctly.
+> Ord is a plain-text outline format. One line is one node, indentation makes the tree, and `key:: value` lines make the outline structured data. Files are UTF-8 text, usually `.txt` in a workspace (a set of files read together, most often a folder with an `Ord.workspace` file) or `.ord` anywhere. This page is enough to read and write Ord correctly.
 
 ## Lines and the tree
 

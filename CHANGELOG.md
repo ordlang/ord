@@ -64,6 +64,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - GUIDE.md, brief.md: settings on a `+_setting` node (M96); pins under `workspace › pinned`.
 - GUIDE.md: a workspace is any set of files; settings, pins and built-in nodes are the Ord web editor's; `^_today` is gone; journal nodes are date nodes, `^date-2026-10-12`, with the `date::` setting. csv.md, diagnostics.md: CSV files have no settings. formulas.md, queries.md, recipes.md: date nodes.
+- GUIDE.md: cites the Ord web editor as an informative companion; pinned commands and `editor › shortcut` by command name (E9, E10); gotchas for 0.10: date nodes in place of the journal, `^_today`, settings in path order, CSV options, command names. recipes.md: the `date::` setting and the date files' names. brief.md: a workspace is a set of files.
 
 ## 0.9.0-draft (2026-12-08)
 
