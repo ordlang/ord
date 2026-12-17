@@ -1,6 +1,6 @@
 # Ord specification
 
-Version 0.9.0-draft, 2026-12-08.
+Version 0.10.0-draft, 2026-12-17.
 
 ## Introduction
 

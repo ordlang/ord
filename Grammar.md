@@ -1,6 +1,6 @@
 # Ord grammar
 
-Version 0.9.0-draft, 2026-12-08. An informative (non-normative) companion to [Ord specification](Ord_Specification.md), of the same version: an ABNF grammar and one way to read a file. The prose of the Spec is what conforms.
+Version 0.10.0-draft, 2026-12-17. An informative (non-normative) companion to [Ord specification](Ord_Specification.md), of the same version: an ABNF grammar and one way to read a file. The prose of the Spec is what conforms.
 
 ## 1. Grammar
 
