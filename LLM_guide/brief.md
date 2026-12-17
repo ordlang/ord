@@ -50,7 +50,7 @@ Marks are shorthand for system fields, whose keys start with `_`. They can be wr
 | `[#Ord notes]` | a tag that is more than a name | `[_tags:: Ord notes]` |
 | `^t9x1` | ID, one per node | `[_id:: t9x1]` |
 | `[[Label]]`, `[[t9x1]]`, `[[Label^t9x1]]` | link to another node by label, ID or both | `[_reference:: [[Label]]]` |
-| `https://…`, `./file.pdf`, `<./my file.pdf>`, `[text](url)` | link to a URL or file; `<…>` for a path with spaces | `[_url:: …]` |
+| `https://…`, `./file.pdf`, `<./my file.pdf>`, `[text](url)` | link to a URL or file; `<…>` for a path with spaces; may follow `(` or `[` | `[_url:: …]` |
 | `=(net * 1.25)` | a computed value | `[_result:: =(net * 1.25)]` |
 | `@ Label`, `@ Label^t9x1` | a mirror: shows that node here. Only at the start of the line | `[_mirror:: Label]` |
 | `? +task [ ]` | a search, the only way to write one. Only at the start of the line | the type `search` and `query:: +task [ ]`, never written so |

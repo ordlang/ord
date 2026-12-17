@@ -89,13 +89,16 @@ paren-char    = %x00-09 / %x0B-21 / %x23-26 / %x2A-5F / %x61-10FFFF
 path-char     = %x00-08 / %x0B-1F / %x21 / %x23-26 / %x2A-3A / %x3C-5F / %x61-10FFFF
                 ; not space, tab or ";" either
 
-url           = bare-url / bare-path / angle-path / md-link ; L14
-bare-url      = ALPHA *( ALPHA / DIGIT / "+" / "-" / "." ) "://" *non-ws
+url           = bare-url / bare-path / angle-url / angle-path / md-link ; L14
+                ; all but md-link start as L3 says, or right after a "(" or "[" that does and is part of no other form
+bare-url      = scheme "://" *non-ws
+scheme        = ALPHA *( ALPHA / DIGIT / "+" / "-" / "." )
 bare-path     = ( "./" / "../" / "~/" / "/" ) path-start *non-ws
 path-start    = %x00-08 / %x0B-1F / %x21-2E / %x30-10FFFF   ; not whitespace or "/"
-                ; a bare URL or path doesn't take a trailing . , ; : ! ? or )
+                ; a bare URL or path doesn't take a trailing . , ; : ! ? ) or ]
+angle-url     = "<" scheme "://" *angle-char ">"
 angle-path    = "<" ( "./" / "../" / "~/" / "/" ) angle-start *angle-char ">"
-                ; reads as the path without "<" and ">", which may hold spaces
+                ; read without "<" and ">", and may hold spaces
 angle-start   = %x00-08 / %x0B-1F / %x21-2E / %x30-3B / %x3D / %x3F-10FFFF ; not whitespace, "/", "<" or ">"
 angle-char    = %x00-09 / %x0B-3B / %x3D / %x3F-10FFFF      ; not LF, "<" or ">"
 md-link       = "[" *md-text "]" "(" ( "<" *md-angle ">" / 1*md-target ) ")"
