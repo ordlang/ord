@@ -1,6 +1,6 @@
 # Ord web editor
 
-Version 0.9.0-draft, 2026-12-08. An informative companion to the [Ord specification](Ord_Specification.md) and [Semantics](Semantics.md), of the same version.
+Version 0.10.0-draft, 2026-12-17. An informative companion to the [Ord specification](Ord_Specification.md) and [Semantics](Semantics.md), of the same version.
 
 The Ord web editor is Ord's reference editor. This document says how it is built, in two parts:
 
