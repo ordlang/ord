@@ -977,8 +977,8 @@ root
       "<<{a} and b>>"
     field "_types" inline
       "task"
-! L12 7:21
-! L10 8:8
+! L12 9:21
+! L10 10:8
 ```
 
 ```example labels L6 L10 L20 D12 D13 D14
