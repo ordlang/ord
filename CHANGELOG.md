@@ -24,6 +24,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Spec
 
+- L14: a **path in angle brackets**, `<./local file.txt>`, is a `_url` too, read as the path without the brackets, so a path to a file with spaces needs no Markdown link. It starts as a bare path does, with `./`, `../`, `~/` or `/`, holds no `<` or `>`, and ends at its `>` on the same line; `<local file.txt>` and an unclosed `<./x` are text. Grammar: `angle-path`.
 - W2, W3: moved to the Ord web editor. L36, F3: what editors do is in the Ord web editor.
 
 - C22: a backslash in `"` quotes that starts no escape is kept, with the next character, without a warning. The diagnostic `C22` is gone.

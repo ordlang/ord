@@ -89,11 +89,15 @@ paren-char    = %x00-09 / %x0B-21 / %x23-26 / %x2A-5F / %x61-10FFFF
 path-char     = %x00-08 / %x0B-1F / %x21 / %x23-26 / %x2A-3A / %x3C-5F / %x61-10FFFF
                 ; not space, tab or ";" either
 
-url           = bare-url / bare-path / md-link              ; L14
+url           = bare-url / bare-path / angle-path / md-link ; L14
 bare-url      = ALPHA *( ALPHA / DIGIT / "+" / "-" / "." ) "://" *non-ws
 bare-path     = ( "./" / "../" / "~/" / "/" ) path-start *non-ws
 path-start    = %x00-08 / %x0B-1F / %x21-2E / %x30-10FFFF   ; not whitespace or "/"
                 ; a bare URL or path doesn't take a trailing . , ; : ! ? or )
+angle-path    = "<" ( "./" / "../" / "~/" / "/" ) angle-start *angle-char ">"
+                ; reads as the path without "<" and ">", which may hold spaces
+angle-start   = %x00-08 / %x0B-1F / %x21-2E / %x30-3B / %x3D / %x3F-10FFFF ; not whitespace, "/", "<" or ">"
+angle-char    = %x00-09 / %x0B-3B / %x3D / %x3F-10FFFF      ; not LF, "<" or ">"
 md-link       = "[" *md-text "]" "(" ( "<" *md-angle ">" / 1*md-target ) ")"
                 ; can start anywhere, reads as the target
 md-text       = %x00-09 / %x0B-5C / %x5E-10FFFF             ; not LF or "]"
