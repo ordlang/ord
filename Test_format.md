@@ -24,7 +24,7 @@ The **dump** is a text form of the data model (Spec, section 1). Read tests comp
 
 ### A3. Ranges
 
-- **D9.** With the ranges option, each element that comes from the source ends with `@start-end`. A position is `line:column`. Lines and columns start at 1, a column counts characters, and a tab counts as 1 (C9). The end is the position just after the element's last character.
+- **D9.** With the ranges option, each element that comes from the source ends with `@start-end`. A position is `line:column`. Lines and columns start at 1, a column counts characters, and a tab counts as 1. The end is the position just after the element's last character.
 - **D10.** The range of a node or field is its line after the indent, up to the line ending. A block's range runs from its opening line through its closing line, or through the last line of the file. A text item's range is its text, quotes included, without the `;` and whitespace touching it. A field read from a label (D12) covers the form as written, and its items cover their value text, or the marker for `_state`. The root, anonymous nodes and `label` lines have no range.
 
 ### A4. Label syntax
