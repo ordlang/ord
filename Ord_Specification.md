@@ -304,7 +304,7 @@ root
 
 ## 6. Line
 
-- **C4.** The **indent** is the leading spaces and tabs. A line with nothing after its indent is **blank**.
+- **C4.** The **indent** is the leading spaces and tabs. A line with nothing after its indent is **blank**. The indent gives the line its level in the tree (C9); the text after it starts at its first other character.
 - **C5.** The **separator** is the first `::` after the indent that is not inside a span (C25) or a bracket (C51), together with any spaces and tabs touching it. What follows it doesn't matter, so `due::2026-10-10` is a field line, just like `due:: 2026-10-10`: a line that looks like a field is a field.
   - So a line that is exactly one quoted string is always a node, even when it contains `::`.
 - **C6.** With a separator, the **key** is the text before it and the **value** is the text after it.
@@ -364,7 +364,9 @@ root
 
 ## 7. Tree
 
-- **C9.** The parent of a line is the nearest preceding non-blank line with a smaller indent. If there is none, the line is a root. Indent is counted in characters; a tab and a space each count as 1.
+- **C9.** A line's **level** is read from its indent, in one kind of character: its first one, a tab or a space. Each tab of the run of tabs it starts is one level, and each two spaces of the run of spaces it starts are one level. The rest of the indent adds no level: spaces after tabs, tabs after spaces, and the last space of an odd run of spaces. It is read as part of the indent all the same, not as text, with a warning, and a writer doesn't write it (C44). So a line is never deeper than it looks for a hidden space at the start of its text. The parent of a line is the nearest preceding non-blank line with a lower level. If there is none, the line is a root.
+  - A file is indented in one kind of character, the first character of its first indented line. A line whose indent starts with the other kind is read as C9 says, with a warning: a tab and a run of spaces look alike, but are levels apart.
+  - Only the lines that make the tree are read so: not blank lines (C10), nor lines inside a block (C30) or a formula over several lines (C52).
 - **C10.** Blank lines don't affect the tree.
 
 ```example C4 C9 C10 C12 C14
@@ -373,7 +375,6 @@ Project
 →→due:: 2026-10-20
 ␣␣
 →Task two
-␣␣Mixed indent child
 Second root
 .
 root
@@ -382,8 +383,61 @@ root
       field "due"
         "2026-10-20"
     node "Task two"
-      node "Mixed indent child"
   node "Second root"
+```
+
+A space after the tabs adds no level: `+_type` is still the parent of the line under it, as it looks.
+
+```example C9
+Type
+→␣+_type
+→→fields::
+→␣␣Spaces after a tab
+.
+root
+  node "Type"
+    node "+_type"
+      field "fields"
+    node "Spaces after a tab"
+! C9.1 2:2
+! C9.1 4:2
+```
+
+Two spaces are one level, and an odd space adds none.
+
+```example C9
+a
+␣␣b
+␣␣␣c
+␣␣␣␣d
+␣e
+.
+root
+  node "a"
+    node "b"
+    node "c"
+      node "d"
+  node "e"
+! C9.1 3:3
+! C9.1 5:1
+```
+
+A file indented with tabs, with lines indented with spaces: each line is read in the kind it starts with.
+
+```example C9
+a
+→b
+␣␣c
+␣␣→d
+.
+root
+  node "a"
+    node "b"
+    node "c"
+    node "d"
+! C9.2 3:1
+! C9.2 4:1
+! C9.1 4:3
 ```
 
 ## 8. Fields and nodes
@@ -518,7 +572,7 @@ root
 - **C32.** A label that is a block is written as its lines, each with the node's indent, not quoted. A label is a block when its first line is a fence with no backtick after it, its last line would end the block (C29), it has at least two lines, no line in between would end the block, and no line ends with `\r` (C1).
 - **C42.** A field line is its key, `::`, one space and its inline items (C43): `key:: value`. Without inline items it is `key::`. A field's nodes, and the fields its anonymous node holds, are its child lines (C13). A node with an empty label is written `""` (C26). Only a label that is empty and not quoted in the model is written `::`; a tool that creates a node with an empty label makes the label quoted, `""`, as the JSON mapping does (J11).
 - **C43.** Inline items are written in order, separated by `;` and a space: `a; b`.
-- **C44.** Root lines have no indent. In an edit, a new line copies the indent of a sibling next to it. Without one, it gets its parent's indent plus one step. A step is a tab, unless the file is indented only with spaces; then it is the most common difference in indent between a line and its parent. Writing a model and `fmt` indent with one tab per level.
+- **C44.** Root lines have no indent. In an edit, a new line copies the indent of a sibling next to it, without what adds no level (C9). Without one, it gets its parent's indent plus one step. A step is a tab, unless the file is indented only with spaces; then it is the most common difference in indent between a line and its parent. A line an edit writes is indented in whole steps, without what adds no level. Writing a model and `fmt` indent with one tab per level.
 - **C45.** A new file uses `\n` line endings, ends with a line ending and has no BOM. An edit keeps the file's line ending, taken from its first line (`\n` if there is none), whether its last line has an ending, and any BOM. `fmt` edits every line (C41), so it keeps them too, and every line gets the file's line ending.
 - **C46.** Writing a model gives no blank lines. Edits and `fmt` don't add, remove or merge blank lines, but `fmt` removes the spaces and tabs from blank lines outside blocks.
 - **C48.** In an edit, a new field goes after the node's last field and that field's child lines, or right after the node line when it has no fields. A new child node goes after the node's last child and its child lines.
@@ -607,6 +661,8 @@ These are recommendations for writers. A file that doesn't follow them is still 
 |---|---|---|---|
 | `C3.1` | warning | A whitespace character other than space or tab starts a line's text, after the indent | that character |
 | `C3.2` | warning | A whitespace character other than space or tab is next to a `::` outside spans, or separated from it only by spaces and tabs | that character |
+| `C9.1` | warning | A line's indent holds characters that add no level: spaces after tabs, tabs after spaces, or the last space of an odd run, once per line | the first of them |
+| `C9.2` | warning | A line's indent starts with a tab in a file indented with spaces, or with a space in a file indented with tabs | the line's first character |
 | `C29` | warning | A block has no closing line and runs to the end of the file | the opening line's first character after the indent |
 | `C49` | warning | A line holds bytes that aren't valid UTF-8, once per line | the first character read from them |
 

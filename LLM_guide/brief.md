@@ -149,7 +149,7 @@ Ord maps to JSON and back. What is under a node in Ord is under its label in JSO
 
 ## Rules for writing Ord
 
-1. Indent with tabs, one per level.
+1. Indent with tabs, one per level, and nothing else: no space between the tabs and the line's text. A space there adds no level, and is a warning (C9.1).
 2. Notes, comments and prose about a node are added as child lines under it.
 3. Use fields for data points, attributes you would filter or compare on, references, and other structured information that is repeated on several nodes.
 4. Write a node's fields before its child nodes.
