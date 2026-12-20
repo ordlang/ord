@@ -11,7 +11,10 @@ Task +_type
 	name:: task
 	color:: project
 	checkbox:: true
-	state:: someday [s] > waiting
+	state::
+		someday::
+			marker:: s
+			base:: waiting
 	fields::
 		due::
 		owner::

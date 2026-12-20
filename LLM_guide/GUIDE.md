@@ -24,7 +24,12 @@ More detail, loaded when needed:
   	name:: task
   	color:: blue
   	checkbox:: true
-  	state:: review [r] > in-progress | shipped > done
+  	state::
+  		review::
+  			marker:: r
+  			base:: in-progress
+  		shipped::
+  			base:: done
   	fields::
   		due::
   		owner::
@@ -56,7 +61,7 @@ More detail, loaded when needed:
 - **References (M21 to M24).** Links, `_reference` and `_mirror` values, mirror values (`attendees:: @Anna Smith`), plain values of a reference field (`reference:: true` or `options:: +type`), tags on a reference field with `tags:: true`, and CSV `_parent` cells. Plain values of any other field are text, even when they name a node.
 - **Resolving (M22, M23).** Text that could be either matches an ID first, then a label by its name: the label without the tags at its end, ignoring case. Tags in the prose are part of the name, so `Send proof #mail #teams` is named `Send proof` and `Call #anna about budget #projectX` is named `Call #anna about budget`. Write links by label with the name: `[[Send proof]]`. A label that matches no node, or several, doesn't resolve (warnings M23.1, M23.2). `[[^id]]` is ID only, `[["Label"]]` label only, and `[[Label^id]]` names the node by its ID and is shown with its label, which needn't be the node's name: `[[Groups^g1]]` links a node labelled `Groups (specific before generic)` and reads `Groups`. Don't "fix" such a label to match the node. A plain reference value reads the same way: `follows:: Send proof^p1` is `[[Send proof^p1]]`.
 - **Mirrors (M48 to M50).** `@ Label` on its own line shows that node, its source, in this place without moving it; the source keeps its one owner. Use it to list a node in a second place, not a line that is only `[[Label]]`. Write nothing under a mirror (M50.2): its children are its source's. `@ notes/plan.ord`, a path with its extension, relative to the file, mirrors a whole file.
-- **States (M26 to M31).** Built in: `new`, `in-progress`, `waiting`, `done`. A type's `state` setting adds custom states, `name [marker] > base`, with `|` between them. A node is done when its base is `done`.
+- **States (M26 to M31).** Built in: `new`, `in-progress`, `waiting`, `done`. A type's `state` field adds custom states, one field line each, its key the name, with `marker` (one character) and `base` (a built-in state) under it. A node is done when its base is `done`.
 - **Ownership (M13 to M16).** A node's owner is the node it is indented under, or a CSV `_parent` cell. Ownership never loops.
 - **Searches (M60 to M65).** A line `? query`, with its view settings as field lines under it. See [references/queries.md](references/queries.md).
 - **Date nodes (Ord web editor E1).** Day nodes are ordinary nodes found by ID, not by place: `Monday 12, 2026 ^date-2026-10-12`, under a week (`^date-2026-W42`) or a month (`^date-2026-10`). Which file holds them is up to the tool; see [references/recipes.md](references/recipes.md).
