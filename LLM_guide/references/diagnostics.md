@@ -37,7 +37,10 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `M23.1` | A label matches no node (of the field's types) | Fix the spelling, create the node, or reference by ID |
 | `M23.2` | A label matches several nodes | Reference by ID |
 | `M26` | A state that is neither built in nor defined by the node's types | Use a defined state or define it |
-| `M27.1`, `M28.1`, `M28.2` | A malformed custom state, or a marker built in or already used | Fix the type's `state` setting |
+| `M27.1`, `M28.1`, `M28.2` | A malformed custom state, a base that isn't built in, or a marker built in or used already | Fix the state's line under the type's `custom states` field |
+| `M27.2` | A value on a state's key line or on the `custom states` line, or a line under a state other than one `marker`, one `base` and `description`; it is ignored | Remove it, or move the value to `marker` or `base` |
+| `M27.3` | A second `custom states` field, or a `state` field, the earlier form (one line, its states between `\|`, or field lines), read only until the next version | Move the states into one `custom states` field, a field line each with `marker` and `base` under it |
+| `M28.3` | A `marker` that isn't one character, as `[r]`; the state has no marker | Write the character alone: `marker:: r` |
 | `M39` | `key:: =(…)` on a setting of a type, tag or field definition, of a search other than `footer`, or of a `+_formula` node other than `formula` | Remove it; formulas go under a type's `fields::`, in a field definition's `value` or `valid`, in a `+_formula` node's `formula`, or on an ordinary node's field |
 | `M40` | Error: a value fails its field's `valid` check | Fix the value (it is kept as written) |
 | `M41.1` | A `+_formula` node's `name` isn't a `$` name, or is a function's, e.g. `sum` | Rename it |
