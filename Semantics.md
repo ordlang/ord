@@ -103,7 +103,7 @@ Task +_type
   		fields::
   			description:: The fields of the type's nodes, as field lines or field definition nodes.
   		state::
-  			description:: The type's custom states, each a name with an optional marker and base.
+  			description:: The type's custom states, one field line each: its key the state's name, with marker and base under it.
   		color::
   			description:: A color name, a hex color, or the name of a field whose value gives the color.
   		checkbox::
@@ -249,8 +249,27 @@ Task +_type
 ## 7. States
 
 - **M26.** A node's **state** is its single `_state` value (M10), from its trigger (L11) or a field. It is a **built-in state**, `new`, `in-progress`, `waiting` or `done`, or a custom state (M27): one that a custom marker stands for (M29), or else the last in type order (M18) of the node's types that defines it. A value that is none of these is the warning `M26`, and the node keeps it as its state, with no base.
-- **M27.** A type's `state` setting defines its **custom states**: `|`-separated parts, each a name (L3), an optional marker in brackets, and an optional `>` and **base**, a built-in state, as in `triage [t] > new | review [r] > in-progress | shipped > done | someday`. Spaces and tabs around the parts don't count. A part in another form, with a base that isn't a built-in state, or with the name of a built-in state or of a custom state the type already has, is the warning `M27.1`, and the part is left out.
-- **M28.** A custom state's marker is one character. It can't be a built-in marker (` `, `-`, `?`, `x`), with the warning `M28.1`, and a marker can belong to only one custom state across all types, with the warning `M28.2` on each later one. Such a custom state has no marker.
+- **M27.** A type definition's `state` field defines its **custom states**. Each field line under it defines one custom state, in order: its key is the state's **name**, any key ([Ord specification](Ord_Specification.md) C6), spaces included, compared exactly, and its child field lines are the state's settings, `marker`, its marker (M28), and `base`, its **base**, a built-in state. A state with no `base`, or a `base` with no value, has no base. `description` is text about it, as in M52, and has no meaning. So `review` below has the marker `r` and the base `in-progress`, `shipped` has no marker, and `someday` neither a marker nor a base:
+
+  ```
+  Bug +_type
+  	name:: bug
+  	state::
+  		triage::
+  			marker:: t
+  			base:: new
+  		review::
+  			marker:: r
+  			base:: in-progress
+  		shipped::
+  			base:: done
+  		someday::
+  ```
+
+  A key that is a built-in state or the name of a custom state the type has already, a `base` that isn't a built-in state, and a node line under `state` that isn't a field are the warning `M27.1`, and that state or line is left out; a key that starts with `_` is the error `M92`, and that state is left out too. A value on a state's key line is the warning `M27.2`, and is ignored, as is any line under a state other than one `marker`, one `base` and `description`: a second `marker` or `base` too. A type definition has at most one `state` field: a second one is the warning `M27.3`, and its states are still read, after the first one's.
+
+  **One-line form.** A `state` field whose value is text and which has no field lines under it is read in the one-line form of earlier versions, with the warning `M27.3`: `|`-separated parts, each a name (L3), an optional marker in brackets, and an optional `>` and base, as in `state:: triage [t] > new | review [r] > in-progress | shipped > done | someday`. Spaces and tabs around the parts don't count. A part in another form, with a base that isn't a built-in state, or with the name of a built-in state or of a custom state the type already has, is the warning `M27.1`, and the part is left out. A `state` field with both a value and field lines is read from its field lines, and its value is the warning `M27.2`. The one-line form is read in this version only: from the next, its value is not read, and stays the warning `M27.3`.
+- **M28.** A custom state's marker is one character, written without brackets, as `marker:: r`. A `marker` value that isn't one character, as `[r]` or `rv`, is the warning `M28.3`. A marker can't be a built-in marker (` `, `-`, `?`, `x`), with the warning `M28.1`, and a marker can belong to only one custom state across all types, with the warning `M28.2` on each later one. Such a custom state has no marker.
 - **M29.** A custom marker stands for the custom state it belongs to, on any node: `[r] Fix login` has the state `review`. A marker no custom state has (L11) gives the node no state.
 - **M30.** A node's **base** is its state's base. A built-in state is its own base. A custom state without a base, and a state that is the warning `M26`, give the node no base.
 - **M31.** `done` is true for a node exactly when its base is `done`.
@@ -395,9 +414,12 @@ Codes, severities and positions work as in the Spec (C35 to C37). Positions are 
 | `M23.2` | warning | A label matches several nodes | the reference |
 | `M24.1` | error | A field has `reference:: false` and `options` that name a type | the `reference` value |
 | `M26` | warning | A `_state` value is neither a built-in state nor a custom state of the node's types | the value |
-| `M27.1` | warning | A custom state isn't `name [m] > base` with a built-in base and a new name | the `state` setting |
-| `M28.1` | warning | A custom state uses a built-in marker | the `state` setting |
-| `M28.2` | warning | A marker belongs to a custom state already | the `state` setting |
+| `M27.1` | warning | A custom state's key is a built-in state or a custom state the type has already, or its `base` isn't a built-in state, or a node line under `state` isn't a field; in the one-line form, a part isn't `name [m] > base` with a built-in base and a new name | the key, the `base` value or the line; the `state` value in the one-line form |
+| `M27.2` | warning | A custom state has a value on its key line, or a line other than one `marker`, one `base` and `description`; or a `state` field with field lines has a value | the value or the line |
+| `M27.3` | warning | A type definition has a second `state` field, or a `state` field in the one-line form, read until the next version | the second `state` key, or the `state` value |
+| `M28.1` | warning | A custom state uses a built-in marker | the `marker` value; the `state` value in the one-line form |
+| `M28.2` | warning | A marker belongs to a custom state already | the `marker` value; the `state` value in the one-line form |
+| `M28.3` | warning | A `marker` value isn't one character | the `marker` value |
 | `M39` | error | A formula on a setting of a node of a system type, other than a field definition node's `value` and `valid`, a search node's `footer` and a `+_formula` node's `formula` | the value |
 | `M40` | error | A `valid` formula isn't true | the value, or the node's line for a calculated field (M87) |
 | `M41.1` | error | A workspace formula's (`+_formula`) `name` can't be written after `$`, or names a JSONata or Ord function | the `name` value |
@@ -452,7 +474,16 @@ file "a.ord"
 --- types.ord
 Bug +_type
 	name:: bug
-	state:: triage [t] > new | review [r] > in-progress | shipped > done | someday
+	state::
+		triage::
+			marker:: t
+			base:: new
+		review::
+			marker:: r
+			base:: in-progress
+		shipped::
+			base:: done
+		someday::
 --- work.ord
 [r] Fix login +bug
 Ship it +bug
@@ -489,6 +520,125 @@ file "work.ord"
 ! M10 work.ord:7:11
 ! L11 work.ord:8:1
 ! M26 work.ord:10:11
+```
+
+A state's name is any key, so it can hold spaces, and a `_state` value names it exactly.
+
+```example graph M26 M27 M29 M30
+--- types.ord
+Bug +_type
+	name:: bug
+	state::
+		needs info::
+			marker:: n
+			base:: waiting
+--- work.ord
+[n] Crash on start +bug
+Slow search +bug
+	_state:: needs info
+Typo +bug
+	_state:: needs-info
+.
+file "types.ord"
+  node "Bug" @1
+    type "_type"
+file "work.ord"
+  node "Crash on start" @1
+    type "bug"
+    state "needs info"
+    base "waiting"
+  node "Slow search" @2
+    type "bug"
+    state "needs info"
+    base "waiting"
+  node "Typo" @4
+    type "bug"
+    state "needs-info"
+! M26 work.ord:5:11
+```
+
+What is wrong in a `state` field is left out or ignored, and the rest is read. The one-line form is still read, with `M27.3`.
+
+```example graph M27 M28 M29 M92
+--- types.ord
+Bug +_type
+	name:: bug
+	state::
+		review:: soon
+			marker:: [r]
+			base:: in-progress
+			color:: red
+		done::
+			marker:: d
+		_hold::
+		later::
+			base:: someday
+		fixed::
+			marker:: x
+			base:: done
+		Just a note
+	state::
+		parked::
+			marker:: p
+Task +_type
+	name:: task
+	state:: blocked [b] > waiting
+Chore +_type
+	name:: chore
+	state:: idle [i]
+		queued::
+			marker:: q
+			base:: new
+--- work.ord
+[p] Wait +bug
+[r] Look +bug
+Fix +bug
+	_state:: review
+[b] Block +task
+[q] Queue +chore
+Mark +bug
+	_state:: done
+.
+file "types.ord"
+  node "Bug" @1
+    type "_type"
+  node "Task" @20
+    type "_type"
+  node "Chore" @23
+    type "_type"
+file "work.ord"
+  node "Wait" @1
+    type "bug"
+    state "parked"
+  node "Look" @2
+    type "bug"
+  node "Fix" @3
+    type "bug"
+    state "review"
+    base "in-progress"
+  node "Block" @5
+    type "task"
+    state "blocked"
+    base "waiting"
+  node "Queue" @6
+    type "chore"
+    state "queued"
+    base "new"
+  node "Mark" @7
+    type "bug"
+    state "done"
+! M27.2 types.ord:4:12
+! M28.3 types.ord:5:13
+! M27.2 types.ord:7:4
+! M27.1 types.ord:8:3
+! M92 types.ord:10:3
+! M27.1 types.ord:12:11
+! M28.1 types.ord:14:13
+! M27.1 types.ord:16:3
+! M27.3 types.ord:17:2
+! M27.3 types.ord:22:10
+! M27.2 types.ord:25:10
+! L11 work.ord:2:1
 ```
 
 ```example graph M5 M17 M18 M53

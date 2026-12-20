@@ -12,6 +12,10 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - M22: in `[[Label^id]]` the label is the text the reference is shown with, not a copy of the node's name, so `[[Groups^g1]]` can link a node with a longer label. The warning `M22.2`, for a label that no longer matches the node, is removed.
 - L14: a **URL or path in angle brackets**, `<./local file.txt>` or `<https://example.com>`, is a `_url` too, read without the brackets, so a path to a file with spaces needs no Markdown link. It starts as a bare URL or path does, holds no `<` or `>`, and ends at its `>` on the same line; `<local file.txt>` and an unclosed `<./x` are text. A URL or path, bare or in angle brackets, may also start right after a `(` or `[` that starts as L3 says, so `(https://example.com)` and `[./a.pdf]` are URLs, and a trailing `]` is not part of a bare one, as `)` isn't. Grammar: `angle-url`, `angle-path`.
 
+### Semantics
+
+- M27, M28: **custom states are subfields of one `state` field**, a field line per state, with `marker` and `base` under it, in place of the one-line `name [m] > base | …` form. A state's name is its key, any key, so it can hold spaces, as `needs info::`, and is compared exactly; the marker is written without brackets, as `marker:: r`. What a node writes doesn't change: `[r] Fix login +bug`, `_state:: needs info`. New warnings: `M27.2`, a value on a state's key line or a line under a state other than `marker`, `base` and `description`, which is ignored; `M27.3`, a second `state` field, whose states are still read after the first's, or the one-line form; and `M28.3`, a `marker` that isn't one character, as `[r]`, which gives the state no marker. `M27.1` now also covers a node line under `state` that isn't a field. The one-line form is read with `M27.3` until the next version, and not after it. M53: the `state` setting's description follows. Appendix A: the state test uses the new form, with new tests for a name with a space and for the diagnostics. LLM guide: no change in this pull request; it follows in a change of its own.
+
 ## 0.10.0-draft (2026-12-17)
 
 ### Workspaces
