@@ -11,7 +11,7 @@ Task +_type
 	name:: task
 	color:: project
 	checkbox:: true
-	state::
+	custom states::
 		someday::
 			marker:: s
 			base:: waiting
