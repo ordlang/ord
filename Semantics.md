@@ -242,7 +242,7 @@ Task +_type
 
 ## 6a. Mirrors
 
-- **M48.** A node with a `_mirror` field, from a mirror line `@ Label` ([Ord specification](Ord_Specification.md) L30), an inline field or a field line, is a **mirror** of the node its reference resolves to (M22), its **source**. A mirror adds nothing to its source: the source keeps its one owner (M13), its fields and its children. The mirror is a graph node of its own, owned where it is written, with an empty label. A mirror whose reference doesn't resolve has that reference's diagnostic and no source. A mirror can't itself be a source, since it has no label or ID to be named by. A reference that ends in an Ord or CSV file's extension, `.ord`, `.txt`, `.csv` or `.tsv`, ignoring letter case, is a **path** instead: the mirror's source is that file's root node (M13), so it shows the whole file, its top-level nodes as the source's children. The path is resolved as a path link is (L14), relative to the folder of the file the mirror is in, so `@ plan.ord` is a file beside it, `@ notes/plan.ord` one in a folder under it and `@ ../plan.ord` one in the folder above; the extension is required. A path that names no file of the workspace is the warning `M48.1`, and the mirror has no source. So is a path link (L14) whose path names no file or folder. A file mirrored in itself, at any depth, is under its own source (M50.1). Edits through it change the file's lines, as edits through any mirror change its source ([Ord web editor](Ord_web_editor.md) E3).
+- **M48.** A node with a `_mirror` field, from a mirror line `@ Label` ([Ord specification](Ord_Specification.md) L30), an inline field or a field line, is a **mirror** of the node its reference resolves to (M22), its **source**. A mirror adds nothing to its source: the source keeps its one owner (M13), its fields and its children. The mirror is a graph node of its own, owned where it is written, with an empty label. A mirror whose reference doesn't resolve has that reference's diagnostic and no source. A mirror can't itself be a source, since it has no label or ID to be named by. A reference that ends in an Ord or CSV file's extension, `.ord`, `.txt`, `.csv` or `.tsv`, ignoring letter case, is a **path** instead: the mirror's source is that file's root node (M13), so it shows the whole file, its top-level nodes as the source's children. The path is resolved as a path link is (L14), relative to the folder of the file the mirror is in, so `@ plan.ord` is a file beside it, `@ notes/plan.ord` one in a folder under it and `@ ../plan.ord` one in the folder above; the extension is required. A path that starts with `/`, in a mirror or a path link, starts at the workspace's root instead, not the file's folder: the folder with the `Ord.workspace` file (Spec F4), or, outside a folder workspace, the top of the folder the tool opened, so `/work/plan.ord` is the same file from any file of the workspace. A path that names no file of the workspace is the warning `M48.1`, and the mirror has no source. So is a path link (L14) whose path names no file or folder, as a link that names no node is `M23.1`; it is still a URL. A `/` path that doesn't end in a file name with an extension, as `/Users/anna` or `/work/`, may be a path on the computer, and isn't checked. A file mirrored in itself, at any depth, is under its own source (M50.1). Edits through it change the file's lines, as edits through any mirror change its source ([Ord web editor](Ord_web_editor.md) E3).
 - **M49.** **A mirror stands for its source.** A mirror that is a field's node item (C13) is a reference (M21) from the field's node to the source, so `attendees::` with `@ Anna Smith` under it means what `attendees:: @Anna Smith` and `attendees:: [[Anna Smith]]` do, and a reference field's options (M24, M46) check the source. A mirror that is a child stands for its source in its owner's `_children` (M16), in formulas (M41) too: a project's `$sum(_children.hours)` counts the tasks it mirrors. A source mirrored more than once under one owner is one child, at its first place.
 - **M50.** A mirror under its own source, at any depth, is the warning `M50.1`. It stands for nothing in `_children` ([Ord web editor](Ord_web_editor.md) E3). Lines under a mirror are the warning `M50.2`, since a mirror's children are its source's. They are kept as the mirror's own.
 
@@ -882,6 +882,26 @@ file "a.ord"
 file "notes/plan.ord"
   node "Top" @1
 ! M48.1 a.ord:3:2
+```
+
+A path that starts with `/` starts at the workspace's root (M48), whatever folder the mirror is in.
+
+```example graph M48
+--- notes/today.ord
+Today
+	@ /plan.ord
+	@ /notes/missing.ord
+--- plan.ord
+Top
+.
+file "notes/today.ord"
+  node "Today" @1
+    node "" @2
+      ref "_mirror" -> plan.ord
+    node "" @3
+file "plan.ord"
+  node "Top" @1
+! M48.1 notes/today.ord:3:2
 ```
 
 ```example graph M36 M46 M55 M57 M87
