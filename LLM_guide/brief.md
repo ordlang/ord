@@ -157,6 +157,7 @@ Ord maps to JSON and back. What is under a node in Ord is under its label in JSO
 6. Refer to another node with `[[Label]]`, or with a plain value in a field whose definition has `options:: +type`. To list a node in a second place, use a mirror line `@ Label`, not a line that is only `[[Label]]`.
 7. Quote values that contain `;` or start or end with spaces.
 8. Don't use Markdown headings or bold for structure; use nesting.
+9. Shape a file at its root: no top node named after the file. Say what the file is for in prose on its first root line, and make its sections and entries root nodes. A field's prose goes on child lines under the field; short values, such as numbers, dates, links and IDs, stay on the field line.
 
 ## Right and wrong
 

@@ -158,13 +158,14 @@ With `client` defined with `options:: +company` and `net:: =($sum(_children.amou
 
 | Markdown | Ord |
 |---|---|
+| The document's title and opening paragraph | The opening paragraph as the first root line, no node for the title; the file's name is the title |
 | `# Heading` with paragraphs under it | `Heading` with the paragraphs indented one tab under it; `# ` may stay as a list marker |
 | `- item`, `1. item` | Keep the markers, or drop them; nesting is by tab |
 | `- [ ] todo`, `- [x] done` | Same |
 | `**Owner:** Anna` | `owner:: Anna`, when it is an attribute; else `Owner: Anna` as prose |
 | `[text](url)` | Same; reads as a `_url` |
 | Tables, code | A fenced block with an info string: ```` ```csv ```` |
-| Front matter `key: value` | Field lines under the document's root node |
+| Front matter `key: value` | Field lines on the root, at the top of the file, before the opening line; prose values on child lines under the field |
 
 Bold, italics and headings don't structure Ord: nesting does.
 

@@ -78,6 +78,40 @@ More detail, loaded when needed:
 
 **Quote only when needed (C26, C27).** Quote a value or item when it must stay empty, starts or ends with whitespace, starts with `"`, contains a backtick, `;` (outside brackets and a formula's parentheses), a `[` without its `]`, or a control character, or is a number, date or boolean that must stay text. Quote a key with `::` or `[`, or ending with `:`. Quote a label with `::` outside brackets.
 
+**Shaping a file.** This is style, not a rule of the language: a file means the same either way.
+- **No top node named after the file.** Don't wrap the whole file in one node that repeats its name, as `Household settings` with everything under it. The file's name already says that.
+- **What the file is for goes on its first root line,** as prose, not in an `about::` field: `Household settings: the people, chores and budget. Anna edits this file.`
+- **Sections and entries are root nodes.** Put them at the root, so the file is a few root nodes, each with its own children, not one deep tree. A section can start with a prose line that says what it holds.
+- **Prose in a field goes under it.** When a field holds a sentence or more, as `about::`, `why::` or `scope::`, write `why::` with the text on child lines under it, one paragraph per line. Short values, such as numbers, dates, links, IDs and names, stay on the field line.
+- Date files are the tool's: keep the layout it makes, with the week or month node at the top (E1).
+
+```
+Wrong:
+Household settings
+	about:: The people, chores and budget. Anna edits this file.
+	People
+		Anna +person
+			looks after:: Bills, insurance and the car, and the yearly tax return.
+Right:
+Household settings: the people, chores and budget. Anna edits this file.
+People
+	Who lives here and what each looks after.
+	Anna +person
+		email:: anna@example.com
+		looks after::
+			Bills, insurance and the car, and the yearly tax return.
+	Erik +person
+		email:: erik@example.com
+Chores
+	Tasks that come back. Change every to move one.
+	Water the plants +chore
+		every:: 7
+		owner:: Erik
+	Clean the gutters +chore
+		every:: 180
+		owner:: Anna
+```
+
 **Choosing the shape:**
 - **Field or prose.** Fields are for values you would sort, filter or compare on: a date, an owner, a status, an amount, a project. Notes and details are child lines: under a meeting, `Ask about the budget`, not `note:: Ask about the budget`.
 - **Field lines, not inline fields.** Write a new field as a field line under its node, before the node's other child lines: `due:: 2026-10-20`, even for a short value. An inline field, `[due:: 2026-10-20]`, means the same and is read as before, but long node lines are hard to read and edit, so don't write new ones. An inline field already in a file stays where it is: change its value there. A field with `tags:: true` is a tag instead (below).
@@ -160,6 +194,7 @@ Things that read fine but mean something else, or that models get wrong. Add to 
 
 - Every new field is a field line or a tag, not an inline field; every new field line has `::` and a space, and no prose has a bare `::`.
 - Indentation matches the file's, and each new line sits under the right parent.
+- A new file has no top node named after it: its first root line says what it is for, and its sections and entries are root nodes. Prose in a field is on child lines under it.
 - Node lines keep the fixed order: state, label with its tags, inline fields, types, ID.
 - Values with `tags:: true` are written as tags, and typed nodes with a project field carry their project's tag.
 - Types are `+name`, tags `#name`; definitions are `+_type`, `+_tag`, `+_field` and `+_formula` nodes; nothing from the Gotchas list slipped in.
