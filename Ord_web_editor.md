@@ -37,6 +37,7 @@ Other editors may follow it, so that a person moving between them finds the same
   - A workspace formula's result shows after its `formula`, a function as `ƒ($x)` (M41).
   - A template's result (L36), and a type template's target (M97), show in its place.
   - A one-time formula (M85) shows its result, as a `=` formula does, until it is written.
+- **E12.** **Images and files** (L14, M48). The editor draws an image of the workspace under a node line that is only a link to it, a path or a Markdown link; a list marker, a checkbox or an ID may be on the line too. The image is virtual, as a result is (E4): the file holds the link and nothing more. An image elsewhere, a PDF, and a link among other text or in a field are shown as links. A file added to a node is stored in `files` at the workspace's root, and linked by its path from the root, such as `/files/login-page.png`, on a line of its own, last among the node's children. Its name keeps letters, digits, `-`, `_` and `.`; anything else becomes `-`. A name that says nothing, as `image.png`, gets the date first, as `2026-12-22-image.png`, and one already taken gets a number. A file already in the folder, by its content, is linked, not stored again.
 
 ## 3. Suggesting
 

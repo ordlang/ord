@@ -21,6 +21,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 ### Ord web editor
 
 - M89: a pin's path that starts with `/` starts at the workspace's root, as a mirror's does (M48), so `/work/plan.ord` pins the same file as `./work/plan.ord` and `work/plan.ord`. `M89.3` is for one that names nothing in the workspace, or a folder without its `/`, not for the leading `/`. Pins without it mean what they did. LLM guide: the pins line in GUIDE.md says it.
+- E12, new (section 2): how the editor shows and stores **images and files**. An image of the workspace is drawn under a line that is only a link to it, and never written. A file added to a node is stored in `files` at the workspace's root and linked by its path, as `/files/login-page.png`.
 
 ### LLM guide
 
