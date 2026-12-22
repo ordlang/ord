@@ -18,6 +18,10 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - M48: a path that starts with `/`, in a mirror or a path link (L14), starts at the **workspace's root**, the folder with `Ord.workspace`, or, outside a folder workspace, the top of the folder the tool opened, not the file's folder, so `/work/plan.ord` is the same file from any file. One that names no file of the workspace is the warning `M48.1`, as a link that names no node is `M23.1`; a `/` path that doesn't end in a file name with an extension, as `/Users/anna`, may be a path on the computer and isn't checked. Appendix A: a new test. LLM guide: the Mirrors line in GUIDE.md says it.
 
+### Ord web editor
+
+- M89: a pin's path that starts with `/` starts at the workspace's root, as a mirror's does (M48), so `/work/plan.ord` pins the same file as `./work/plan.ord` and `work/plan.ord`. `M89.3` is for one that names nothing in the workspace, or a folder without its `/`, not for the leading `/`. Pins without it mean what they did. LLM guide: the pins line in GUIDE.md says it.
+
 ### LLM guide
 
 - GUIDE.md, brief.md: how to shape a file, a style recommendation, not a rule: no top node named after the file, what the file is for in prose on its first root line, sections and entries as root nodes, and a field's prose on child lines under the field, with short values on the field line. GUIDE.md has a wrong and right example and a check in Before you finish. recipes.md: converting Markdown, a document's title and opening paragraph and its front matter follow it.
