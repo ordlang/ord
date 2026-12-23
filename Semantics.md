@@ -37,7 +37,22 @@ The Spec says how text becomes a tree of nodes and fields. This spec says what t
 
 - **M8.** A node's fields come from every form a field can take: its field lines (C11), the fields Part 2 reads from its label (D12, `inline` and `embedded` alike), and its CSV cells. Each form adds its values under its key, in the order: label forms first, as written, then field lines in file order.
 - **M10.** `_label`, `_id`, `_state` and `_mirror` are **single-valued**: a node has at most one value for each, from any form. A second one is the error `M10`. Every other field holds every value it is given, from every form, and a key written more than once is normal: on its own lines, in inline fields or by a tag (M47), each value adds to the field's list, none replacing another, so `A [client:: ACME]` with `client:: Other` under it has `client:: ACME; Other`.
-- **M11.** The **system fields** are `_label`, `_name`, `_types`, `_id`, `_state`, `_tags`, `_reference`, `_mirror`, `_result`, `_url`, `_parent`, `_children`, `_file`, `_backlinks` and `_json`. They are defined by **system field definitions**, field definition nodes (M55) built into every workspace (M53), and their meaning is fixed by this spec. They can't be defined again: a field definition node for one of them is the error `M55.2`. A type lists them as it lists any field definition node (M58). `_result` is the formulas in the label, each an item of a computed field (M39): read in a formula, it is their results, one item each, as `R`. Their results aren't fields of the node: with the label `=({"a": 1})`, `R.a` is 1 and `a` is nothing. Every other key that starts with `_` is reserved (M92). `_name` is the node's label without the tags at its end, its name (M23), read from the label: a node with the label `Send proof #mail #teams` has the name `Send proof`, and `Call #anna about budget #projectX` the name `Call #anna about budget`. A formula in the label (L12) is replaced in the name by its result, written as text: a list as its items joined by `; `, an object in one line (M39), and nothing as nothing, with runs of spaces and tabs made one space. So `Parent =("bad")` has the name `Parent bad`; a formula that fails gives nothing. While a node's own label formulas are evaluated, its name is read as written, without their results, so a label formula that reads its own name, alone or among its siblings' as `=(P.C[N = "Status"])`, isn't a cycle (M44). A node without a label has no name. It can't be written: a `_name` value on a node, in any form, is the error `M11.1`, and is ignored. `_file` is the path of the node's file in the workspace (Spec F6), as `notes/projects.ord`. It can't be written either: a `_file` value on a node is the error `M11.2`, and is ignored. `_json`, as a file's only line, is the JSON value the file is in the [JSON mapping](JSON_mapping.md) (J19), as `_json:: 5`; nothing in this spec reads it, and in the graph it is a field like any other.
+- **M11.** The **system fields** are `_label`, `_name`, `_types`, `_id`, `_state`, `_tags`, `_reference`, `_mirror`, `_result`, `_url`, `_parent`, `_children`, `_file`, `_backlinks` and `_json`. They are defined by **system field definitions**, field definition nodes (M55) built into every workspace (M53), and their meaning is fixed by this spec. They can't be defined again: a field definition node for one of them is the error `M55.2`. A type lists them as it lists any field definition node (M58). `_result` is the formulas in the label, each an item of a computed field (M39): read in a formula, it is their results, one item each, as `R`. Their results aren't fields of the node: with the label `=({"a": 1})`, `R.a` is 1 and `a` is nothing. Every other key that starts with `_` is reserved (M92). `_name` is the node's label without the tags at its end, its name (M23), read from the label: a node with the label `Send proof #mail #teams` has the name `Send proof`, and `Call #anna about budget #projectX` the name `Call #anna about budget`. A formula in the label (L12) is replaced in the name by its result, written as text: a list as its items joined by `; `, an object in one line (M39), and nothing as nothing, with runs of spaces and tabs made one space. So `Parent =("bad")` has the name `Parent bad`; a formula that fails gives nothing. While a node's own label formulas are evaluated, its name is read as written, without their results, so a label formula that reads its own name, alone or among its siblings' as `=(P.C[N = "Status"])`, isn't a cycle (M44). A node without a label has no name. It can't be written: a `_name` value on a node, in any form, is the error `M11.1`, and is ignored. `_file` is the path of the node's file in the workspace (Spec F6), as `notes/projects.ord`, with subfields for its parts (M98). It can't be written either: a `_file` value on a node, or a field under it, is the error `M11.2`, and is ignored. `_json`, as a file's only line, is the JSON value the file is in the [JSON mapping](JSON_mapping.md) (J19), as `_json:: 5`; nothing in this spec reads it, and in the graph it is a field like any other.
+- **M98.** **The file's subfields.** `_file` alone is the path of the node's file, as text. Its **subfields** say more about the file, each read by its name after `_file` and a dot, for a node in `notes/2026/Project plan.v2.ord`:
+
+  | Subfield | What it is | Example |
+  |---|---|---|
+  | `_file.path` | The path, the same as `_file` alone | `notes/2026/Project plan.v2.ord` |
+  | `_file.name` | The file's name with its extension: the path after its last `/` | `Project plan.v2.ord` |
+  | `_file.basename` | The name without its extension and the dot before it | `Project plan.v2` |
+  | `_file.extension` | What follows the last `.` in the name, in the letter case it has there | `ord` |
+  | `_file.created` | When the file was made | `2026-10-15 09:30:00` |
+  | `_file.modified` | When the file was last changed | `2026-10-22 14:30:05` |
+  | `_file.type` | The file's media type (MIME type) | `text/plain` |
+
+  A name with no `.`, or with one only first or last, as `Notes`, `.notes` and `Notes.`, has no extension, and its `basename` is the whole name. `created` and `modified` are datetimes (L24) to the second, with a space before the time and without an offset, in the time zone the formulas are evaluated in, as `$datetime("seconds")` gives (M77), so they compare with its results. The tool gives them, as it gives the files: from the file system, or, where files have no times of their own, as in a repository read over the web, from the dates of the first and the last commit that changed the file. `type` is `text/csv` for a file whose path ends in `.csv`, `text/tab-separated-values` for `.tsv`, both in any letter case, and `text/plain` for every other file, since those are Ord files (Spec F2, F6). A subfield that has no value or isn't known is nothing, as a missing field is: `extension` of a name without one, and `created` or `modified` when the tool has no time for the file, as for text in a web page or a file not saved yet. `path`, `name`, `basename` and `type` always have a value.
+
+  In a formula, a subfield is a step right after `_file` or its alias `F` (M41): `_file.name`, `F.extension`, `_parent._file.path`, `$nodes()[_file.extension = "csv"]`. Everywhere else `_file` is the text alone, as in `_file = "notes/plan.ord"`, `$contains(F, "notes/")` or `$f := _file`, after which `$f.name` is nothing. Another name after `_file` is nothing. In a query (M62) and in a search's `fields`, `sort` and `group` (M64), a subfield is written as a key, `_file.` and its name, and `_file` is the path: `[_file.extension:: ord]`, `[_file.created::]`, `sort:: _file.modified desc`. Such a key is only read there: written on a node, as `_file.name:: x`, it is a reserved key (M92).
 - **M12.** The settings of a node of a system type (M53), a type definition, tag definition, field definition node or search node, configure it; they are not data, and their child lines aren't graph data either, except a field definition node written under a `fields` setting (M58).
 
 ## 4. Ownership
@@ -217,7 +232,7 @@ Task +_type
   	description:: The nodes it owns, in order: by indentation, then by CSV `_parent` cells.
   File +_field
   	key:: _file
-  	description:: The path of the node's file, relative to the workspace folder; it can't be written.
+  	description:: The path of the node's file in the workspace, with the subfields path, name, basename, extension, created, modified and type; it can't be written.
   JSON +_field
   	key:: _json
   	description:: As a file's only line, the JSON value the file is in the JSON mapping (J19); nothing else reads it.
@@ -399,7 +414,7 @@ Codes, severities and positions work as in the Spec (C35 to C37). Positions are 
 |---|---|---|---|
 | `M10` | error | A node has a second `_label`, `_id`, `_state` or `_mirror` value | the second value |
 | `M11.1` | error | A node writes a `_name` value | the value |
-| `M11.2` | error | A node writes a `_file` value | the value |
+| `M11.2` | error | A node writes a `_file` value, or a field under `_file` | the value, or the field under it |
 | `M14.1` | warning | A `_parent` cell names a node owned by indentation | the cell |
 | `M14.3` | warning | A CSV file has a `_children` cell | the cell |
 | `M15` | error | A node is in an ownership loop | the node |
@@ -1486,6 +1501,61 @@ file "a.ord"
     result -> a.ord:7
     result -> a.ord:1
     result -> a.ord:4
+```
+
+```example graph M11 M41 M61 M62 M64 M98
+--- data/People.CSV
+_label,role
+Anna,editor
+--- notes/Project plan.v2.ord
+Plan
+	path:: =(_file)
+	same:: =(_file = _file.path)
+	name:: =(_file.name)
+	basename:: =(F.basename)
+	extension:: =(F.extension)
+	type:: =(_file.type)
+	other:: =(_file.size)
+	alone:: =($f := _file; $f.name)
+	csv:: =($nodes()[_file.extension = "CSV"]._label)
+	csv type:: =($node("Anna")._file.type)
+? [_file.type:: text/csv]
+? [_file:: "notes/Project plan.v2.ord"]
+? [_file.extension::]
+	group:: _file.extension
+--- plain
+Note
+	extension:: =(_file.extension)
+	basename:: =(_file.basename)
+.
+file "data/People.CSV"
+  node "Anna" @2
+file "notes/Project plan.v2.ord"
+  node "Plan" @1
+    calc "alone"
+    calc "basename" "Project plan.v2"
+    calc "csv" "Anna"
+    calc "csv type" "text/csv"
+    calc "extension" "ord"
+    calc "name" "Project plan.v2.ord"
+    calc "other"
+    calc "path" "notes/Project plan.v2.ord"
+    calc "same" "true"
+    calc "type" "text/plain"
+  node "" @12
+    type "search"
+    result -> data/People.CSV:2
+  node "" @13
+    type "search"
+    result -> notes/Project plan.v2.ord:1
+  node "" @14
+    type "search"
+    result "CSV" -> data/People.CSV:2
+    result "ord" -> notes/Project plan.v2.ord:1
+file "plain"
+  node "Note" @1
+    calc "basename" "plain"
+    calc "extension"
 ```
 
 ```example graph M65 M76

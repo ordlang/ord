@@ -23,7 +23,7 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 |---|---|---|
 | `M10` | A second `_label`, `_id`, `_state` or `_mirror` on one node | Remove one, e.g. a `_state::` line under a `[x]` node |
 | `M11.1` | A `_name` value written on a node | Remove it: `_name` is read from the label |
-| `M11.2` | A `_file` value written on a node | Remove it: `_file` is the path of the node's file |
+| `M11.2` | A `_file` value, or a field under it, written on a node | Remove it: `_file` is read from the node's file |
 | `M14.1` | A CSV `_parent` cell names a node owned by indentation | Point at a top-level node |
 | `M14.3` | A CSV `_children` cell, which is ignored | Put a `_parent` cell on each child row instead |
 | `M15` | An ownership loop through `_parent` cells | Break the loop |
