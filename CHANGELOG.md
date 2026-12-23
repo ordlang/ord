@@ -27,6 +27,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - GUIDE.md, brief.md: how to shape a file, a style recommendation, not a rule: no top node named after the file, what the file is for in prose on its first root line, sections and entries as root nodes, and a field's prose on child lines under the field, with short values on the field line. GUIDE.md has a wrong and right example and a check in Before you finish. recipes.md: converting Markdown, a document's title and opening paragraph and its front matter follow it.
 - GUIDE.md: which path to write: `/` from the workspace's root as the usual form, `./` for files that move together with the note.
+- brief.md, GUIDE.md: Ord syntax that prose only mentions goes in backticks, as `` `due::` `` and `` `#urgent` ``, so it doesn't become a field or a tag. A rule in the brief and a check in Before you finish.
 
 ## 0.10.0-draft (2026-12-17)
 

@@ -193,7 +193,7 @@ Things that read fine but mean something else, or that models get wrong. Add to 
 
 ## Before you finish
 
-- Every new field is a field line or a tag, not an inline field; every new field line has `::` and a space, and no prose has a bare `::`.
+- Every new field is a field line or a tag, not an inline field; every new field line has `::` and a space, and no prose has a bare `::`, `#tag`, `+type` or `^id` that is only a mention: those go in backticks.
 - Indentation matches the file's, and each new line sits under the right parent.
 - A new file has no top node named after it: its first root line says what it is for, and its sections and entries are root nodes. Prose in a field is on child lines under it.
 - Node lines keep the fixed order: state, label with its tags, inline fields, types, ID.
