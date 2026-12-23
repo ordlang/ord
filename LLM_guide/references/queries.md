@@ -37,7 +37,7 @@ A query looks like the node lines it matches.
 - **Combining.** A space means and, `|` or, parentheses group, and `!` negates a term or group: `+task (#red | #blue) ![x] ![[Erik]]`.
 - **Mirrors.** A query matches a node in its own place, never a mirror, so a node mirrored in three places is one result.
 - **Archived nodes (M63).** Nodes tagged `archived` are left out unless the query names `#archived`.
-- **System fields (M11)** keep their `_` keys in terms and filters: `[_state:: done]`, `[_id:: t9x1]`, `[_tags:: urgent]`, `=(_parent._label = "Inbox")`.
+- **System fields (M11)** keep their `_` keys in terms and filters: `[_state:: done]`, `[_id:: t9x1]`, `[_tags:: urgent]`, `=(_parent._label = "Inbox")`. The file's subfields are keys too: `[_file.extension:: csv]`, `sort:: _file.modified desc` (M98).
 - **Filters are formulas.** There are no comparison operators in the query itself: write `=(due < $date() and hours > 2)`. Formulas in queries may use `$date()` and `$date("this-week")`, not generators. See formulas.md.
 - **Hyphenated keys in filters** need backticks: ``=(`days-left` < 3)``.
 

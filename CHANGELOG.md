@@ -18,6 +18,8 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - M48: a path that starts with `/`, in a mirror or a path link (L14), starts at the **workspace's root**, the folder with `Ord.workspace`, or, outside a folder workspace, the top of the folder the tool opened, not the file's folder, so `/work/plan.ord` is the same file from any file. One that names no file of the workspace is the warning `M48.1`, as a link that names no node is `M23.1`; a `/` path that doesn't end in a file name with an extension, as `/Users/anna`, may be a path on the computer and isn't checked. Appendix A: a new test. LLM guide: the Mirrors line in GUIDE.md says it.
 
+- M98, new; M11, M41: `_file` has **subfields**: `path`, `name`, `basename`, `extension`, `created`, `modified` and `type`, the media type, as `_file.name` or `F.name` in a formula and `[_file.extension:: ord]` in a query. `_file` alone is the path, as before. One with no value, as `created` when the tool has no time for the file, is nothing. `M11.2` is also for a field written under `_file`. Appendix A: a new test. LLM guide: the system fields in GUIDE.md, formulas.md and queries.md, and `M11.2` in the diagnostics reference.
+
 ### Ord web editor
 
 - M89: a pin's path that starts with `/` starts at the workspace's root, as a mirror's does (M48), so `/work/plan.ord` pins the same file as `./work/plan.ord` and `work/plan.ord`. `M89.3` is for one that names nothing in the workspace, or a folder without its `/`, not for the leading `/`. Pins without it mean what they did. LLM guide: the pins line in GUIDE.md says it.
