@@ -107,12 +107,13 @@ md-text       = %x00-09 / %x0B-5C / %x5E-10FFFF             ; not LF or "]"
 md-angle      = %x00-09 / %x0B-3D / %x3F-10FFFF             ; not LF or ">"
 md-target     = %x00-08 / %x0B-1F / %x21-28 / %x2A-10FFFF   ; not whitespace or ")"
 
-; ---- Value forms (L21 to L27) ----
+; ---- Value forms (L21 to L27, L37) ----
 ; A value form is a whole text item (L21). Dates must exist (L23).
 
 number        = [ "-" ] ( "0" / %x31-39 *DIGIT ) [ "." 1*DIGIT ]
                 [ "e" [ "+" / "-" ] 1*DIGIT ]              ; e or E (L22)
 boolean       = "true" / "false"                             ; any letter case (L27)
+checkbox      = "[" line-char "]"                            ; as state (L37)
 date          = year "-" month-num "-" day-num
 datetime      = date ( %s"T" / SP ) time [ offset ]
 time          = hour ":" minute [ ":" second [ "." 1*DIGIT ] ]

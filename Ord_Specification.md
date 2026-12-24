@@ -1075,8 +1075,36 @@ root
 - **L23.** `date`: `YYYY-MM-DD`, a day that exists in the Gregorian calendar, e.g. `2026-10-15`.
 - **L24.** `datetime`: a date, then `T` or a space, then `HH:MM`, optionally followed by `:SS` and a fraction of a second after `.`, and optionally an offset: `Z`, or `+` or `-` followed by `HH:MM`. Hours run from 00 to 23, minutes and seconds from 00 to 59. Without an offset, the time is local. E.g. `2026-10-15T14:30`, `2026-10-15 14:30:05` and `2026-10-15T12:30Z`.
 - **L25.** `week`: `YYYY-Www`, with a week from 01 to 53, e.g. `2026-W42`. `month`: `YYYY-MM`, with a month from 01 to 12, e.g. `2026-10`. Weeks are ISO 8601 weeks, which start on Monday, so a year has a week 53 when it starts on a Thursday, or is a leap year that starts on a Wednesday.
-- **L35.** `text`: the fallback form, of a value that is none of the forms L22 to L27, quoted text included. So `007`, `yes`, `"true"` and `2026-02-30` are text. Text compares as written, ignoring letter case where a rule says so, as M62 does.
+- **L37.** `checkbox`: `[`, one character and `]`, the markers of a node's `_state` trigger (L11): `[ ]`, `[-]`, `[?]`, `[x]` and any custom marker, such as `[r]`. So `paid:: [ ]` holds a checkbox, which a person can tick, and `paid:: [x]` a ticked one. The checkbox is the value's own: it gives the node no state, and ticking it doesn't change the state the node has. Its marker isn't checked against the ones types define. With other text beside it, `[x]` is text, as in `paid:: [x] by card`, and so is `"[x]"`, quoted.
+- **L35.** `text`: the fallback form, of a value that is none of the forms L22 to L27 and L37, quoted text included. So `007`, `yes`, `"true"` and `2026-02-30` are text. Text compares as written, ignoring letter case where a rule says so, as M62 does.
 - **L26.** Text with the digits and separators of a date, datetime, week or month, but a part out of range, is text, with a warning: `2026-02-30`, `2026-13-01`, `2026-W54`, `2026-10-15T24:00`.
+
+```example labels L21 L37 L11
+paid:: [ ]
+parts:: [x]; [-]; [?]; [r]
+note:: [x] by card; "[x]"; [xy]; []
+[x] Order tiles [delivered:: [ ]]
+.
+root
+  field "paid"
+    "[ ]" checkbox
+  field "parts"
+    "[x]" checkbox
+    "[-]" checkbox
+    "[?]" checkbox
+    "[r]" checkbox
+  field "note"
+    "[x] by card"
+    quoted "[x]"
+    "[xy]"
+    "[]"
+  node "[x] Order tiles [delivered:: [ ]]"
+    label "Order tiles"
+    field "_state" inline
+      "done"
+    field "delivered" inline
+      "[ ]" checkbox
+```
 
 ```example labels L21 L22 L23 L24 L25 L26 L27 L35
 a:: -12; 0; 9.5; 2026; 1e3; 2.5E-7
