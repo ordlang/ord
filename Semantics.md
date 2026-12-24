@@ -9,7 +9,7 @@ The Spec says how text becomes a tree of nodes and fields. This spec says what t
 - **M1.** This spec covers what files mean. Two tools that conform to it give a workspace the same graph: the same nodes, owners, types, IDs, states, field values and references, and the same diagnostics from section 10.
 - **M2.** A rule belongs here when what it decides can be checked from the files alone: the graph, as its dump shows it (Appendix A), the diagnostics (section 10), or what a tool writes into a file, as the `change` tests show it (M94). Anything that exists only in a tool, such as an index, a view, completion or a heuristic whose result isn't written, is implementation and outside this spec, and so is how a tool shows things and when it acts. What editors are recommended to do is in [Ord web editor](Ord_web_editor.md), which is informative.
 - **M3.** These are explicitly implementation-defined, so tools may differ:
-  - how value types are inferred, and outlier warnings; only value forms (L21 to L27, L35) are normative
+  - how value types are inferred, and outlier warnings; only value forms (L21 to L27, L35, L37) are normative
   - diagnostics beyond section 10, which use codes of no rule in this spec, e.g. `ord/outlier`, or the Ord web editor's `M89.1` ([Ord web editor](Ord_web_editor.md))
   - the time now and the time zone formulas are evaluated in (M77), which a tool gives the graph builder
   - how and when a graph is stored, cached or rebuilt

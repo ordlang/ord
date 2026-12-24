@@ -15,7 +15,7 @@ l1,timelog,Design work,i42,2026-10-20,3.5,
 - **Format.** UTF-8 (a file that isn't is read as Windows-1252, with a warning), RFC 4180 quoting (`"…"` with `""` for a quote). The first row is the header. The delimiter is `,`, `;` or tab, whichever the header uses most, or tab for `.tsv`; a tool can give it as an option (V16). A `.tsv` file is CSV with tabs between cells and the same quoting, as the macOS clipboard writes it (V25).
 - **Label column.** The `_label` column, or the column a tool gives as an option, or else the first column whose name doesn't start with `_` (V3). Its cell is read as a label line is: `Review +task #urgent` has a type and a tag, `[[Anna]]` is a link.
 - **No settings.** No Ord file configures a CSV file. To make a column other than the first one the labels, name it `_label`.
-- **Other cells** are read like a field line's value: split into items at `;`, with links, mirror values (`@anna`), URLs, formulas and value forms (numbers, dates, booleans). An empty cell is no field.
+- **Other cells** are read like a field line's value: split into items at `;`, with links, mirror values (`@anna`), URLs, formulas and value forms (numbers, dates, booleans, checkboxes). An empty cell is no field.
 - **Column names** are trimmed. `address.city` is `city` under `address::`; `lines.1.name` and `lines.2.name` are two `lines::` field lines; `\.` is a dot in a key.
 - **Ord quotes inside a cell** are `"`, doubled as CSV does: `"""x; y"""` is the one item `x; y`.
 - **Hierarchy (M14 to M16).** A `_parent` cell holds the `_id` of the row's owner. `_children` cells are ignored, with a warning.

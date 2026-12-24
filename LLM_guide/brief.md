@@ -117,6 +117,7 @@ A field value that is exactly one of these forms reads as that type. Labels are 
 | datetime: write it with a space, as formulas give it | `2026-10-15 14:30`, `2026-10-15T14:30`, `2026-10-15T12:30Z` | `2026-10-15T24:00` |
 | week | `2026-W42` | `2026-W54` |
 | month | `2026-10` | `2026-13` |
+| checkbox | `[ ]`, `[x]`, `[-]`, `[?]` | `[x] by card` |
 
 Quote a value to keep it text: `"2026-10-15"`.
 
