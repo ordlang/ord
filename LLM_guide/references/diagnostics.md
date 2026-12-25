@@ -55,7 +55,7 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `M55.1` | Two `+_field` nodes for one key | Merge them |
 | `M55.2` | A `+_field` for a system field | Remove it |
 | `M55.3` | A `+_field` without a `key` | Add `key::` |
-| `M58.1` | A type lists a `+_field` key with a value or child lines, or calculates a system field such as `_label` | Move the settings to the field definition node; don't calculate `_label` |
+| `M58.1` | A type lists a `+_field` key with a value or child lines, or gives a system field such as `_label` a value | Move the settings to the field definition node; don't calculate `_label`. `_name` takes a whole template only, `<<Title ({year})>>` |
 | `M87.1` | A node writes a field its type calculates | Remove the line: the value is calculated |
 | `M87.2` | A calculated field's definition has a nested field, or a definition has a formula alone on a child line | Write the formula on the key's line; drop the nested field |
 | `M92` | A name or key of your own that starts with `_`, as `_due::`, `+_task`, `#_x` or `^_x` | Drop the `_`: it is only for system fields and system types |
