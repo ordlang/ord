@@ -168,7 +168,7 @@ A query looks like the node lines it matches: `+task`, `#urgent`, `[ ]`, `[[Acme
 	sort:: due
 ```
 
-Views, fields and the rest: [references/queries.md](references/queries.md).
+Views, fields and the rest, and `view:: chat`, which shows a node's children as messages: [references/queries.md](references/queries.md).
 
 ## Gotchas
 
@@ -192,6 +192,7 @@ Things that read fine but mean something else, or that models get wrong. Add to 
 - A CSV file has no settings in the language: its label column and delimiter are options a tool gives (V16). To make a column the labels for every tool, name it `_label`. (0.10)
 - A pinned `command::` and an `editor › shortcut` key name a command by its name (`toggle-search`), not its palette label (`Show search`). (0.10)
 - A type's custom states go under `custom states::`, a field line per state with `marker::` and `base::` under it, as in the `Task` type above. The old `state:: review [r] > in-progress | shipped > done` on a type, and a `state::` field with states under it, are read for one more version only, with the warning M27.3. (after 0.10)
+- `"key:: value" ^x1` is a label with the quotes in it: only a line that is all one quoted string loses them. Give a node with a quoted label its ID on a field line, `_id:: x1`. (after 0.10)
 
 ## Before you finish
 

@@ -25,8 +25,11 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - M98, new; M11, M41: `_file` has **subfields**: `path`, `name`, `basename`, `extension`, `created`, `modified` and `type`, the media type, as `_file.name` or `F.name` in a formula and `[_file.extension:: ord]` in a query. `_file` alone is the path, as before. One with no value, as `created` when the tool has no time for the file, is nothing. `M11.2` is also for a field written under `_file`. Appendix A: a new test. LLM guide: the system fields in GUIDE.md, formulas.md and queries.md, and `M11.2` in the diagnostics reference.
 
+- M100 to M103, new (section 9a): **views of a node, and the chat**. M100: `view` on a node that is no search, or at a file's root, is `list`, `board` or `chat`, and a value a tool doesn't know is ignored. M101: with `view:: chat`, a node's children are messages, and what `me`, `user`, `sent`, `reply to` and `reactions` say on them, missing and unreadable ones included. M102: what a chat writes for a message, a reply and a reaction. M103: how typed text is written so that each line is one node, by quotes or a backslash. Appendix A: a new test. LLM guide: Views of other nodes in queries.md, and a gotcha in GUIDE.md about an ID after a quoted label.
+
 ### Ord web editor
 
+- E14, E15, new (section 2): how the **chat** looks, and how messages are sent, answered, reacted to and zoomed into.
 - M89: a pin's path that starts with `/` starts at the workspace's root, as a mirror's does (M48), so `/work/plan.ord` pins the same file as `./work/plan.ord` and `work/plan.ord`. `M89.3` is for one that names nothing in the workspace, or a folder without its `/`, not for the leading `/`. Pins without it mean what they did. LLM guide: the pins line in GUIDE.md says it.
 - E12, new (section 2): how the editor shows and stores **images and files**. An image of the workspace is drawn under a line that is only a link to it, and never written. A file added to a node is stored in `files` at the workspace's root and linked by its path, as `/files/login-page.png`.
 - E13, new (section 2): how the editor draws and changes a **checkbox that is a field's value** (L37), and what `[` writes where a field line has no value yet.

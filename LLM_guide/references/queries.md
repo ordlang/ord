@@ -71,6 +71,32 @@ View settings (Semantics M64); how they look is up to the editor:
 - Nothing else goes under `fields::`: no `header`, `width` or `format`. Name a template column by its key.
 - `columns::` is the old name of `fields::`.
 
+## Views of other nodes (M100 to M103)
+
+`view:: list`, `board` or `chat` on a node that is no search, or as a root field of a file, shows its children that way; settings go under the `view::` line. An unknown value is ignored. `chat` is no view of a search.
+
+In a chat, each child node is a message, in file order, with no fields needed:
+
+```
+Launch chat
+	view:: chat
+	Is the draft ready? ^m0p6rx
+		user:: Pontus
+		me:: true
+		sent:: 2026-12-25T18:29:54.061Z
+	Yes, with two open questions ^chat-h3k9wd
+		user:: AI
+		sent:: 2026-12-25T18:31:46.000Z
+		reply to:: [[Is the draft ready?^m0p6rx]]
+		reactions:: ✅; 👍🏼
+		The price
+		The date
+```
+
+- To add a message, write a node last, with `user::`, `sent::` and an ID (`chat-` and six random letters and digits). Only the person whose chat it is has `me:: true`; never write it on your own messages.
+- The label is the message's first line; more lines are child nodes.
+- Text with `::` in a message is quoted, and its ID is then on a field line, since `"key:: value" ^x1` keeps its quotes: `"key:: value"` with `_id:: chat-gk46gt` under it. A message that is only `?` is `\? ^chat-gk46gt`.
+
 ## Writing searches well
 
 - Put the search where the user will look for it: a project node, the workspace file, or today's date node for a quick `?`.

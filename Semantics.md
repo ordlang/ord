@@ -414,6 +414,75 @@ Tests in Appendix A cover each rule of this section.
 - **M64.** A search node's view settings are `view`, `fields`, `sort`, `group` and `footer`. What they show, and how, is implementation; what they hold is specified here. A `view` holds how the results are shown, such as `list`, `table`, `board` or `calendar`. A `fields` setting holds the **columns**, one field line each under it, on its anonymous node (C13), in order: `key::` with no value is the field `key` of each result, a system field (M11) included, as `_label::` or `_state::`, and `key:: =expr` is a **template column** named `key`, the formula's result evaluated on each result (M41), shown and never written. A column's child lines are the implementation's own, and nothing in this spec reads them. Without `fields`, an editor chooses the columns, such as the label and the fields of the results' types. A `sort` holds conditions as items (C15), applied in turn, each a field key, then optionally `asc` or `desc` and then optionally `number` (or `num`), `text` or `date`; the defaults are `asc` and `text`. Text compares as people read it, ignoring letter case and with each run of digits as a number, so `30` comes before `120`, and `Item 9` before `Item 10`. A `group` holds a field key; the results are grouped by its value. A `footer` holds `=expr`, evaluated with the list of the results' nodes as `$`, and is shown with the results, and with each group's; nothing else reads it, and it is never written into a file (M86).
 - **M65.** A query matches a node in its own place, never a mirror (M48), so a node mirrored in three places is one result. The term `@` and a reference, written as in a mirror line (L30) but with no space after `@`, matches the node the reference resolves to. A query is scoped by `$query(text, under)` (M76) to the nodes `under` owns, at any depth, and a node is in the scope when it or one of its mirrors is: a mirror owned by `under`, or by a node in the scope, puts its source in, so `$query("@anna", "Team")` finds `Anna` when `Team` holds `@ Anna`. A query has no terms of its own for a scope. A search node (M60) never matches a query: it is a query, not a result.
 
+## 9a. Views and chats
+
+- **M100.** **The view of a node.** A `view` field on a node that isn't a search node, or at the root of a file, asks for a **view** of the node's children, or of the file's root lines. Its values are `list`, `board` and `chat`, ignoring letter case; a tool may have others, or not all of these. The first `view` field counts, and one under a field line, which has no node line of its own, asks for none. A value the tool doesn't know is ignored: the node has no view, the field is as any other, and there is no diagnostic. Settings of a view, as those of M64, are field lines under the `view` line. How a `list` and a `board` look is implementation. A search node's `view` is M64's, where `chat` is no value: the results show as a list.
+- **M101.** **Chats and messages.** With `view:: chat`, the node, or the file, is a **chat**, and its child nodes, those on the level of the `view` field, are its **messages**, in file order, which nothing changes: not `sent`, and not a `sort` or `group` setting. The field lines there are the chat's own, not messages. Any node is a message, with no fields too: its label is its text, and its child nodes and other fields are its content. A mirror is a message that stands for its source (M49), also when it is the only one: its source's label, fields and children are read, and written (M48).
+
+  These fields on a message mean something in a chat, and are ordinary fields everywhere else. All are optional, and of each but `reactions` the first value counts:
+
+  | Field | Says | Missing | Can't be read |
+  |---|---|---|---|
+  | `me` | `true`, ignoring letter case: the message is one's own | it is someone else's | any other value: it is someone else's |
+  | `user` | who sent it: the value's text, or the name (M23) of the node it refers to. Two that are equal ignoring letter case are one user | no sender is shown, and none is counted | a reference that names no node: its text |
+  | `sent` | when it was sent: a datetime or a date (L23, L24), local time without an offset | no time is shown | any other value: shown as written |
+  | `reply to` | the message it answers: a reference (M21), resolved as any other (M22), so an ID goes before a label. It may name a later message, or a node outside the chat | it is no reply | text, or a reference that names no node: a reply that shows that text |
+  | `reactions` | emojis, one item each (C15); equal ones are counted together, and ones with different skin tones aren't equal | it has none | an item that is no emoji: shown as written, as a reaction |
+
+  ```
+  Launch chat
+  	view:: chat
+  	Is the draft ready? ^m0p6rx
+  		user:: Pontus
+  		me:: true
+  		sent:: 2026-12-25T18:29:54.061Z
+  	Yes, with two open questions
+  		user:: AI
+  		sent:: 2026-12-25T18:31:46.000Z
+  		reply to:: [[Is the draft ready?^m0p6rx]]
+  		reactions:: ✅; 👍🏼; ✅
+  		The price
+  		The date
+  	A plain node is a message too
+  ```
+
+  The first message is one's own. The second is from `AI`, answers the first, has the reactions ✅ twice and 👍🏼 once, and has two child nodes. The third is someone else's, with no sender, time or reactions.
+- **M102.** **What a chat writes.** Showing a chat writes nothing. Sending, replying and reacting each write one edit, as below, and a tool writes nothing when the message it is about is no longer in the file.
+  - **A message** is a new node after the last message and its lines (C44, C48), or, in a chat with none, after the chat's fields. It has an ID (M20), `chat-` and six random lowercase letters and digits, as `^chat-gk46gt`, that no node of the workspace has. Under it are first `me:: true` and `sent::` with the time in UTC with milliseconds, then its further lines (M103). No `user` is written.
+  - **A reply** is a message with `reply to::` after `sent::`, written `[[Name^id]]` with the name (M23) of the message it answers, or `[[^id]]` when the name is empty or holds `[`, `]`, a backtick or a line break. When the message it answers has no ID, it is given one of the same form, in the same edit.
+  - **A reaction** is a new item, last in the message's `reactions` field, which is added when it is missing (C48). Taking one away removes the last item with that emoji, and the field with its last item. Nothing else of the message changes, and it is given no ID.
+  - An ID is written on the node line, `^chat-gk46gt`, or, where it would be read as something else there, on a field line, `_id:: chat-gk46gt`, first under the node: under a quoted label, which would no longer be quoted with text after it (C21), a block, or a search.
+
+  Replying `Which date?` to the second message above, then reacting 👍 to the third, gives:
+
+  ```
+  	Yes, with two open questions ^chat-h3k9wd
+  		user:: AI
+  		…
+  	A plain node is a message too
+  		reactions:: 👍
+  	Which date? ^chat-gk46gt
+  		me:: true
+  		sent:: 2026-12-25T18:40:02.310Z
+  		reply to:: [[Yes, with two open questions^chat-h3k9wd]]
+  ```
+- **M103.** **Typed text in a message.** The first line of the text is the message's label, and each further line a child node of it, all on one level. Blank lines, and whitespace at the ends of each line, are left out; text with nothing else is not sent. Each line is one node, whatever is typed, and is read as Ord is: its links, URLs, tags, types, checkbox, list marker, formatting and formulas are kept as typed. Only what would make it something other than a node with that text, or a field or an ID, is written so that it reads as text:
+  - **Quoted**, the whole line, with C47's escapes, when it is a label C26 quotes, as one with a `::` outside spans and brackets, or one that starts with `"` or with three backticks; when it is only a list marker (L16), as `-` or `1.`; and when it starts with `~(` and doesn't close it, which would take in the lines after it (C52). Nothing in a quoted line is read, its links and tags included (L1).
+  - **With a backslash** (L18) before the first character of each other form that is a mirror (`@ Anna`), a search (`? +task`), an ID (`^x1`, `^~$id()`) or an inline field (`[due:: friday]`). A form is one that is read when the line is written, with the message's ID after it: `?` alone is written `\? ^chat-gk46gt`, since `? ^chat-gk46gt` is a search. A backslash that is typed is kept.
+
+  Typed as five lines, `key:: value`, ` ```js `, `? [[Anna]] #urgent`, `Meet [due:: friday]` and `[ ] Call [[Anna]]` give:
+
+  ```
+  "key:: value"
+  	_id:: chat-gk46gt
+  	me:: true
+  	sent:: 2026-12-25T18:40:02.310Z
+  	"```js"
+  	\? [[Anna]] #urgent
+  	Meet \[due:: friday]
+  	[ ] Call [[Anna]]
+  ```
+
 ## 10. Diagnostics
 
 Codes, severities and positions work as in the Spec (C35 to C37). Positions are in the file the diagnostic is about.
@@ -1714,4 +1783,41 @@ file "a.ord"
   node "" @7
     type "search"
     result -> a.ord:1
+```
+
+```example graph M101 M102 M103
+--- a.ord
+Chat
+	view:: chat
+	Message a ^m0p6rx
+		me:: true
+	Thread b
+		reply to:: [[Message a^m0p6rx]]
+	"key:: value"
+		_id:: chat-gk46gt
+		me:: true
+		"```js"
+	\? ^chat-h3k9wd
+		me:: true
+		reply to:: [[key:: value^chat-gk46gt]]
+		Meet \[due:: friday] \^x1 [[Thread b]]
+	"-"
+		_id:: chat-w20cne
+.
+file "a.ord"
+  node "Chat" @1
+    node "Message a" @3
+      id "m0p6rx"
+    node "Thread b" @5
+      ref "reply to" -> a.ord:3
+    node "key:: value" @7
+      id "chat-gk46gt"
+      node "```js" @10
+    node "?" @11
+      id "chat-h3k9wd"
+      ref "reply to" -> a.ord:7
+      node "Meet [due:: friday] ^x1 [[Thread b]]" @14
+        ref "_reference" -> a.ord:5
+    node "-" @15
+      id "chat-w20cne"
 ```
