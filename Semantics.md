@@ -1513,8 +1513,8 @@ Second ^s2
 .
 file "a.ord"
   node "First" @1
-  node "Second ^s2" @2
-    id s2
+  node "Second" @2
+    id "s2"
     ref "ref" -> a.ord:1
 ```
 
