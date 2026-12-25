@@ -48,7 +48,7 @@ Marks are shorthand for system fields, whose keys start with `_`. They can be wr
 | `+task` | type | `[_types:: task]` |
 | `#urgent`, `#project/apollo` | tag, nested with `/` | `[_tags:: urgent]` |
 | `[#Ord notes]` | a tag that is more than a name | `[_tags:: Ord notes]` |
-| `^t9x1` | ID, one per node | `[_id:: t9x1]` |
+| `^t9x1` | ID, one per node. `^~$id()` is a one-time formula that tools replace with an ID | `[_id:: t9x1]` |
 | `[[Label]]`, `[[t9x1]]`, `[[Label^t9x1]]` | link to another node by label, ID or both | `[_reference:: [[Label]]]` |
 | `https://…`, `./file.pdf`, `<./my file.pdf>`, `[text](url)` | link to a URL or file; `<…>` for a path with spaces; may follow `(` or `[` | `[_url:: …]` |
 | `=(net * 1.25)` | a computed value | `[_result:: =(net * 1.25)]` |
