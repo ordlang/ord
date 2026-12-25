@@ -791,7 +791,7 @@ root
 
 - **L31.** An unquoted text item of a field line or an inline field that starts with `@`, followed by text other than spaces and tabs, is a **mirror value**: a reference to a node, as a link is. The reference is the rest of the item without the spaces and tabs after `@`, read as inside `[[` and `]]` (L10), and nothing in it is read as a form. The item is split from its neighbours at `;` first (C15), so a label with `;` is written as a link. A quoted item such as `"@psu"` is text, as is `@` later in an item. A writer writes a mirror value with no space after `@`, as in `attendees:: @Anna Smith; @Erik`. What it means is in [Semantics](Semantics.md) M21 and M49.
 
-- **L32.** `_result` also has a **one-time** form: `~` followed by an expression, read as L12 reads one after `=`, as `~(…)` or, without spaces, `~expr`, in a label, an inline field or a field's item. The value keeps the `~`. So `~$date()`, `~("BE" & $seq(3))` and `~$uuid()` are one-time formulas, and `~` before a space, or inside a word, is text. A tool evaluates it once and writes its result in its place ([Semantics](Semantics.md) M85).
+- **L32.** `_result` also has a **one-time** form: `~` followed by an expression, read as L12 reads one after `=`, as `~(…)` or, without spaces, `~expr`, in a label, an inline field or a field's item, or after the `^` of an ID (L8). The value keeps the `~`. So `~$date()`, `~("BE" & $seq(3))` and `~$uuid()` are one-time formulas, and `~` before a space, or inside a word, is text. A tool evaluates it once and writes its result in its place ([Semantics](Semantics.md) M85).
 - **L36.** A JSONata **template string**, `<<` or `«`, text with expressions in `{…}`, and `>>` or `»`, is a `_result` formula without `=` when it is a whole label or a whole field item, as a quoted label or item is a whole one (C21, C26): `<<{name} ({year})>>` as a node's label, or `title:: <<{name} ({year})>>`. A label's template may be followed by its types, ID, tags and inline fields, each after a space or tab, as `<<{n} items>> +task ^t #x`; inside other text, as `this <<a {b}>> c`, it is text. It is read as JSONata 2.3 reads one: in its text, `\` escapes the next character, `{` starts an expression and the first closing delimiter ends it; in an expression, strings, comments, braces and nested templates are skipped, so `<<a {">>"} b>>` is one template. A `<<` or `«` followed by a space or tab, or by the end of the line, is text unless the template has an expression, so `<< x >>` and `« Bonjour »` are text while `« {1+1}»` is a template; one that never closes is text. The value keeps the template as written, and its result is JSONata's: the text with each expression's value in its place, cast as `&` casts it. The result is read as text written in the template's place is ([Semantics](Semantics.md) M99). A tool doesn't write it into the file ([Semantics](Semantics.md) M86). Inside a formula, `=(…)` or `~(…)`, a template is JSONata's own and these limits don't apply; there a template hides `(`, `)`, quotes and `;` as a string does (C15). `~<<…>>` is a one-time formula (L32).
 
 ```example labels L20 L31 D13
@@ -831,7 +831,7 @@ meeting:: @Anna Smith; @Erik
 | Field | Trigger | Read as | Value |
 |---|---|---|---|
 | `_types` | `+task` | `[_types:: task]` | a type name |
-| `_id` | `^t9x1` | `[_id:: t9x1]` | an ID |
+| `_id` | `^t9x1`, `^~$id()` | `[_id:: t9x1]`, `[_id:: ~$id()]` | an ID, or a one-time formula that gives one (L8) |
 | `_reference` | `[[Node label]]`, `[[anna-47xu]]`, `[[Node label^anna-47xu]]` | `[_reference:: [[Node label]]]`, `[_reference:: [[anna-47xu]]]` | a node's label or ID, or both |
 | `_state` | `[ ]`, `[x]` | `[_state:: new]`, `[_state:: done]` | a state name |
 | `_result` | `=sum(x)`, `=(a + b)` | `[_result:: =sum(x)]`, `[_result:: =(a + b)]` | an expression |
@@ -839,7 +839,7 @@ meeting:: @Anna Smith; @Erik
 | `_url` | `https://example.com`, `./spec.pdf`, `<./my spec.pdf>` | `[_url:: https://example.com]`, `[_url:: ./spec.pdf]`, `[_url:: ./my spec.pdf]` | a URL or a path |
 
 - **L7.** `_types`: `+` followed by a name. `+46`, `C++` and a list marker `+ ` (L16) are not types.
-- **L8.** `_id`: `^` followed by a name. More than one on a label is an error.
+- **L8.** `_id`: `^` followed by a name, or by a one-time formula (L32) that gives the ID: `^~expr` or `^~(…)`, as `Fix login ^~$id()` and `Fix login ^~("BE" & $seq(3))`. The formula follows the `^` directly, may hold spaces inside its parentheses, and ends where L32 says; what follows it is a space, a tab or the end of the text (L3), or the whole is text, as `^~$id().` is. So `^~` alone and `^~ x` are text. More than one `_id` trigger on a label, of either kind, is an error.
 - **L10.** `_reference`: `[[`, a reference, and a closing `]]`, which is required: without it, the `[[` is text, with a warning. It can start anywhere and ends at the first `]]`. The reference is one of:
   - `[[Node label]]` or `[[anna-47xu]]`: a label or an ID. It refers to the node with that ID, or else to the node with that label.
   - `[[Node label^anna-47xu]]`: a label and an ID. The text ends with `^` directly followed by a name, with no space before the ID, the form Tana Paste uses. The node is the one with the ID, and the label is the text the reference is shown with, which can differ from the node's label ([Semantics](Semantics.md) M22).
@@ -893,6 +893,49 @@ root
 
 - **L19.** A node's **label** is its line without the list marker, the `_state` trigger, inline fields, and the `_types` and `_id` triggers. A removed form takes the spaces and tabs before it with it, or those after it when only the list marker and removed forms come before it. So `Send +task draft` and `+task Send draft` both have the label `Send draft`. The system field `_label` holds it. Links, URLs, formulas and tags are part of it, where they were written (L4): `Call #anna to decide on budget #projectX +task` has the label `Call #anna to decide on budget #projectX`, and references to it by label (L10) name it by its name, the label without the tags at its end ([Semantics](Semantics.md) M23): `Call #anna to decide on budget`. Editors may render them differently.
 - **L20.** A field item that is exactly one value trigger (L2), or a mirror value (L31), is that value; trailing spaces and tabs, which the item keeps (C8), don't count, so `=(a * 2) ` is a formula. Any other item is text, and the triggers in it are read as in a label.
+
+```example labels L6 L8 L12 L18 L19 L32
+Fix login ^~$id() +bug
+[ ] Pay rent ^~("BE" & $seq(3))
+^~ x, ^~$id(). and a^~$id()
+Escaped \^~$id()
+Open ^~(x
+Two ^a ^~$id()
+.
+root
+  node "Fix login ^~$id() +bug"
+    label "Fix login"
+    field "_id" inline
+      "~$id()" _result
+    field "_types" inline
+      "bug"
+  node "[ ] Pay rent ^~(\"BE\" & $seq(3))"
+    label "Pay rent"
+    field "_state" inline
+      "new"
+    field "_id" inline
+      "~(\"BE\" & $seq(3))" _result
+  node "^~ x, ^~$id(). and a^~$id()"
+  node "Escaped \\^~$id()"
+    label "Escaped ^~$id()"
+  node "Open ^~(x"
+  node "Two ^a ^~$id()"
+    label "Two"
+    field "_id" inline
+      "a"
+    field "_id" inline
+      "~$id()" _result
+! L12 5:6
+! L8 6:8
+```
+
+```example fmt labels L4 L8 L32
+^~$id() Fix login +bug
+Pay rent [_id:: ~("BE" & $seq(3))] +bill
+.
+Fix login +bug ^~$id()
+Pay rent +bill ^~("BE" & $seq(3))
+```
 
 ```example labels C36 L3 L6 L7 L8 L11 L13 L16 L19
 - [-] Buy milk +errand #urgent ^m1lk
@@ -1160,10 +1203,10 @@ Codes, severities and positions work as in section 11.
 
 | Code | Severity | Given when | Position |
 |---|---|---|---|
-| `L8` | error | A label has more than one `_id` trigger | each `_id` trigger after the first |
+| `L8` | error | A label has more than one `_id` trigger, `^~expr` ones included | each `_id` trigger after the first |
 | `L10` | warning | A `[[` has no closing `]]` | the `[[` |
 | `L11` | warning | A state marker that no type defines | the `[` |
-| `L12` | warning | A formula has an `(` that is never closed | the `=` |
+| `L12` | warning | A formula has an `(` that is never closed | the `=` or `~`, or the `^` of an ID's |
 | `L26` | warning | Text has the digits and separators of a date, datetime, week or month, but a part out of range | the text's first character |
 
 `L11` needs the types' custom markers ([Semantics](Semantics.md) M27). A reader without type definitions takes them as an option.

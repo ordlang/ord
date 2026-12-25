@@ -20,7 +20,7 @@ A node line that is only the formula can run over lines the same way, and keeps 
 |---|---|---|
 | Computed field, on a node | `total:: =($sum(_children.amount))` on the node's field line, or `=(…)` alone on a child line of `total::` | Written by hand, for that node only. Each formula is an item: its result, one item per list element (M39). Mix with plain items: `tags:: draft; =(project._tags)` |
 | Calculated field, on a type | `total:: =($sum(_children.amount))` under `fields::`, the formula on the key's line | Every node of the type has it, never written on them (M87); editors show `total = 1200` first under the node. A node can't write it (M87.1). Changing the formula changes no file |
-| One-time formula | `due:: ~$date()`, `code:: ~("T-" & $seq(3))`, `_id:: ~$slug(_label)` on a type | Evaluated once and replaced in the file by its result (M85); on a type, written on each node and replaced there. An error stays, shown after it |
+| One-time formula | `due:: ~$date()`, `code:: ~("T-" & $seq(3))`, `_id:: ~$slug(_label)` on a type, `^~$id()` for a node's ID | Evaluated once and replaced in the file by its result (M85), which for an ID must be an unused name; on a type, written on each node and replaced there. An error stays, shown after it |
 | Check, under a field definition | `valid:: =($value in ["low", "high"])` | A result that isn't true is the error M40; the value stays |
 | A whole label or field item, as a template | `<<Total {a + b}>>` | Never written into the file; its result is read as Ord (M99). `=(…)` in a label is text |
 | Query, template column, footer | `=(due < $date())` | Output only, see queries.md |

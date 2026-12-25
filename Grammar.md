@@ -60,7 +60,7 @@ non-ws        = %x00-08 / %x0B-1F / %x21-10FFFF             ; not space, tab or 
 list-marker   = ( "-" / "*" / %x2022 / "+" / "#" / 1*DIGIT "." ) WSP ; L16, at the start of a label
 state         = "[" line-char "]"   ; L11, first after any list marker, then WSP or the end
 type          = "+" name            ; L7
-id            = "^" name            ; L8
+id            = "^" ( name / formula ) ; L8, a formula only a one-time one ("~", L32), then WSP or the end
 tag           = "#" name *( "/" name ) ; L13, ends after its last name
 
 inline-field  = "[" ( inline-key / quoted-string ) *WSP "::" *WSP inline-value *WSP "]"  ; L5, a bracket
