@@ -78,7 +78,7 @@ The Spec says how text becomes a tree of nodes and fields. This spec says what t
 - **M59.** A node with the type `_tag` (M53) is a **tag definition** for the tags its `name` values name, without `#`, ignoring letter case, as `Urgent +_tag` with the field lines `name:: urgent` and `color:: red` under it. Each value is a tag as L13 or L29 reads it: it starts with a letter and holds no `]`. A value that isn't is the error `M17.1`, and two tag definitions for one tag are the error `M17.2`. Its settings are those of `_tag`: `color`, a color name or `#rrggbb` that the tag is shown in, and `icon` and `description` (M52).
 - **M66.** `checkbox:: true` (L27) gives the type's nodes a checkbox: when an editor or a tool gives a node line the type and the node has no state, it adds the trigger `[ ]` (L11) before the line's text, after any list marker (L16), so `Buy milk +todo` becomes `[ ] Buy milk +todo`. A node that has a state keeps it, and a node without one is not an error: a reader doesn't add the trigger, and taking it away again is allowed.
 - **M51.** A type's `nodes` setting is a **content template**: its node children (C13), with their child lines. When an editor or a tool gives a node the type, on a new node or an existing one, it writes a copy of them under the node, in order, after its other children, with their `_id` fields left out, so each node gets its own content. When a node is given several types at once, their templates follow each other in type order (M18). Field lines under `nodes::` aren't part of the template; a type's fields are written from its `fields` setting (M37). Only adding the type writes the template: a reader never adds it, and a node that already has the type doesn't get it again.
-- **M97.** A type's `template` setting holds a **pattern** and its **target**, as field lines under it: `pattern`, text with template strings in it (Ord specification L36), as `Title <<({year})>>`, and `target`, `_name` (when left out) or a field's key, as in `template::` with `pattern:: <<{year}>> ed.` and `target:: edition` under it. A type may have several, each with another target; a second with the same target is the warning `M97.1`. A pattern is a setting, not a formula: it is not evaluated on the definition. On a node of the type, a target is its name, the label without its list marker and state and without the types, ID, tags and inline fields at its end, or its field line's value; there, templates may stand inside text, as `Dune <<({year})>>`, where elsewhere a template is only one as all of a label or an item (L36). A target with templates in it is one formula: its text with each template's result in its place, runs of spaces as one space and no spaces at its ends, as `$trim(<<…>>)` gives it; its result is the node's `_result` for its name (M23 matches it), or the field's value. A tool shows the result in the target's place and doesn't write it. A field target is written on the type's nodes as the type's fields are (M37, M84), with the pattern as its value: taken out, it is written again only when the type changes or the node is given the type again. A tool fits a target to its pattern, the last of the node's types with one for it. A target without templates is **fitted**: its text, without the spaces at its ends, takes the place of the pattern's first text that isn't only spaces, keeping the spaces the pattern's has at its ends; the pattern's other texts and its templates stay. So with `text1 <<t1>> text2`, `text a` becomes `text a <<t1>> text2`. A target with templates is **restored**: its texts and templates stay as written, an edited template too, with the spaces next to its first n templates, n the pattern's, as the pattern has them; the pattern's templates after its own are put back at its end, each after a space when the pattern has one before it. The spaces at the target's ends stay. A tool does this when edits settle and the cursor isn't on the target's line, and on save, as it writes one-time formulas (M85).
+- **M97.** **A template for the name.** A type's `fields` setting may give `_name` a template string as its value (Ord specification L36), as `_name:: <<Title ({year})>>`. `_name` isn't written as a field line (M11): when an editor or a tool gives a node the type, on a new node or an existing one, it writes the template in the label, before the types, ID, tags and inline fields at its end. A label with no other text gets the template as written. Else the label's text takes the place of the template's **placeholder**, the text before its first expression, from its first letter or digit through its last, with `\`, `{`, `}` and a closing delimiter in it escaped by `\`: `Dune +book` becomes `<<Dune ({year})>> +book`. The label stays as it is when the template has no placeholder, as `<<{first} {last}>>`, or when the label holds a formula (L12), a mirror or a search. When several of the node's types give `_name` a template, the last one's counts (M36). It is written once: the label is the node's own then, and a change to the type's template changes no node (M84 is about its other fields). Any other value for `_name` is the error `M58.1`.
 
   ```
   Meeting +_type
@@ -307,7 +307,7 @@ Tests in Appendix A cover each rule of this section. The rules run from definiti
 - **M56.** A field definition's settings, local or a node, are `value`, `valid`, `options`, `reference` and `tags`, as in M24 and M37 to M47 and, for a calculated field, M87, and `icon` and `description`, as in M52. A field definition node has them as field lines, besides its `key`.
 - **M57.** A field definition node applies on every node (M36), so with the definition above, `Crash #high` has `priority:: high` whatever its types. Only its `value` (M37) is limited: it is written on the nodes of the types that list it (M58), or for a formula calculated on them (M87), since only they are meant to have the field.
 - **M58.** A type lists a field definition node in its `fields` setting in either of two ways:
-  - a field line with its key and no value or child lines. A value or child lines there are the error `M58.1` and are left out, since a type can't change a field definition node. The exception is a `~expr` value for `_id` (M37). So a type can't calculate a system field: `_label:: =(…)` under `fields::` is this error too.
+  - a field line with its key and no value or child lines. A value or child lines there are the error `M58.1` and are left out, since a type can't change a field definition node. The exceptions are a `~expr` value for `_id` (M37) and a template for `_name` (M97). So a type can't calculate a system field: `_label:: =(…)` under `fields::` is this error too.
   - the field definition node itself, written under `fields::` as a node item (C13). It is read there although it is under a setting (M12), and defines its field for the whole workspace, as it would anywhere else.
 
   For a key that no field definition node defines, a type defines its own field (M36).
@@ -324,7 +324,7 @@ Tests in Appendix A cover each rule of this section. The rules run from definiti
   ```
 
   Here `owner` and `priority` are defined for the whole workspace, and `due` only for `task`.
-- **M37.** **A type's fields are written on its nodes.** When an editor or a tool gives a node a type, on a new node or an existing one, it writes a field line for each of the type's field definitions (M36, M58), other than calculated fields (M87), whose key the node doesn't have, where C48 puts a new field, in definition order. When a node has several types, each type's fields follow in type order (M18), and a key that several of them define is written once, where the first of them puts it, from the definition that applies (M36), the last type's. The line holds the definition's `value` as written: `~expr` as a one-time formula, which is then replaced with its result (M85), any other value as text, and no value as `key::`. Nested field definitions (M36) are written as field lines under their field, the same way. `_id` isn't written as a field line: a `~expr` for it gives each node of the type without an ID one, once: the result, when it is a name (L3) that no other node has as its ID, else an ID the tool makes up. A reader never gives a node a field or a value from its types, except a calculated field (M87): a node has what is written on it, and a type's `value` is what tools write.
+- **M37.** **A type's fields are written on its nodes.** When an editor or a tool gives a node a type, on a new node or an existing one, it writes a field line for each of the type's field definitions (M36, M58), other than calculated fields (M87), whose key the node doesn't have, where C48 puts a new field, in definition order. When a node has several types, each type's fields follow in type order (M18), and a key that several of them define is written once, where the first of them puts it, from the definition that applies (M36), the last type's. The line holds the definition's `value` as written: `~expr` as a one-time formula, which is then replaced with its result (M85), any other value as text, and no value as `key::`. Nested field definitions (M36) are written as field lines under their field, the same way. `_name` isn't written as a field line: a template for it is written in the label (M97). Nor is `_id`: a `~expr` for it gives each node of the type without an ID one, once: the result, when it is a name (L3) that no other node has as its ID, else an ID the tool makes up. A reader never gives a node a field or a value from its types, except a calculated field (M87): a node has what is written on it, and a type's `value` is what tools write.
 
   ```
   Invoice +_type
@@ -354,7 +354,7 @@ Tests in Appendix A cover each rule of this section. The rules run from definiti
   ```
 
   means what `total:: =(a + b)` does. On an ordinary node, a formula item stands for its result: one item, one item per element when the result is a list, and none when it is empty. A field with formula items is a **computed field**, written on the node, unlike a calculated field (M87): its value is its items in order, each formula item replaced by its result, so formulas and plain values can be mixed, and a field can have several formulas. A result with objects is the field the [JSON mapping](JSON_mapping.md) reads it as (J9, J10, J20), each object fields, never a node (J26), and each member a field: plain elements are items, one object is the field's anonymous node (C13), as `contact::` with `primary:: anna` under it reads as `{"primary": "anna"}` (M41), and several, or an array with `null` or a nested array, are index fields, `0::`, `1::` and so on, each with its members under it (J20), not a field line each as J10 writes records, since the result is one field's, and `{}` is `{}`; formulas read them back as the same array (M41). Where a result is text in one line, as in a name (M11) and the graph dump (M72), each item has a **text**: a string as itself, a number or a boolean as JSON writes it, a node as its label, a function as `ƒ` and its parameters (M41), and an object as its fields, `key:: items`, separated by `, `, a nested field by its path, as `a:: 1, b.c:: 2`. A result's text is its items' texts joined by `; `. How an editor shows results is in [Ord web editor](Ord_web_editor.md) E4. A `=expr` value of a setting of a node of a system type (M12), other than a field definition node's `value` and `valid`, a search node's `footer` (M64) and a workspace formula's `formula` (M41), is the error `M39`; the formula isn't evaluated.
-- **M87.** **Calculated fields.** A field definition (M36, M55) whose `value` is a formula, `=expr` (L12), defines a **calculated field**. Every node the definition's value applies to (M37, M57) has the field, with the formula's result as its value, evaluated on the node (M41) as a formula item is (M39), so a list gives one item per element and nothing gives none. The field is never written on the nodes, and a file read as plain text doesn't hold it (M86). On a local field definition, the formula is written after the key on its line and must start there; one over several lines (C52) continues under it:
+- **M87.** **Calculated fields.** A field definition (M36, M55) whose `value` is a formula, `=expr` (L12), defines a **calculated field**. A template string alone (L36) is no such value: `edition:: <<{year}>>` is written on the nodes as any value is (M37), and is a formula there; `edition:: =(<<{year}>>)` is calculated. Every node the definition's value applies to (M37, M57) has the field, with the formula's result as its value, evaluated on the node (M41) as a formula item is (M39), so a list gives one item per element and nothing gives none. The field is never written on the nodes, and a file read as plain text doesn't hold it (M86). On a local field definition, the formula is written after the key on its line and must start there; one over several lines (C52) continues under it:
 
   ```
   Expense +_type
@@ -386,6 +386,12 @@ Tests in Appendix A cover each rule of this section. The rules run from definiti
 - **M82.** `$slug(text)` gives the slug of the text (M45): `$slug("Åsa Öberg!")` gives `asa-oberg`. A number is read as its text, and a list gives the slug of each item; any other value gives nothing. A slug can be empty: `$slug("2026")` gives `""`. `$slug()`, with no argument, gives the slug of the formula's node's name (M23): on `Åsa Öberg! #team`, `asa-oberg`, and nothing on a node without a label. An argument that is nothing, as a field the node doesn't have, still gives nothing: `$slug(missing)` isn't `$slug()`.
 - **M45.** A **slug** is the text in lowercase, accents removed, each run of characters other than letters and digits turned into one `-`, with leading digits and `-` and trailing `-` removed.
 - **M83.** `$first(x)` and `$last(x)` give the first and the last item of a list, and nothing for an empty list. Any other value gives itself, so a field with one value or several reads the same way: `$first(owner)`.
+- **M99.** **A template's result is Ord.** The result of a template string that is a whole label or field item (Ord specification L36) is read as text written in its place is:
+  - In a label, its links, tags, types, ID, state, URLs and inline fields are the node's, as those written on its line are, so `<<see [[Part 1]] and #{"tag"}>>` gives the node the reference `Part 1` and the tag `tag`. Its name is read from it (M11).
+  - In a field, it is one item, whatever `;` it holds, of the value form it has: `<<{1 + 1}>>` is the number 2, `<<[[{who}]]>>` a reference, and in a reference field (M24) `<<{who}>>` too. An empty result, or one of only spaces and tabs, gives no item.
+  - A formula in it is text, so a result isn't evaluated again. So is a mirror, a search and a system type (M53), which only what is written in the file makes.
+
+  A template inside a formula, as in `=(<<{who}>>)`, gives a string, as any expression does. What results hold is resolved with the names of labels with formulas (M23): the formulas are evaluated, the results read, and the formulas evaluated again while the results change, at most twice.
 - **M85.** **One-time formulas.** A one-time formula, `~(…)` or `~expr` (L32), on an ordinary node, in a label or as a field's item, is evaluated as a `=` formula there would be (M39, M41), and a tool writes its result in its place, so the file holds the value, not the formula: in a field, the result written as the field the [JSON mapping](JSON_mapping.md) reads it as (J9, J10, M39), by the writer that writes every field (C16, C26), except that a string is written bare even when it reads as a number or a boolean, so `code:: ~$seq(1)` gives `code:: 1`: `due:: ~$date()` becomes `due:: 2026-11-06`, `~(["a", "b"])` gives `a; b`, `~(["a"])` gives `a;`, and text with a `;` or a line break is quoted, as `"x\ny"`; in a label, the result's text, a list's items joined by `; ` and a line break written as a space. A node in a field's result is written as a reference to it (M21): its name (M23), or `Label^id` when the name alone doesn't name it (M22), the tool giving it an ID when it has none. Objects in the result (M39) are written as their field's lines under the field's line, one level deeper, after its other lines: `x:: ~({"a": 1, "b": {"c": [2, 3]}})` becomes `x::` with `a:: 1` and `b::` under it, and `c:: 2; 3` under `b::`, and `x:: ~([{"a": 1}, {"a": 2}])` becomes `x::` with the index fields `0::` and `1::` under it, `a:: 1` under the first and `a:: 2` under the second (M39); the formula goes from the line with the `;` next to it. Objects can't be written in a label, an inline field or a formula alone on a child line, nor one object when the field already has field lines under it, since a field has one anonymous node (C13): the formula stays, with that error. A tool does this in a file it edits or shows, once the formula is no longer being edited; when that is, is the tool's ([Ord web editor](Ord_web_editor.md) E7). A result that is an error isn't written: the formula stays, with its error (M44). In a field, an empty result, nothing, text of only spaces and tabs, or a list of only such, is written as nothing: the formula goes, with its item, so `x:: ~(missing ?: "")` becomes `x::` and `n:: ~(missing); keep` becomes `n:: keep`. In a label, it isn't written: the formula stays, with that error. Until a tool replaces it, a one-time formula has no value: as a field's item, it adds no item. A `value` of `auto expr`, the form this replaces, isn't evaluated, with no problem: write `~(expr)`.
 - **M93.** **Generators.** Four functions make a new value each time:
   - `$seq(n)`, in a one-time formula (M85), gives the next number, written with at least `n` digits, leading zeros added: one more than the largest number at the end of a value of the field (of the ID, for `_id`) on the nodes of a type, ignoring formulas, and 1 when there is none. The type is the one whose definition of the field applies to the node (M36), else the node's last type, and with no types every node counts. One tool run gives each call the next number, so several nodes written at once get 7, 8, 9: with `_id:: ~("BE" & $seq(3))` on `bug`, and bugs up to `^BE006`, a new bug gets `^BE007`. `n` is truncated toward zero, and one that isn't a number above 0 means no padding. In a `=` formula, which nothing writes, `$seq(n)` counts its own calls instead: the nth call in one evaluation of the formula gives n, padded the same way, so `$map(items, function($x){ $seq(2) & " " & $x })` numbers the items `01`, `02` and so on, and each evaluation starts again at 1. Calls are counted in the order JSONata makes them: along a path and through `&` that is the order written, but not always in an array constructor `[…]`.
@@ -1267,6 +1273,71 @@ Invoice +_type
 	client::
 	due:: 30 days
 	Notes
+```
+
+```example change M37 M97
+--- t.ord
+Book +_type
+	name:: book
+	fields::
+		_name:: <<Title ({year})>>
+		year::
+		edition:: <<{year}>>
+		age:: =(<<{2000 - year} years>>)
+Person +_type
+	name:: person
+	fields::
+		_name:: <<{first} {last}>>
+--- a.ord
+=== a.ord
+Dune +book #sf
++book
+Anna +person
+.
+--- t.ord
+Book +_type
+	name:: book
+	fields::
+		_name:: <<Title ({year})>>
+		year::
+		edition:: <<{year}>>
+		age:: =(<<{2000 - year} years>>)
+Person +_type
+	name:: person
+	fields::
+		_name:: <<{first} {last}>>
+--- a.ord
+<<Dune ({year})>> +book #sf
+	year::
+	edition:: <<{year}>>
+<<Title ({year})>> +book
+	year::
+	edition:: <<{year}>>
+Anna +person
+```
+
+```example graph M23 M99
+--- a.ord
+Part 1
+<<a template [[Part 1]] and #{"tag"} end>>
+	n:: =_name
+	l:: =_reference
+	t:: =_tags
+	two:: <<{1 + 1}>>
+	who:: <<[[Part {1}]]>>
+	none:: <<{missing}>>
+.
+file "a.ord"
+  node "Part 1" @1
+  node "<<a template [[Part 1]] and #{\"tag\"} end>>" @2
+    ref "_reference" -> a.ord:1
+    ref "who" -> a.ord:1
+    calc "l" "Part 1"
+    calc "n" "a template Part 1 and #tag end"
+    calc "none"
+    calc "t" "tag"
+    calc "two" "2"
+    calc "who" "Part 1"
 ```
 
 ```example change M84 M87

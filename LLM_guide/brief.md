@@ -85,6 +85,7 @@ Call the venue +task
 - `options:: a; b` lists the values a field is meant to hold. With `tags:: true` as well, an option can be written as a tag on the node: with `options:: bug; feature` and `tags:: true` on an `issue type` field, `Crash +issue #bug` has `issue type:: bug`.
 - A type's fields are written on its nodes: a tool that adds the type to a node writes each field the node lacks, with the field's `value` as written, and nested field lines under it. Changing a field on the type changes its nodes the same way, except where a node has its own value. A formula in a nested field line sees the node, as `$`.
 - A field on the type with a formula, `total:: =(a + b)`, is calculated: every node of the type has it, and it is never written on them. Editors show it under the node as `total = 2050`. Don't write it on a node.
+- `_name:: <<Title ({year})>>` under `fields::` is a template for the nodes' labels: a tool that adds the type to `Dune` writes `<<Dune ({year})>>`, shown as `Dune (1965)`.
 - `checkbox:: true` on a type definition gives its nodes a checkbox: a tool that adds the type to a node without a state adds `[ ]`.
 - `nodes::` on a type definition is a template: a tool that adds the type to a node copies the nodes under `nodes::` under it.
 - A field that several types share is defined once, as a `+_field` node with a `key` field and the field's settings, and listed by its key under each type's `fields::`. It applies on every node that has the field.
