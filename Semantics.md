@@ -451,11 +451,11 @@ Tests in Appendix A cover each rule of this section.
 
   The first message is one's own. The second is from `AI`, answers the first, has the reactions ✅ from oneself and Anna and 👍🏼 from Anna, and has two child nodes. The third is someone else's, with no sender, time or reactions.
 - **M102.** **What a chat writes.** Showing a chat writes nothing. Sending, replying and reacting each write one edit, as below, and a tool writes nothing when the message it is about is no longer in the file.
-  - **A message** is a new node after the last message and its lines (C44, C48), or, in a chat with none, after the chat's fields. It has an ID (M20), `chat-` and six random lowercase letters and digits, as `^chat-gk46gt`, that no node of the workspace has. Under it are first `user:: me` and `sent::` with the date and time now, as a datetime (L24) to the second, in the device's local time, with a space before the time and without an offset, as `2026-12-25 18:40:02`, then its further lines (M103).
-  - **A reply** is a message with `reply to::` after `sent::`, written `[[Name^id]]` with the name (M23) of the message it answers, or `[[^id]]` when the name is empty or holds `[`, `]`, a backtick or a line break. When the message it answers has no ID, it is given one of the same form, in the same edit.
+  - **A message** is a new node after the last message and its lines (C44, C48), or, in a chat with none, after the chat's fields. It is given no ID (M20): it gets one when it is answered. Under it are first `user:: me` and `sent::` with the date and time now, as a datetime (L24) to the second, in the device's local time, with a space before the time and without an offset, as `2026-12-25 18:40:02`, then its further lines (M103).
+  - **A reply** is a message with `reply to::` after `sent::`, written `[[Name^id]]` with the name (M23) of the message it answers, or `[[^id]]` when the name is empty or holds `[`, `]`, a backtick or a line break. When the message it answers has no ID, it is given one in the same edit: `chat-` and six random lowercase letters and digits, as `^chat-h3k9wd`, that no node of the workspace has. One it has already stays, whatever its form.
   - **A reaction** is a new item `me`, last in the emoji's field under the message's `reactions` field. Either field is added when it is missing, the emoji's after what is under `reactions`, and `reactions` on a line under the message (C48), also when the message has one in brackets. A user has an emoji once on a message: adding one that is there writes nothing. Items in the older form stay as they are, but the last one with the same emoji, which may be one's own, is removed as `me` is added.
   - **Taking a reaction away** removes the item `me` from the emoji's field, or, with none there, the last item in the older form with that emoji; another user's is never removed. The emoji's field goes with its last item, and `reactions` with the last thing in it. For this and for adding one, nothing else of the message changes, and it is given no ID.
-  - An ID is written on the node line, `^chat-gk46gt`, or, where it would be read as something else there, on a field line, `_id:: chat-gk46gt`, first under the node: under a quoted label, which would no longer be quoted with text after it (C21), a block, or a search.
+  - An ID is written on the node line, `^chat-h3k9wd`, or, where it would be read as something else there, on a field line, `_id:: chat-h3k9wd`, first under the node: under a quoted label, which would no longer be quoted with text after it (C21), a block, a search, or a label that is only `?` or `@`, which would be a search or a mirror with text after it.
 
   Replying `Which date?` to the second message above, then reacting 👍 to the third, gives:
 
@@ -466,20 +466,19 @@ Tests in Appendix A cover each rule of this section.
   	A plain node is a message too
   		reactions::
   			👍:: me
-  	Which date? ^chat-gk46gt
+  	Which date?
   		user:: me
   		sent:: 2026-12-25 18:40:02
   		reply to:: [[Yes, with two open questions^chat-h3k9wd]]
   ```
 - **M103.** **Typed text in a message.** The first line of the text is the message's label, and each further line a child node of it, all on one level. Blank lines, and whitespace at the ends of each line, are left out; text with nothing else is not sent. Each line is one node, whatever is typed, and is read as Ord is: its links, URLs, tags, types, checkbox, list marker, formatting and formulas are kept as typed. Only what would make it something other than a node with that text, or a field or an ID, is written so that it reads as text:
   - **Quoted**, the whole line, with C47's escapes, when it is a label C26 quotes, as one with a `::` outside spans and brackets, or one that starts with `"` or with three backticks; when it is only a list marker (L16), as `-` or `1.`; and when it starts with `~(` and doesn't close it, which would take in the lines after it (C52). Nothing in a quoted line is read, its links and tags included (L1).
-  - **With a backslash** (L18) before the first character of each other form that is a mirror (`@ Anna`), a search (`? +task`), an ID (`^x1`, `^~$id()`) or an inline field (`[due:: friday]`). A form is one that is read when the line is written, with the message's ID after it: `?` alone is written `\? ^chat-gk46gt`, since `? ^chat-gk46gt` is a search. A backslash that is typed is kept.
+  - **With a backslash** (L18) before the first character of each other form that is a mirror (`@ Anna`), a search (`? +task`), an ID (`^x1`, `^~$id()`) or an inline field (`[due:: friday]`). `?` or `@` alone is no form, and is written as typed. A backslash that is typed is kept.
 
   Typed as five lines, `key:: value`, ` ```js `, `? [[Anna]] #urgent`, `Meet [due:: friday]` and `[ ] Call [[Anna]]` give:
 
   ```
   "key:: value"
-  	_id:: chat-gk46gt
   	user:: me
   	sent:: 2026-12-25 18:40:02
   	"```js"
