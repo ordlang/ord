@@ -33,6 +33,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 ### JSON mapping
 
 - J7: a tool may offer an export with each formula's result in its place, as V14 says for CSV. LLM guide: no change.
+- J7, J9; J1a, J4, J11: an **unquoted `null`** among a field's items, in lowercase, is JSON `null`, as a field without items is: `x:: null` gives `"x": null` and `c:: null; a` gives `"c": [null, "a"]`, where before it was the text `"null"`. Quoted, it is text, so the JSON string `"null"` is written `x:: "null"`. JSON `null` is still written as `key::`, and a line `null` is still the text `"null"`. LLM guide: the JSON section of brief.md.
 
 ### Ord web editor
 

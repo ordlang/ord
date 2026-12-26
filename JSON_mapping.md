@@ -5,7 +5,7 @@ Version 0.10.0-draft, 2026-12-17. A companion spec to [Ord specification](Ord_Sp
 ## 1. Scope
 
 - **J17.** This spec maps JSON to the Core data model (Spec, section 1) and back. It keeps the hierarchy: what is under a node in Ord is under its label in JSON, and simple Ord is simple JSON. JSON → Ord → JSON gives the same JSON value; Ord → JSON → Ord keeps what JSON has a place for, and section 6 lists what it doesn't.
-- **J1a.** The mapping is syntactic. It doesn't read label syntax (Spec Part 2), resolve references or check reserved names ([Semantics](Semantics.md) M92), so a reference is the text written, e.g. `client:: acme` gives `"client": "acme"`, and a key that starts with `_` is a key like any other, both ways: `_id:: acme` gives `"_id": "acme"`, and back. It reads only these: numbers (L22) and booleans (L27) among a field's items, which JSON has types for; `[]` and `{}`, an empty array and object (J4, J7); index keys (J20); the root field `_json` (J19); the JSON member `_ord` (J22); and the text tests of J23.
+- **J1a.** The mapping is syntactic. It doesn't read label syntax (Spec Part 2), resolve references or check reserved names ([Semantics](Semantics.md) M92), so a reference is the text written, e.g. `client:: acme` gives `"client": "acme"`, and a key that starts with `_` is a key like any other, both ways: `_id:: acme` gives `"_id": "acme"`, and back. It reads only these: numbers (L22), booleans (L27) and `null` among a field's items, which JSON has types for (J7); `[]` and `{}`, an empty array and object (J4, J7); index keys (J20); the root field `_json` (J19); the JSON member `_ord` (J22); and the text tests of J23.
 - **J18.** A **JSON mapper** reads and writes JSON as this spec says, and passes the tests with the `from-json` and `to-json` options (T4).
 
 ## 2. Shapes
@@ -29,7 +29,7 @@ These shapes are the same in both directions.
   - `{}`, when it has no lines
   - otherwise its node array (J21).
 - **J3.** A node with children becomes an object with one member: the key is its label, as text, and the value its node array (J21), or, for an index node, its array (J20). An empty label is the key `""`.
-- **J4.** A node without children becomes its label as a string, whatever it reads as: labels are text, so a line `2026` is `"2026"`. The exceptions are an unquoted `{}` or `[]`, an empty object or array. An empty label, `::` or `""`, is `""`.
+- **J4.** A node without children becomes its label as a string, whatever it reads as: labels are text, so a line `2026` is `"2026"` and a line `null` is `"null"`. The exceptions are an unquoted `{}` or `[]`, an empty object or array. An empty label, `::` or `""`, is `""`.
 - **J5.** A field's JSON value is:
   - `null`, if it has no items and isn't a list
   - the item itself, if it has one item and isn't a list
@@ -37,7 +37,7 @@ These shapes are the same in both directions.
 
   Its items, in order (C38), are its text items (J6, J7), its nodes (J3, J4) and its anonymous node, which is an object of its fields, or an array when it is an index node (J20).
 - **J6.** A text item becomes a string, unless J7 says otherwise.
-- **J7.** An unquoted text item that is a number (L22) becomes a JSON number, written as it is written in Ord, and one that is a boolean (L27) `true` or `false`; an unquoted `[]` becomes an empty array and `{}` an empty object: `n:: 1.50; 1e3; TRUE; []` gives `"n": [1.50, 1e3, true, []]`. A number keeps all its digits, whatever a JSON reader can hold. Every other value is a string: quoted text (`"3"`), other value forms such as dates, links and formulas as written. A tool may offer an export with each formula's result in its place (Semantics M39): `total:: =(1 + 2)` gives `"total": 3`, a list its elements and a record an object, and a formula without a result, or that fails, gives no item.
+- **J7.** An unquoted text item that is a number (L22) becomes a JSON number, written as it is written in Ord, and one that is a boolean (L27) `true` or `false`; an unquoted `null`, in lowercase, becomes `null`, as a field without items does (J5); an unquoted `[]` becomes an empty array and `{}` an empty object: `n:: 1.50; 1e3; TRUE; []` gives `"n": [1.50, 1e3, true, []]`, and `x:: null` gives `"x": null`. A number keeps all its digits, whatever a JSON reader can hold. Every other value is a string: quoted text (`"3"`, `"null"`), other value forms such as dates, links and formulas as written. A tool may offer an export with each formula's result in its place (Semantics M39): `total:: =(1 + 2)` gives `"total": 3`, a list its elements and a record an object, and a formula without a result, or that fails, gives no item.
 - **J7a.** Fields with the same key on one node become one member. Their items are concatenated in file order, and the result is always an array: `tag:: a` and `tag:: b` give `"tag": ["a", "b"]`. So a field line per record is an array of objects: `rows::` with `a:: 1` under it, then `rows::` with `a:: 3` under it, gives `"rows": [{"a": 1}, {"a": 3}]`.
 - **J24.** Where J26 would read an object of the JSON as a node and it is fields, the writer adds `"_ord": "fields"` to it, and where it would read fields and it is a node, `"_ord": "node"` (J22). So `Notes` with `todo` under it, and `Book room` under that, gives `{"Notes": [{"todo": ["Book room"], "_ord": "node"}]}`, since `todo` looks like a key.
 - **J25.** An Ord field `_ord` on an object that J22 would read as a marker gives a warning. It is written as the member it is.
@@ -93,10 +93,11 @@ Call Anna
 {}
 []
 "{}"
+null
 ::
 ""
 .
-["Call Anna", "2026", {}, [], "{}", "", ""]
+["Call Anna", "2026", {}, [], "{}", "null", "", ""]
 ```
 
 ```example to-json J1a J2 J5 J6 J7 J7a
@@ -142,6 +143,34 @@ _id:: acme
   "k": ["x", "Anna", { "primary": "anna" }],
   "client": "[[Acme Corp]]",
   "_id": "acme"
+}
+```
+
+```example to-json J5 J7 J7a J20
+a:: null
+b:: "null"
+c:: null; x; "null"
+d:: null;
+e:: NULL
+f:: null
+f:: 1
+g::
+→h:: null
+→i::
+→→0:: null
+→→1:: "null"
+j::
+→null
+.
+{
+  "a": null,
+  "b": "null",
+  "c": [null, "x", "null"],
+  "d": [null],
+  "e": "NULL",
+  "f": [null, 1],
+  "g": { "h": null, "i": [null, "null"] },
+  "j": "null"
 }
 ```
 
@@ -201,6 +230,12 @@ _json:: 1e3
 1e3
 ```
 
+```example to-json J7 J19
+_json:: null
+.
+null
+```
+
 ```example to-json J19
 "_json":: 5
 .
@@ -217,9 +252,9 @@ JSON is read by writing it as Ord, as these rules say, and reading the result (S
   - for a scalar or `[]`, the field `_json` with the value, as J9 and J10 write a field's (J19): `5` gives `_json:: 5` and `[]` gives `_json:: []`.
 - **J8.** An object read as fields becomes a field line per member, with the member's key (J12), in order, and the value as J9 and J10 say; a marker `_ord` (J22) is left out. An object is read as fields as the root (J15), as the first element of a node array (J11, J26), as a field's value (J9, J26) and as an element of a field's array (J10, J26).
 - **J9.** A field's value:
-  - A string becomes the field's item, quoted (C26) when it is a number (L22), a boolean (L27), `[]` or `{}` as written, so that it stays text: `"6"` gives `code:: "6"`.
+  - A string becomes the field's item, quoted (C26) when it is a number (L22), a boolean (L27), `null`, `[]` or `{}` as written, so that it stays text: `"6"` gives `code:: "6"`, and `"null"` gives `code:: "null"`.
   - A number becomes its text as written in the JSON, and a boolean `true` or `false`, so each reads back as its value form: `6`, `9.50`, `1e21` and `true` give `hours:: 6`, `9.50`, `1e21` and `true`.
-  - `null` becomes no items, `key::`.
+  - `null` becomes no items, `key::`, which reads back as `null` (J5), as `key:: null` does (J7).
   - `{}` becomes `{}`. Any other object becomes the field's field children (J8), or, when J26 reads it as a node, its one node item (J11).
   - An array follows J10.
 - **J10.** A field's array:
@@ -229,7 +264,7 @@ JSON is read by writing it as Ord, as these rules say, and reading the result (S
   - An array on one field line with one item is a list (C16), with a `;` after its items: `key:: a;`, and `key:: ;` with the object's fields, or the node line, under it for one object or prose string.
 - **J11.** A **node array**, a root array (J15) or the array under a label (J3), becomes the node's lines (J21) when it isn't empty, its first element is a string, an object, `[]` or `{}`, and every other element is a string, `[]`, `{}` or a **node object**, an object with one member whose value is a non-empty array. Then:
   - A first element that is an object other than `{}` becomes the node's fields (J8), unless it is a node object that J26 reads as a node.
-  - A string becomes a node line, its label the string, quoted (C26) when it is `[]` or `{}` as written, and `""` when it is empty (C42); a line is never read as a number or boolean, so `"6"` gives `6`.
+  - A string becomes a node line, its label the string, quoted (C26) when it is `[]` or `{}` as written, and `""` when it is empty (C42); a line is never read as a number, a boolean or `null`, so `"6"` gives `6`.
   - `[]` and `{}` become the lines `[]` and `{}`.
   - A node object becomes a node line with the key as its label, quoted as a string is, and the lines under it that this rule reads from its array.
 
@@ -285,6 +320,38 @@ root
         "Main 1"
       field "city"
         "Lund"
+```
+
+```example from-json J9 J10 J11 J20
+{
+  "a": null,
+  "b": "null",
+  "c": ["null", "x"],
+  "d": ["null"],
+  "e": [null, "null"],
+  "f": ["Ask about the budget.", "null"],
+  "g": "NULL"
+}
+.
+root
+  field "a"
+  field "b"
+    quoted "null"
+  field "c"
+    quoted "null"
+    "x"
+  field "d" list
+    quoted "null"
+  field "e"
+    node
+      field "0"
+      field "1"
+        quoted "null"
+  field "f"
+    node "Ask about the budget."
+    node "null"
+  field "g"
+    "NULL"
 ```
 
 ```example from-json J8 J11 J15 J21
@@ -523,6 +590,14 @@ root
     quoted "6"
 ```
 
+```example from-json J9 J15 J19
+"null"
+.
+root
+  field "_json"
+    quoted "null"
+```
+
 ```example from-json J15 J19
 null
 .
@@ -578,7 +653,8 @@ JSON read as Ord and written back is the same JSON value, every number as writte
 - Index fields whose array J11 reads as a node's lines come back as lines: `0:: a` and `1:: b` give `["a", "b"]`, which is the lines `a` and `b`.
 - A quoted label comes back unquoted, unless it must be quoted: the line `"6"` gives `"6"`, which is the line `6`, and `::` comes back as `""`. `TRUE` comes back `true`.
 - An Ord field `_ord` that would read as a marker comes back as one (J25).
-- An unquoted `[]` or `{}`, as a label or an item, is an empty array or object (J4, J7), even where it was written as text.
+- An unquoted `[]` or `{}`, as a label or an item, is an empty array or object (J4, J7), and an unquoted `null`, as an item, is `null` (J7), even where it was written as text.
+- An item `null` comes back as no items, `key::` (J9), and among other items, or in a list, as index fields (J10).
 - Keys that look like index keys come back quoted (J20).
 
 ## 7. Diagnostics
