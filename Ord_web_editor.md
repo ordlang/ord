@@ -67,7 +67,7 @@ Other editors may follow it, so that a person moving between them finds the same
 
 ## 3. Suggesting
 
-- **E5.** **Suggestions** (M24, M46, M48). When a value is typed, the editor offers the field's `options` first. When `@` is typed, it suggests nodes and the workspace's other files, by their paths. For a field whose plain values name nodes, it may suggest adding `reference:: true` or `options:: +name` to its definition.
+- **E5.** **Suggestions** (M24, M46, M48). When a value is typed, the editor offers the field's `options` first. When `@` is typed, it suggests nodes and the workspace's other files, by their paths. For a field whose plain values name nodes, it may suggest adding `reference:: true` or `options:: +name` to its definition. When a type is typed, as after `+`, the types whose names start with `_`, such as `_type`, are suggested only once a `_` is typed.
 
 ## 4. When the editor writes
 
