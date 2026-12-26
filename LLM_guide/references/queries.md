@@ -94,7 +94,7 @@ Launch chat
 		The date
 ```
 
-- To add a message, write a node last, with `user::` and `sent::` (local date and time, as `2026-12-25 18:40:02`), and no ID. `user:: me` is only the person whose chat it is; never write it on your own messages. Older files have `me:: true` for it.
+- To add a message, write a node last, with `user::` and `sent::` (local date and time, as `2026-12-25 18:40:02`), and no ID. `user:: me` is only the person whose chat it is; never write it on your own messages. Older files have `me:: true` for it. When the message's type calculates one of these (M87), don't write it: the calculated value counts.
 - To reply, add `reply to:: [[Name^id]]` after `sent::`. If the message you answer has no ID, give it one: `chat-` and six random letters and digits. Leave an ID it has.
 - To react, add your name last in the emoji's field under `reactions::`, once per emoji: `✅:: me; AI`. Add the fields that are missing. Older files have a plain list with no names, `reactions:: ✅; 👍🏼`, which is still read; leave it, and add the field under it.
 - The label is the message's first line; more lines are child nodes.
