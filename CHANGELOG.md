@@ -46,7 +46,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - M89: a pin's path that starts with `/` starts at the workspace's root, as a mirror's does (M48), so `/work/plan.ord` pins the same file as `./work/plan.ord` and `work/plan.ord`. `M89.3` is for one that names nothing in the workspace, or a folder without its `/`, not for the leading `/`. Pins without it mean what they did. LLM guide: the pins line in GUIDE.md says it.
 - E12, new (section 2): how the editor shows and stores **images and files**. An image of the workspace is drawn under a line that is only a link to it, and never written. A file added to a node is stored in `files` at the workspace's root and linked by its path, as `/files/login-page.png`.
 - E13, new (section 2): how the editor draws and changes a **checkbox that is a field's value** (L37), and what `[` writes where a field line has no value yet.
-- E13: a tap or click on a field's checkbox takes it from `[ ]` to `[y]`, `[n]` and back, drawn blue, green and red, where it went in the order a node's checkbox goes. Any other marker, such as `[x]`, goes to `[ ]`. LLM guide: no change.
+- E13: a tap or click on a field's checkbox takes it from `[ ]` to `[y]`, `[n]` and back, drawn blue, green and red, where it went in the order a node's checkbox goes. Any other marker, such as `[x]`, goes to `[ ]`. LLM guide: checkboxes as values in GUIDE.md.
 - M96, E12: the new workspace setting `upload` names the folder added files are stored in: from the workspace's root, as `/pictures`, or with `./` from the note's folder, linked as `./login-page.png`. Without it they go in `/files/`, as before.
 
 ### LLM guide
