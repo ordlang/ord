@@ -435,10 +435,10 @@ Tests in Appendix A cover each rule of this section.
   	Is the draft ready? ^m0p6rx
   		user:: Pontus
   		me:: true
-  		sent:: 2026-12-25T18:29:54.061Z
+  		sent:: 2026-12-25 18:29:54
   	Yes, with two open questions
   		user:: AI
-  		sent:: 2026-12-25T18:31:46.000Z
+  		sent:: 2026-12-25 18:31:46
   		reply to:: [[Is the draft ready?^m0p6rx]]
   		reactions:: ✅; 👍🏼; ✅
   		The price
@@ -448,7 +448,7 @@ Tests in Appendix A cover each rule of this section.
 
   The first message is one's own. The second is from `AI`, answers the first, has the reactions ✅ twice and 👍🏼 once, and has two child nodes. The third is someone else's, with no sender, time or reactions.
 - **M102.** **What a chat writes.** Showing a chat writes nothing. Sending, replying and reacting each write one edit, as below, and a tool writes nothing when the message it is about is no longer in the file.
-  - **A message** is a new node after the last message and its lines (C44, C48), or, in a chat with none, after the chat's fields. It has an ID (M20), `chat-` and six random lowercase letters and digits, as `^chat-gk46gt`, that no node of the workspace has. Under it are first `me:: true` and `sent::` with the time in UTC with milliseconds, then its further lines (M103). No `user` is written.
+  - **A message** is a new node after the last message and its lines (C44, C48), or, in a chat with none, after the chat's fields. It has an ID (M20), `chat-` and six random lowercase letters and digits, as `^chat-gk46gt`, that no node of the workspace has. Under it are first `me:: true` and `sent::` with the date and time now, as a datetime (L24) to the second, in the device's local time, with a space before the time and without an offset, as `2026-12-25 18:40:02`, then its further lines (M103). No `user` is written.
   - **A reply** is a message with `reply to::` after `sent::`, written `[[Name^id]]` with the name (M23) of the message it answers, or `[[^id]]` when the name is empty or holds `[`, `]`, a backtick or a line break. When the message it answers has no ID, it is given one of the same form, in the same edit.
   - **A reaction** is a new item, last in the message's `reactions` field, which is added when it is missing (C48). Taking one away removes the last item with that emoji, and the field with its last item. Nothing else of the message changes, and it is given no ID.
   - An ID is written on the node line, `^chat-gk46gt`, or, where it would be read as something else there, on a field line, `_id:: chat-gk46gt`, first under the node: under a quoted label, which would no longer be quoted with text after it (C21), a block, or a search.
@@ -463,7 +463,7 @@ Tests in Appendix A cover each rule of this section.
   		reactions:: 👍
   	Which date? ^chat-gk46gt
   		me:: true
-  		sent:: 2026-12-25T18:40:02.310Z
+  		sent:: 2026-12-25 18:40:02
   		reply to:: [[Yes, with two open questions^chat-h3k9wd]]
   ```
 - **M103.** **Typed text in a message.** The first line of the text is the message's label, and each further line a child node of it, all on one level. Blank lines, and whitespace at the ends of each line, are left out; text with nothing else is not sent. Each line is one node, whatever is typed, and is read as Ord is: its links, URLs, tags, types, checkbox, list marker, formatting and formulas are kept as typed. Only what would make it something other than a node with that text, or a field or an ID, is written so that it reads as text:
@@ -476,7 +476,7 @@ Tests in Appendix A cover each rule of this section.
   "key:: value"
   	_id:: chat-gk46gt
   	me:: true
-  	sent:: 2026-12-25T18:40:02.310Z
+  	sent:: 2026-12-25 18:40:02
   	"```js"
   	\? [[Anna]] #urgent
   	Meet \[due:: friday]
