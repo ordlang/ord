@@ -28,6 +28,10 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - M100 to M103, new (section 9a): **views of a node, and the chat**. M100: `view` on a node that is no search, or at a file's root, is `list`, `board` or `chat`, and a value a tool doesn't know is ignored. M101: with `view:: chat`, a node's children are messages, and what `me`, `user`, `sent`, `reply to` and `reactions` say on them, missing and unreadable ones included. M102: what a chat writes for a message, a reply and a reaction. M103: how typed text is written so that each line is one node, by quotes or a backslash. Appendix A: a new test. LLM guide: Views of other nodes in queries.md, and a gotcha in GUIDE.md about an ID after a quoted label.
 
+### JSON mapping
+
+- J7: a tool may offer an export with each formula's result in its place, as V14 says for CSV. LLM guide: no change.
+
 ### Ord web editor
 
 - E11, E16, new (section 2): how the **board** looks, and how its cards are opened, moved and added, as the editor already does.
