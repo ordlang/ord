@@ -36,7 +36,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 ### Ord web editor
 
 - E11, E16, new (section 2): how the **board** looks, and how its cards are opened, moved and added, as the editor already does.
-- E14, E15, new (section 2): how the **chat** looks, and how messages are sent, answered, reacted to and zoomed into.
+- E14, E15, new (section 2): how the **chat** looks, and how messages are sent, answered, reacted to and zoomed into. A message's time shows only while the message is selected, by a tap or click on it. LLM guide: no change.
 - M89: a pin's path that starts with `/` starts at the workspace's root, as a mirror's does (M48), so `/work/plan.ord` pins the same file as `./work/plan.ord` and `work/plan.ord`. `M89.3` is for one that names nothing in the workspace, or a folder without its `/`, not for the leading `/`. Pins without it mean what they did. LLM guide: the pins line in GUIDE.md says it.
 - E12, new (section 2): how the editor shows and stores **images and files**. An image of the workspace is drawn under a line that is only a link to it, and never written. A file added to a node is stored in `files` at the workspace's root and linked by its path, as `/files/login-page.png`.
 - E13, new (section 2): how the editor draws and changes a **checkbox that is a field's value** (L37), and what `[` writes where a field line has no value yet.
