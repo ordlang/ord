@@ -28,6 +28,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 - M100 to M103, new (section 9a): **views of a node, and the chat**. M100: `view` on a node that is no search, or at a file's root, is `list`, `board` or `chat`, and a value a tool doesn't know is ignored. M101: with `view:: chat`, a node's children are messages, and what `me`, `user`, `sent`, `reply to` and `reactions` say on them, missing and unreadable ones included. M102: what a chat writes for a message, a reply and a reaction. M103: how typed text is written so that each line is one node, by quotes or a backslash. Appendix A: a new test. LLM guide: Views of other nodes in queries.md, and a gotcha in GUIDE.md about an ID after a quoted label.
 - M102: a chat writes `sent` as the device's local date and time to the second, `2026-12-25 18:40:02`, not in UTC with milliseconds. What M101 reads is unchanged. LLM guide: the example and how to add a message in queries.md.
+- M101, M102: a message of one's own has **`user:: me`**, and a **reaction has its users**: a field under `reactions` with the emoji as key and the names as items, `👍:: me; Anna`. A user has an emoji once on a message, and only one's own can be taken away. A chat writes these; `me:: true` and `reactions:: ✅; 👍🏼`, which says nothing of whose they are, are still read. Appendix A: the chat test has both forms. LLM guide: the example, how to add a message and how to react in queries.md.
 
 ### JSON mapping
 
@@ -36,7 +37,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 ### Ord web editor
 
 - E11, E16, new (section 2): how the **board** looks, and how its cards are opened, moved and added, as the editor already does.
-- E14, E15, new (section 2): how the **chat** looks, and how messages are sent, answered, reacted to and zoomed into. A message's time shows only while the message is selected, by a tap or click on it. LLM guide: no change.
+- E14, E15, new (section 2): how the **chat** looks, and how messages are sent, answered, reacted to and zoomed into. A message's time shows only while the message is selected, by a tap or click on it. A reaction is one's own, once per emoji, and a tap on one takes only one's own away, or adds it to those of others. LLM guide: no change.
 - M89: a pin's path that starts with `/` starts at the workspace's root, as a mirror's does (M48), so `/work/plan.ord` pins the same file as `./work/plan.ord` and `work/plan.ord`. `M89.3` is for one that names nothing in the workspace, or a folder without its `/`, not for the leading `/`. Pins without it mean what they did. LLM guide: the pins line in GUIDE.md says it.
 - E12, new (section 2): how the editor shows and stores **images and files**. An image of the workspace is drawn under a line that is only a link to it, and never written. A file added to a node is stored in `files` at the workspace's root and linked by its path, as `/files/login-page.png`.
 - E13, new (section 2): how the editor draws and changes a **checkbox that is a field's value** (L37), and what `[` writes where a field line has no value yet.

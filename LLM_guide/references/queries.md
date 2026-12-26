@@ -81,19 +81,21 @@ In a chat, each child node is a message, in file order, with no fields needed:
 Launch chat
 	view:: chat
 	Is the draft ready? ^m0p6rx
-		user:: Pontus
-		me:: true
+		user:: me
 		sent:: 2026-12-25 18:29:54
 	Yes, with two open questions ^chat-h3k9wd
 		user:: AI
 		sent:: 2026-12-25 18:31:46
 		reply to:: [[Is the draft ready?^m0p6rx]]
-		reactions:: ✅; 👍🏼
+		reactions::
+			✅:: me; Anna
+			👍🏼:: Anna
 		The price
 		The date
 ```
 
-- To add a message, write a node last, with `user::`, `sent::` (local date and time, as `2026-12-25 18:40:02`) and an ID (`chat-` and six random letters and digits). Only the person whose chat it is has `me:: true`; never write it on your own messages.
+- To add a message, write a node last, with `user::`, `sent::` (local date and time, as `2026-12-25 18:40:02`) and an ID (`chat-` and six random letters and digits). `user:: me` is only the person whose chat it is; never write it on your own messages. Older files have `me:: true` for it.
+- To react, add your name last in the emoji's field under `reactions::`, once per emoji: `✅:: me; AI`. Add the fields that are missing. Older files have a plain list with no names, `reactions:: ✅; 👍🏼`, which is still read; leave it, and add the field under it.
 - The label is the message's first line; more lines are child nodes.
 - Text with `::` in a message is quoted, and its ID is then on a field line, since `"key:: value" ^x1` keeps its quotes: `"key:: value"` with `_id:: chat-gk46gt` under it. A message that is only `?` is `\? ^chat-gk46gt`.
 

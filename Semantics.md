@@ -423,34 +423,38 @@ Tests in Appendix A cover each rule of this section.
 
   | Field | Says | Missing | Can't be read |
   |---|---|---|---|
-  | `me` | `true`, ignoring letter case: the message is one's own | it is someone else's | any other value: it is someone else's |
-  | `user` | who sent it: the value's text, or the name (M23) of the node it refers to. Two that are equal ignoring letter case are one user | no sender is shown, and none is counted | a reference that names no node: its text |
+  | `user` | who sent it: the value's text, or the name (M23) of the node it refers to. Two that are equal ignoring letter case are one user. The text `me`, ignoring letter case and no reference, is the user whose chat it is: the message is one's own | it is someone else's; no sender is shown, and none is counted | a reference that names no node: its text |
+  | `me` | the older form of `user:: me`: with `true`, ignoring letter case, the message is one's own, whatever its `user` | `user` says it | any other value: `user` says it |
   | `sent` | when it was sent: a datetime or a date (L23, L24), local time without an offset | no time is shown | any other value: shown as written |
   | `reply to` | the message it answers: a reference (M21), resolved as any other (M22), so an ID goes before a label. It may name a later message, or a node outside the chat | it is no reply | text, or a reference that names no node: a reply that shows that text |
-  | `reactions` | emojis, one item each (C15); equal ones are counted together, and ones with different skin tones aren't equal | it has none | an item that is no emoji: shown as written, as a reaction |
+  | `reactions` | a field under it for each emoji, with the emoji as key and the users who reacted as items (C15), written as in `user`, `me` for oneself. A user counts once for an emoji, items equal ignoring letter case being one user. Emojis with different skin tones aren't equal; ones with and without a variation selector are | it has none | a field whose key is no emoji, or with no items: no reaction |
+
+  An item of `reactions` itself, as in `reactions:: ✅; 👍🏼`, is the older form: a reaction each, with no user, counted together with the others of that emoji. One that is no emoji is shown as written, as a reaction.
 
   ```
   Launch chat
   	view:: chat
   	Is the draft ready? ^m0p6rx
-  		user:: Pontus
-  		me:: true
+  		user:: me
   		sent:: 2026-12-25 18:29:54
   	Yes, with two open questions
   		user:: AI
   		sent:: 2026-12-25 18:31:46
   		reply to:: [[Is the draft ready?^m0p6rx]]
-  		reactions:: ✅; 👍🏼; ✅
+  		reactions::
+  			✅:: me; Anna
+  			👍🏼:: Anna
   		The price
   		The date
   	A plain node is a message too
   ```
 
-  The first message is one's own. The second is from `AI`, answers the first, has the reactions ✅ twice and 👍🏼 once, and has two child nodes. The third is someone else's, with no sender, time or reactions.
+  The first message is one's own. The second is from `AI`, answers the first, has the reactions ✅ from oneself and Anna and 👍🏼 from Anna, and has two child nodes. The third is someone else's, with no sender, time or reactions.
 - **M102.** **What a chat writes.** Showing a chat writes nothing. Sending, replying and reacting each write one edit, as below, and a tool writes nothing when the message it is about is no longer in the file.
-  - **A message** is a new node after the last message and its lines (C44, C48), or, in a chat with none, after the chat's fields. It has an ID (M20), `chat-` and six random lowercase letters and digits, as `^chat-gk46gt`, that no node of the workspace has. Under it are first `me:: true` and `sent::` with the date and time now, as a datetime (L24) to the second, in the device's local time, with a space before the time and without an offset, as `2026-12-25 18:40:02`, then its further lines (M103). No `user` is written.
+  - **A message** is a new node after the last message and its lines (C44, C48), or, in a chat with none, after the chat's fields. It has an ID (M20), `chat-` and six random lowercase letters and digits, as `^chat-gk46gt`, that no node of the workspace has. Under it are first `user:: me` and `sent::` with the date and time now, as a datetime (L24) to the second, in the device's local time, with a space before the time and without an offset, as `2026-12-25 18:40:02`, then its further lines (M103).
   - **A reply** is a message with `reply to::` after `sent::`, written `[[Name^id]]` with the name (M23) of the message it answers, or `[[^id]]` when the name is empty or holds `[`, `]`, a backtick or a line break. When the message it answers has no ID, it is given one of the same form, in the same edit.
-  - **A reaction** is a new item, last in the message's `reactions` field, which is added when it is missing (C48). Taking one away removes the last item with that emoji, and the field with its last item. Nothing else of the message changes, and it is given no ID.
+  - **A reaction** is a new item `me`, last in the emoji's field under the message's `reactions` field. Either field is added when it is missing, the emoji's after what is under `reactions`, and `reactions` on a line under the message (C48), also when the message has one in brackets. A user has an emoji once on a message: adding one that is there writes nothing. Items in the older form stay as they are, but the last one with the same emoji, which may be one's own, is removed as `me` is added.
+  - **Taking a reaction away** removes the item `me` from the emoji's field, or, with none there, the last item in the older form with that emoji; another user's is never removed. The emoji's field goes with its last item, and `reactions` with the last thing in it. For this and for adding one, nothing else of the message changes, and it is given no ID.
   - An ID is written on the node line, `^chat-gk46gt`, or, where it would be read as something else there, on a field line, `_id:: chat-gk46gt`, first under the node: under a quoted label, which would no longer be quoted with text after it (C21), a block, or a search.
 
   Replying `Which date?` to the second message above, then reacting 👍 to the third, gives:
@@ -460,9 +464,10 @@ Tests in Appendix A cover each rule of this section.
   		user:: AI
   		…
   	A plain node is a message too
-  		reactions:: 👍
+  		reactions::
+  			👍:: me
   	Which date? ^chat-gk46gt
-  		me:: true
+  		user:: me
   		sent:: 2026-12-25 18:40:02
   		reply to:: [[Yes, with two open questions^chat-h3k9wd]]
   ```
@@ -475,7 +480,7 @@ Tests in Appendix A cover each rule of this section.
   ```
   "key:: value"
   	_id:: chat-gk46gt
-  	me:: true
+  	user:: me
   	sent:: 2026-12-25 18:40:02
   	"```js"
   	\? [[Anna]] #urgent
@@ -1790,15 +1795,19 @@ file "a.ord"
 Chat
 	view:: chat
 	Message a ^m0p6rx
-		me:: true
+		user:: me
+		reactions::
+			👍:: me; [[Thread b]]
 	Thread b
+		me:: true
 		reply to:: [[Message a^m0p6rx]]
+		reactions:: ✅
 	"key:: value"
 		_id:: chat-gk46gt
-		me:: true
+		user:: me
 		"```js"
 	\? ^chat-h3k9wd
-		me:: true
+		user:: me
 		reply to:: [[key:: value^chat-gk46gt]]
 		Meet \[due:: friday] \^x1 [[Thread b]]
 	"-"
@@ -1808,16 +1817,18 @@ file "a.ord"
   node "Chat" @1
     node "Message a" @3
       id "m0p6rx"
-    node "Thread b" @5
+      node in "reactions"
+        ref "👍" -> a.ord:7
+    node "Thread b" @7
       ref "reply to" -> a.ord:3
-    node "key:: value" @7
+    node "key:: value" @11
       id "chat-gk46gt"
-      node "```js" @10
-    node "?" @11
+      node "```js" @14
+    node "?" @15
       id "chat-h3k9wd"
-      ref "reply to" -> a.ord:7
-      node "Meet [due:: friday] ^x1 [[Thread b]]" @14
-        ref "_reference" -> a.ord:5
-    node "-" @15
+      ref "reply to" -> a.ord:11
+      node "Meet [due:: friday] ^x1 [[Thread b]]" @18
+        ref "_reference" -> a.ord:7
+    node "-" @19
       id "chat-w20cne"
 ```
