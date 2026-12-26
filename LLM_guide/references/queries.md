@@ -94,10 +94,11 @@ Launch chat
 		The date
 ```
 
-- To add a message, write a node last, with `user::`, `sent::` (local date and time, as `2026-12-25 18:40:02`) and an ID (`chat-` and six random letters and digits). `user:: me` is only the person whose chat it is; never write it on your own messages. Older files have `me:: true` for it.
+- To add a message, write a node last, with `user::` and `sent::` (local date and time, as `2026-12-25 18:40:02`), and no ID. `user:: me` is only the person whose chat it is; never write it on your own messages. Older files have `me:: true` for it.
+- To reply, add `reply to:: [[Name^id]]` after `sent::`. If the message you answer has no ID, give it one: `chat-` and six random letters and digits. Leave an ID it has.
 - To react, add your name last in the emoji's field under `reactions::`, once per emoji: `✅:: me; AI`. Add the fields that are missing. Older files have a plain list with no names, `reactions:: ✅; 👍🏼`, which is still read; leave it, and add the field under it.
 - The label is the message's first line; more lines are child nodes.
-- Text with `::` in a message is quoted, and its ID is then on a field line, since `"key:: value" ^x1` keeps its quotes: `"key:: value"` with `_id:: chat-gk46gt` under it. A message that is only `?` is `\? ^chat-gk46gt`.
+- Text with `::` in a message is quoted, and an ID it is given goes on a field line, since `"key:: value" ^x1` keeps its quotes: `"key:: value"` with `_id:: chat-gk46gt` under it. So does one for a message that is only `?`, since `? ^x1` is a search.
 
 ## Writing searches well
 
