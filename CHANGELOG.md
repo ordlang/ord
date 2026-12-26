@@ -42,6 +42,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 ### Ord web editor
 
 - E11, E16, new (section 2): how the **board** looks, and how its cards are opened, moved and added, as the editor already does.
+- E11: on a board grouped by a field, a card whose value links to the same node as one of the field's options, written another way, is in the option's column. LLM guide: no change.
 - E14, E15, new (section 2): how the **chat** looks, and how messages are sent, answered, reacted to and zoomed into. A message's time shows only while the message is selected, by a tap or click on it. A reaction is one's own, once per emoji, and a tap on one takes only one's own away, or adds it to those of others. LLM guide: no change.
 - E15: on a touch screen, a swipe down on a chat's message field closes the keyboard. LLM guide: no change.
 - E15: a hold zooms in on a chat's message after 0.8 seconds, not after a second. LLM guide: no change.
