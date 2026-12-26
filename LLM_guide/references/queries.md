@@ -83,17 +83,17 @@ Launch chat
 	Is the draft ready? ^m0p6rx
 		user:: Pontus
 		me:: true
-		sent:: 2026-12-25T18:29:54.061Z
+		sent:: 2026-12-25 18:29:54
 	Yes, with two open questions ^chat-h3k9wd
 		user:: AI
-		sent:: 2026-12-25T18:31:46.000Z
+		sent:: 2026-12-25 18:31:46
 		reply to:: [[Is the draft ready?^m0p6rx]]
 		reactions:: ✅; 👍🏼
 		The price
 		The date
 ```
 
-- To add a message, write a node last, with `user::`, `sent::` and an ID (`chat-` and six random letters and digits). Only the person whose chat it is has `me:: true`; never write it on your own messages.
+- To add a message, write a node last, with `user::`, `sent::` (local date and time, as `2026-12-25 18:40:02`) and an ID (`chat-` and six random letters and digits). Only the person whose chat it is has `me:: true`; never write it on your own messages.
 - The label is the message's first line; more lines are child nodes.
 - Text with `::` in a message is quoted, and its ID is then on a field line, since `"key:: value" ^x1` keeps its quotes: `"key:: value"` with `_id:: chat-gk46gt` under it. A message that is only `?` is `\? ^chat-gk46gt`.
 

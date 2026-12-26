@@ -27,6 +27,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - M98, new; M11, M41: `_file` has **subfields**: `path`, `name`, `basename`, `extension`, `created`, `modified` and `type`, the media type, as `_file.name` or `F.name` in a formula and `[_file.extension:: ord]` in a query. `_file` alone is the path, as before. One with no value, as `created` when the tool has no time for the file, is nothing. `M11.2` is also for a field written under `_file`. Appendix A: a new test. LLM guide: the system fields in GUIDE.md, formulas.md and queries.md, and `M11.2` in the diagnostics reference.
 
 - M100 to M103, new (section 9a): **views of a node, and the chat**. M100: `view` on a node that is no search, or at a file's root, is `list`, `board` or `chat`, and a value a tool doesn't know is ignored. M101: with `view:: chat`, a node's children are messages, and what `me`, `user`, `sent`, `reply to` and `reactions` say on them, missing and unreadable ones included. M102: what a chat writes for a message, a reply and a reaction. M103: how typed text is written so that each line is one node, by quotes or a backslash. Appendix A: a new test. LLM guide: Views of other nodes in queries.md, and a gotcha in GUIDE.md about an ID after a quoted label.
+- M102: a chat writes `sent` as the device's local date and time to the second, `2026-12-25 18:40:02`, not in UTC with milliseconds. What M101 reads is unchanged. LLM guide: the example and how to add a message in queries.md.
 
 ### Ord web editor
 
