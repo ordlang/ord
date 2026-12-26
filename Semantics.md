@@ -429,6 +429,8 @@ Tests in Appendix A cover each rule of this section.
   | `reply to` | the message it answers: a reference (M21), resolved as any other (M22), so an ID goes before a label. It may name a later message, or a node outside the chat | it is no reply | text, or a reference that names no node: a reply that shows that text |
   | `reactions` | a field under it for each emoji, with the emoji as key and the users who reacted as items (C15), written as in `user`, `me` for oneself. A user counts once for an emoji, items equal ignoring letter case being one user. Emojis with different skin tones aren't equal; ones with and without a variation selector are | it has none | a field whose key is no emoji, or with no items: no reaction |
 
+  A `user`, `me` or `sent` that one of the message's types calculates (M87) counts as a written one does, and goes before one written on the message, which is ignored (`M87.1`). Its first item counts: a node is a user by its name, and is never `me`. With no items, or when its formula fails, it is missing. So with `user:: =("AI")` on the type `answer`, each message with `+answer` is from `AI`. `reply to` and `reactions` count only as written.
+
   An item of `reactions` itself, as in `reactions:: ✅; 👍🏼`, is the older form: a reaction each, with no user, counted together with the others of that emoji. One that is no emoji is shown as written, as a reaction.
 
   ```
