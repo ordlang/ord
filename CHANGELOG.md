@@ -33,6 +33,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - M101: a message's `user`, `me` and `sent` can be **calculated by its type** (M87), and then go before written ones; one that fails or gives nothing is missing. `reply to` and `reactions` count only as written. LLM guide: Views of other nodes in queries.md.
 - M101: a **formula written on a message** for `user`, `me` or `sent` counts by its result (M39), its first item, as a calculated one does; one that gives nothing or fails is missing, and `reply to` and `reactions` don't count by a formula's result. Ord web editor E14 says the same. LLM guide: how to add a message in queries.md.
 - M102, M103: a message a chat sends has **no ID**. A message is given one when it is answered, if it has none, in the same edit as the reply. So `?` or `@` alone is written as typed, with no backslash, and an ID it gets goes on a field line. IDs already in files stay. LLM guide: how to add a message and how to reply in queries.md.
+- M64: a search's `sort` and `group` can also be field lines **under its `view` line**, as a board of a node has them. The search's own lines work as before and come first, and `fields` and `footer` are only its own. Appendix A: the test of M64. LLM guide: View settings in queries.md.
 
 ### JSON mapping
 

@@ -53,6 +53,16 @@ View settings (Semantics M64); how they look is up to the editor:
 | `group` | a field to group by: `group:: project` |
 | `footer` | `=expr` over the results, with their nodes as `$`: `=($sum(hours))`. Shown with each group, or board column |
 
+`sort` and `group` may also go under the `view::` line, as on a board of a node (M100). The search's own `sort::` or `group::` line comes first, so write each in one place only. `fields` and `footer` always go on the search's own lines:
+
+```
+? +task ![x]
+	view:: board
+		group:: project
+		sort:: due
+	footer:: =($sum(hours))
+```
+
 ### Fields
 
 ```
