@@ -27,6 +27,7 @@ Version **0.10.0-draft**. The specs are drafts: before 1.0.0, any version can ch
 | [Grammar.md](Grammar.md) | informative | An ABNF grammar and a parsing strategy. |
 | [LLM_guide/brief.md](LLM_guide/brief.md) | informative | Ord in brief: the syntax on one page, with rules and right and wrong examples. Published at ordlang.org/brief.md. |
 | [LLM_guide/GUIDE.md](LLM_guide/GUIDE.md) | informative | Writing Ord, for language models, building on the brief: what a workspace means, editing well, formulas, queries and gotchas, with references. The brief and the guide are copied by tools such as Claude skills, pinned by commit. |
+| [LLM_guide/references/](LLM_guide/references) | informative | Lists to look things up in: [definitions, states, system fields and colors](LLM_guide/references/definitions.md), [formulas](LLM_guide/references/formulas.md), [searches](LLM_guide/references/queries.md), [CSV files](LLM_guide/references/csv.md), [diagnostics](LLM_guide/references/diagnostics.md) and [worked examples](LLM_guide/references/recipes.md). |
 | [CHANGELOG.md](CHANGELOG.md) | informative | What changed in each version, and retired rule IDs. |
 
 Every rule has a permanent ID, such as `C5` (Core), `L11` (label syntax), `F3` (files), `D` and `T` (test format), `M` (Semantics), `J` (JSON), `V` (CSV) and `E` (the Ord web editor). IDs never change and are never reused.

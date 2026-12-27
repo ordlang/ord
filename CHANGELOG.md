@@ -74,6 +74,9 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - M97: a type's `template` setting, with `pattern` and `target`, is gone, and with it the warning `M97.1`, templates inside other text, and putting back an edited template. Instead a type gives its nodes' names a template as a field's value, `_name:: <<Title ({year})>>` under `fields::`, written in the label once, when a node is given the type, the label's text in the place of the template's placeholder. M37, M58: `_name` may have that value, and no other. To change a definition: `pattern:: Title <<({year})>>` is `_name:: <<Title ({year})>>`, and a pattern with a field as its `target` is that field's value, one template around it all. LLM guide: GUIDE.md, the brief, the formula and diagnostics references. Appendix A: a new test.
 - M87: only `=` makes a calculated field. A template alone as a field definition's value, `edition:: <<{year}>>`, is written on the nodes, as any value is; `=(<<{year}>>)` calculates it.
 - M99, new: the result of a template that is a whole label or field item (L36) is read as Ord: its links, tags and other marks are the node's, and a field's item has the value form it reads as. The result of a formula, `=(…)`, is as before. Appendix A: a new test.
+- references/definitions.md, new: lists of every setting of `+_type`, `+_tag`, `+_field` and `+_formula`, each with an example and its rule, the built-in states and the parts of a custom one, the system fields with their formula aliases and how each is written, the parts of `_file`, and the 12 color names. GUIDE.md and README.md link it.
+- diagnostics.md: `C9.1`, `C9.2`, `M24.1`, `J19.1`, `J25` and `J28`, which were missing, and that `M48.1` is for path links too.
+- GUIDE.md: `_backlinks` among the system fields, `custom states` in place of `state` among a type's settings, and that `M39` is for a formula on a setting, not on an ordinary node, as M39 says.
 
 ## 0.10.0-draft (2026-12-17)
 
