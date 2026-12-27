@@ -85,6 +85,8 @@ View settings (Semantics M64); how they look is up to the editor:
 
 `view:: list`, `board` (cards in columns), `columns` (the nodes themselves in columns) or `chat` on a node that is no search, or as a root field of a file, shows its children that way; settings go under the `view::` line. An unknown value is ignored. `board` and `chat` are no views of a search.
 
+On a `list` or a board, the child nodes are the groups and their child nodes the cards; with `group:: status` under `view::`, the child nodes are the cards, grouped by that field. A `list` with an empty `group::` shows the child nodes with no groups.
+
 What the cards of a board show is set under `view::` too, each with a field's key or `=expr`:
 
 ```
