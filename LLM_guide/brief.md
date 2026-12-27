@@ -51,7 +51,7 @@ Marks are shorthand for system fields, whose keys start with `_`. They can be wr
 | `^t9x1` | ID, one per node. `^~$id()` is a one-time formula that tools replace with an ID | `[_id:: t9x1]` |
 | `[[Label]]`, `[[t9x1]]`, `[[Label^t9x1]]` | link to another node by label, ID or both | `[_reference:: [[Label]]]` |
 | `https://…`, `./file.pdf`, `<./my file.pdf>`, `[text](url)` | link to a URL or file; `<…>` for a path with spaces; may follow `(` or `[` | `[_url:: …]` |
-| `=(net * 1.25)` | a computed value | `[_result:: =(net * 1.25)]` |
+| `<<Total {net * 1.25}>>` | a text with computed values in `{…}`, as the whole label. `=(net * 1.25)` is a formula only as a field's value, and text in a label | `[_result:: …]` |
 | `@ Label`, `@ Label^t9x1` | a mirror: shows that node here. Only at the start of the line | `[_mirror:: Label]` |
 | `? +task [ ]` | a search, the only way to write one. Only at the start of the line | the type `search` and `query:: +task [ ]`, never written so |
 
