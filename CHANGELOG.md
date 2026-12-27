@@ -38,6 +38,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - M102, M103: a message a chat sends has **no ID**. A message is given one when it is answered, if it has none, in the same edit as the reply. So `?` or `@` alone is written as typed, with no backslash, and an ID it gets goes on a field line. IDs already in files stay. LLM guide: how to add a message and how to reply in queries.md.
 - M64: a search's `sort` and `group` can also be field lines **under its `view` line**, as a board of a node has them. The search's own lines work as before and come first, and `fields` and `footer` are only its own. Appendix A: the test of M64. LLM guide: View settings in queries.md.
 - M46: a value that is a link is the **option that links to the same node**, however each is written, so with `options:: [[Part 1]]` the values `[[Part 1]]` and `[[^p1]]` give no warning. A link to another node still does. Appendix A: a new test. LLM guide: `options` in GUIDE.md.
+- M11, M41: a node that writes `_backlinks` itself, or a field under it, gives the new error `M11.3`, and what it writes is ignored, so it gives no backlink. It couldn't be written before either, but had no error. A column of a search or a view, `_name`, `_file` and `_backlinks` with a formula included (M64), isn't a value on a node. Appendix A: a new test. LLM guide: the system fields in GUIDE.md and definitions.md, and `M11.3` and `M58.1` in diagnostics.md.
 
 ### JSON mapping
 

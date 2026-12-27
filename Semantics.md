@@ -37,7 +37,7 @@ The Spec says how text becomes a tree of nodes and fields. This spec says what t
 
 - **M8.** A node's fields come from every form a field can take: its field lines (C11), the fields Part 2 reads from its label (D12, `inline` and `embedded` alike), and its CSV cells. Each form adds its values under its key, in the order: label forms first, as written, then field lines in file order.
 - **M10.** `_label`, `_id`, `_state` and `_mirror` are **single-valued**: a node has at most one value for each, from any form. A second one is the error `M10`. Every other field holds every value it is given, from every form, and a key written more than once is normal: on its own lines, in inline fields or by a tag (M47), each value adds to the field's list, none replacing another, so `A [client:: ACME]` with `client:: Other` under it has `client:: ACME; Other`.
-- **M11.** The **system fields** are `_label`, `_name`, `_types`, `_id`, `_state`, `_tags`, `_reference`, `_mirror`, `_result`, `_url`, `_parent`, `_children`, `_file`, `_backlinks` and `_json`. They are defined by **system field definitions**, field definition nodes (M55) built into every workspace (M53), and their meaning is fixed by this spec. They can't be defined again: a field definition node for one of them is the error `M55.2`. A type lists them as it lists any field definition node (M58). `_result` is the formulas in the label, each an item of a computed field (M39): read in a formula, it is their results, one item each, as `R`. Their results aren't fields of the node: with the label `=({"a": 1})`, `R.a` is 1 and `a` is nothing. Every other key that starts with `_` is reserved (M92). `_name` is the node's label without the tags at its end, its name (M23), read from the label: a node with the label `Send proof #mail #teams` has the name `Send proof`, and `Call #anna about budget #projectX` the name `Call #anna about budget`. A formula in the label (L12) is replaced in the name by its result, written as text: a list as its items joined by `; `, an object in one line (M39), and nothing as nothing, with runs of spaces and tabs made one space. So `Parent =("bad")` has the name `Parent bad`; a formula that fails gives nothing. While a node's own label formulas are evaluated, its name is read as written, without their results, so a label formula that reads its own name, alone or among its siblings' as `=(P.C[N = "Status"])`, isn't a cycle (M44). A node without a label has no name. It can't be written: a `_name` value on a node, in any form, is the error `M11.1`, and is ignored. `_file` is the path of the node's file in the workspace (Spec F6), as `notes/projects.ord`, with subfields for its parts (M98). It can't be written either: a `_file` value on a node, or a field under it, is the error `M11.2`, and is ignored. `_json`, as a file's only line, is the JSON value the file is in the [JSON mapping](JSON_mapping.md) (J19), as `_json:: 5`; nothing in this spec reads it, and in the graph it is a field like any other.
+- **M11.** The **system fields** are `_label`, `_name`, `_types`, `_id`, `_state`, `_tags`, `_reference`, `_mirror`, `_result`, `_url`, `_parent`, `_children`, `_file`, `_backlinks` and `_json`. They are defined by **system field definitions**, field definition nodes (M55) built into every workspace (M53), and their meaning is fixed by this spec. They can't be defined again: a field definition node for one of them is the error `M55.2`. A type lists them as it lists any field definition node (M58). `_result` is the formulas in the label, each an item of a computed field (M39): read in a formula, it is their results, one item each, as `R`. Their results aren't fields of the node: with the label `=({"a": 1})`, `R.a` is 1 and `a` is nothing. Every other key that starts with `_` is reserved (M92). `_name` is the node's label without the tags at its end, its name (M23), read from the label: a node with the label `Send proof #mail #teams` has the name `Send proof`, and `Call #anna about budget #projectX` the name `Call #anna about budget`. A formula in the label (L12) is replaced in the name by its result, written as text: a list as its items joined by `; `, an object in one line (M39), and nothing as nothing, with runs of spaces and tabs made one space. So `Parent =("bad")` has the name `Parent bad`; a formula that fails gives nothing. While a node's own label formulas are evaluated, its name is read as written, without their results, so a label formula that reads its own name, alone or among its siblings' as `=(P.C[N = "Status"])`, isn't a cycle (M44). A node without a label has no name. It can't be written: a `_name` value on a node, in any form, is the error `M11.1`, and is ignored. `_file` is the path of the node's file in the workspace (Spec F6), as `notes/projects.ord`, with subfields for its parts (M98). It can't be written either: a `_file` value on a node, or a field under it, is the error `M11.2`, and is ignored. `_backlinks` is the nodes that refer to the node (M41). It can't be written either: a `_backlinks` value on a node, or a field under it, is the error `M11.3`, and is ignored, so a reference in it gives no backlink. A column in a `fields` setting of a search or a view (M64, M100) isn't a value on a node, so `_backlinks:: =$count(_backlinks)` there is no error, nor is `_name` or `_file`. `_json`, as a file's only line, is the JSON value the file is in the [JSON mapping](JSON_mapping.md) (J19), as `_json:: 5`; nothing in this spec reads it, and in the graph it is a field like any other.
 - **M98.** **The file's subfields.** `_file` alone is the path of the node's file, as text. Its **subfields** say more about the file, each read by its name after `_file` and a dot, for a node in `notes/2026/Project plan.v2.ord`:
 
   | Subfield | What it is | Example |
@@ -510,6 +510,7 @@ Codes, severities and positions work as in the Spec (C35 to C37). Positions are 
 | `M10` | error | A node has a second `_label`, `_id`, `_state` or `_mirror` value | the second value |
 | `M11.1` | error | A node writes a `_name` value | the value |
 | `M11.2` | error | A node writes a `_file` value, or a field under `_file` | the value, or the field under it |
+| `M11.3` | error | A node writes a `_backlinks` value, or a field under `_backlinks` | the value, or the field under it |
 | `M14.1` | warning | A `_parent` cell names a node owned by indentation | the cell |
 | `M14.3` | warning | A CSV file has a `_children` cell | the cell |
 | `M15` | error | A node is in an ownership loop | the node |
@@ -1845,6 +1846,44 @@ file "plain"
   node "Note" @1
     calc "basename" "plain"
     calc "extension"
+```
+
+```example graph M11 M41 M64
+--- a.ord
+Apollo
+	backlinks:: =($keys(_backlinks))
+Task one
+	project:: [[Apollo]]
+Task two
+	_backlinks:: [[Apollo]]
+Task three
+	_backlinks::
+		owner:: [[Apollo]]
+Task four [_backlinks:: x]
+? Apollo
+	view:: table
+		fields::
+			_label::
+			_backlinks:: =$count(_backlinks)
+.
+file "a.ord"
+  node "Apollo" @1
+    calc "backlinks" "project"
+  node "Task one" @3
+    ref "project" -> a.ord:1
+  node "Task two" @5
+    ref "_backlinks" -> a.ord:1
+  node "Task three" @7
+    node in "_backlinks"
+      ref "owner" -> a.ord:1
+  node "Task four" @10
+  node "" @11
+    type "search"
+    result -> a.ord:1
+    result -> a.ord:3
+! M11.3 a.ord:6:15
+! M11.3 a.ord:9:11
+! M11.3 a.ord:10:11
 ```
 
 ```example graph M65 M76
