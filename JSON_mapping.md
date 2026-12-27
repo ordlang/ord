@@ -275,7 +275,9 @@ JSON is read by writing it as Ord, as these rules say, and reading the result (S
   3. as fields when its key looks like a key and none of the strings in its array is prose (J23), and otherwise as a node.
 
   So `{"attendees": ["Anna Smith", "Erik"]}` is fields, and `{"Planning": ["Milk", "Eggs"]}` and `{"notes": ["Ask about the budget.", "Check"]}` are nodes. Elsewhere, a node object is a node (J11) or fields (J15).
-- **J12.** Text is quoted according to C26: keys, labels and items.
+- **J12.** Text is quoted according to C26: keys, labels and items. A string that would take in text after it, on its own line or the lines below, is quoted too:
+  - A string that starts with `=(` or `~(` whose parenthesis stays open (C52), as a field's item, inline or on a line under the field. As a line under a node or at the root, or a node object's key there, only one that starts with `~(`, since `=(` is text there. It is quoted whatever comes after it, as a `)` in any later line could close it: `{"a": "=(x", "b": "y)"}` gives `a:: "=(x"`, then `b:: y)`. It is text either way (L12).
+  - An item that wouldn't read back the same beside those after it in its field: `"c": ["=f(x", "y)"]` gives `c:: "=f(x"; y)`, since `=f(x; y)` is one item (C15), and `"d": ["=f(x", "y"]` gives `d:: =f(x; y`.
 - **J28.** An object with the same key twice, which JSON allows and many JSON readers reduce to the last, keeps both, as a field line each, in order, and gives a warning: `{"a": 1, "a": 2}` gives `a:: 1` and `a:: 2`, which write back as `"a": [1, 2]` (J7a).
 
 ```example from-json J8 J9 J10
@@ -352,6 +354,48 @@ root
     node "null"
   field "g"
     "NULL"
+```
+
+```example from-json J9 J10 J11 J12 C52
+{
+  "a": "=(x",
+  "b": ["y)", "~(1", "=(2)"],
+  "c": ["=f(x", "y)"],
+  "d": ["=f(x", "y"],
+  "e": ["=(open in some prose", "z)"],
+  "f": "text =(x"
+}
+.
+root
+  field "a"
+    quoted "=(x"
+  field "b"
+    "y)"
+    quoted "~(1"
+    "=(2)"
+  field "c"
+    quoted "=f(x"
+    "y)"
+  field "d"
+    "=f(x"
+    "y"
+  field "e"
+    node quoted "=(open in some prose"
+    node "z)"
+  field "f"
+    "text =(x"
+```
+
+```example from-json J11 J12 C52
+["=(x", "~(y", { "~(k": ["=(z", "~(z"] }, "w)"]
+.
+root
+  node "=(x"
+  node quoted "~(y"
+  node quoted "~(k"
+    node "=(z"
+    node quoted "~(z"
+  node "w)"
 ```
 
 ```example from-json J8 J11 J15 J21

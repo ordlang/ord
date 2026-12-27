@@ -32,7 +32,9 @@ A query looks like the node lines it matches.
 | `@Acme Corp` | the node itself; in `$query(text, under)`, when it or one of its mirrors is under `under` (M65) |
 | `[key:: value]` | with a `key` value equal to the text, ignoring case: `[client:: acme]`, `[due:: 2026-10-10]`. A calculated or computed field's value counts: `[total:: 2050]`. Compare with a formula: `=(total > 1000)` |
 | `=(expr)` | where the JSONata formula is true for the node |
-| `word`, `"two words"` | whose label contains it, ignoring case |
+| `word`, `"two words"` | whose label contains it, ignoring case, or else its ID, a type, a tag, or a field's key or value. A label with a template also by its result: `"Goal 2"` finds `<<Goal {n}>>` with `n:: 2` |
+| `jour*`, `*notes` | with one of those texts matching whole, `*` standing for any characters |
+| `^word`, `^journal*` | by its ID only |
 
 - **Combining.** A space means and, `|` or, parentheses group, and `!` negates a term or group: `+task (#red | #blue) ![x] ![[Erik]]`.
 - **Mirrors.** A query matches a node in its own place, never a mirror, so a node mirrored in three places is one result.
@@ -142,7 +144,7 @@ Launch chat
 ## Writing searches well
 
 - Put the search where the user will look for it: a project node, the workspace file, or today's date node for a quick `?`.
-- Prefer types, tags and states over words; words only search labels.
+- Prefer types, tags and states over words; a word also matches IDs, types, tags, and field keys and values, so it finds more than you may mean.
 - Use `![x]` for "not done": it also covers custom states based on done.
 - When a filter repeats, make it a calculated field on the type (`late:: =(…)`) and query `=(late)`.
 - Don't write results, counts or dates computed from the query into the file.
