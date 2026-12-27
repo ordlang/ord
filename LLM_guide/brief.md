@@ -138,7 +138,7 @@ Ord maps to JSON and back. What is under a node in Ord is under its label in JSO
 | `_json:: 5`, as a file's only line | `5` |
 
 - A node's array holds its fields first, as one object, then its child lines. A line is always a string. A field value that is a number, a boolean or a lowercase `null` is one in JSON, so quote it to keep it text: `code:: "6"`, `code:: "null"`.
-- Writing Ord from JSON: a field's prose items, three words or more or ending with `.`, `!` or `?`, go on lines under the field; other items go inline. Write `[]` and `{}` as they are, and `null` as `key::`.
+- Writing Ord from JSON: a field's prose items, three words or more or ending with `.`, `!` or `?`, go on lines under the field; other items go inline. Write `[]` and `{}` as they are, and `null` as `key::`. Quote a text that starts with `=(` or `~(` and never closes, `a:: "=(x"`, or it can take in the lines after it.
 - `"_ord": "fields"` or `"_ord": "node"` in JSON says how to read `{"x": [...]}` where it could be either. Tools add it only where needed; it is never an Ord field.
 
 ## Turning syntax off
