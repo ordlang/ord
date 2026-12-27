@@ -220,6 +220,7 @@ Anna,anna@x.se
 - **V23.** A tool that converts a CSV file to a text file writes the model that section 3 reads (Spec, section 10), with these changes:
   - A row whose `_parent` cell has one item, the `_id` of one other row of the file, is written under that row, after its field lines and the rows written under it before, and its `_parent` field is left out. Rows in a loop of such cells (M15), and rows whose `_parent` names anything else, stay where they are and keep the field.
   - The fields that V20 writes from the label are written back in it, and left out as fields: a `_state` that is a built-in state (M26) as its marker at its start, after any list marker (L16): `new` as `[ ]`, `in-progress` as `[-]`, `waiting` as `[?]` and `done` as `[x]`; `_types` items that are names (L3) as `+type`; `_tags` items as `#tag`, or `[#tag]` when they aren't names (L29); and an `_id` that is a name as `^id`, in that order, after the label, each with a space before it. Inline fields come back as field lines.
+  - An unquoted item in a field that is one formula (L12, L32) with line endings inside gets `\n` for each `\r\n`, and, when a writer doesn't write it as its lines (C52), parentheses around its expression, as few as make it one that is: `=$sum(…)` over several lines becomes `=($sum(…))`. So it stays a formula, where C26 would write it in quotes, as text. An item stays as it is when no parentheses do that, or when the field's items wouldn't read back the same, as after an item such as `=(a`, whose parenthesis stays open. A template (L36) stays as it is too.
 
 ```example csv-to-ord V23
 _id,_label,_state,_types,_tags,_parent,due
@@ -238,6 +239,32 @@ Acme ^acme
 [?] Reply
 Lone
 →_parent:: elsewhere
+```
+
+```example csv-to-ord V23 C52
+_label,total,note
+Inv,"=$sum(
+[1;
+
+2]
+); 4","= see
+below"
+Two,"=(1 +
+2)","~$f(
+1)"
+.
+Inv
+→total:: =($sum(
+→[1;
+→
+→2]
+→)); 4
+→note:: "= see\nbelow"
+Two
+→total:: =(1 +
+→2)
+→note:: ~($f(
+→1))
 ```
 
 ## 6. Shapes compared
