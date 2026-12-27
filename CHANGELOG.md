@@ -18,6 +18,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### Semantics
 
+- M62: a word in a query, with or without `*`, and `[_name:: value]` find a label with formulas, such as a template, by its **name with their results** as well as by what is written: `"Goal 2"`, `goal*2` and `[_name:: Goal 2]` match `<<Goal {n}>>` with `n:: 2`. Only the pattern with `*` was said to match the name (M23), and what a word without one matched wasn't. LLM guide: GUIDE.md.
 - M93: `$seq` in a one-time formula counts each type and field on its own within a run, as the tests in Appendix A already show. LLM guide: no change.
 - M20, M85, M93, M37, M51: a one-time formula for a node's ID, `^~expr` or `_id:: ~expr`, is no ID until its result is written, and is no `M20.3`. The result must be a name that no other node has as its ID; any other, an empty one included, stays with an error, where a field's `_id:: ~expr` was written whatever it gave. It comes before a type's `_id` formula, and a content template keeps it, so each copy gets an ID of its own. CSV mapping V19: a node with nodes under it gets its made-up ID in place of such a formula. Appendix A: new tests.
 
