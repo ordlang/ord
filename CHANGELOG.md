@@ -48,6 +48,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - E15: a hold zooms in on a chat's message after 0.8 seconds, not after a second. LLM guide: no change.
 - E15: a reply in a chat starts with a swipe to the right on a message's bubble, not to the left, and not with one that starts beside the bubble. LLM guide: no change.
 - E15: the selected message in a chat shows its reply button, by touch too, and a click on a reply button answers also while a message is selected. LLM guide: no change.
+- E15: picking an emoji in a chat's reaction panel that is one's own on the message already takes it away, as a tap on it at the bubble does. Before, nothing was written. LLM guide: no change.
 - E16: a board's card held for 0.8 seconds, by a finger or the mouse, is zoomed in on, also on a search's board. LLM guide: no change.
 - E11, E14: on a phone, only a board covers the whole screen. A search, a list and a chat leave a strip of the editor at the left and have no close button. LLM guide: no change.
 - E14: a chat's bubbles show **no fields**, written or calculated, and no results of formulas in them. A message with fields that aren't the chat's own ends with a faint symbol of a bulleted list. LLM guide: no change.
