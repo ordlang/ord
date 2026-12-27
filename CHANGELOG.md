@@ -59,6 +59,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - E15: on a touch screen, a swipe down on a chat's message field closes the keyboard, from 60 pixels. LLM guide: no change.
 - E15: a hold zooms in on a chat's message after 0.8 seconds, not after a second. LLM guide: no change.
 - E15: a reply in a chat starts with a swipe to the right on a message's bubble, not to the left, and not with one that starts beside the bubble. LLM guide: no change.
+- E14: in a chat with senders' circles, messages to the left without a `user` have an empty circle, not only the room for one. LLM guide: no change.
 - E15: the selected message in a chat shows its reply button, by touch too, and a click on a reply button answers also while a message is selected. LLM guide: no change.
 - E15: picking an emoji in a chat's reaction panel that is one's own on the message already takes it away, as a tap on it at the bubble does. Before, nothing was written. LLM guide: no change.
 - E15: a chat's reaction panel marks the emojis that the user has given the message already. LLM guide: no change.
