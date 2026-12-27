@@ -50,6 +50,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - E15: the selected message in a chat shows its reply button, by touch too, and a click on a reply button answers also while a message is selected. LLM guide: no change.
 - E15: picking an emoji in a chat's reaction panel that is one's own on the message already takes it away, as a tap on it at the bubble does. Before, nothing was written. LLM guide: no change.
 - E16: a board's card held for 0.8 seconds, by a finger or the mouse, is zoomed in on, also on a search's board. LLM guide: no change.
+- E16: a board's card whose node has fields that the card doesn't show, also on a search's board, has the faint symbol a chat's message has. LLM guide: no change.
 - E11, E14: on a phone, only a board covers the whole screen. A search, a list and a chat leave a strip of the editor at the left and have no close button. LLM guide: no change.
 - E14: a chat's bubbles show **no fields**, written or calculated, and no results of formulas in them. A message with fields that aren't the chat's own ends with a faint symbol of a bulleted list. LLM guide: no change.
 - M89: a pin's path that starts with `/` starts at the workspace's root, as a mirror's does (M48), so `/work/plan.ord` pins the same file as `./work/plan.ord` and `work/plan.ord`. `M89.3` is for one that names nothing in the workspace, or a folder without its `/`, not for the leading `/`. Pins without it mean what they did. LLM guide: the pins line in GUIDE.md says it.
