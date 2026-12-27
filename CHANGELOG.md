@@ -44,7 +44,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - E11, E16, new (section 2): how the **board** looks, and how its cards are opened, moved and added, as the editor already does.
 - E11: on a board grouped by a field, a card whose value links to the same node as one of the field's options, written another way, is in the option's column. LLM guide: no change.
 - E14, E15, new (section 2): how the **chat** looks, and how messages are sent, answered, reacted to and zoomed into. A message's time shows only while the message is selected, by a tap or click on it. A reaction is one's own, once per emoji, and a tap on one takes only one's own away, or adds it to those of others. LLM guide: no change.
-- E15: on a touch screen, a swipe down on a chat's message field closes the keyboard. LLM guide: no change.
+- E15: on a touch screen, a swipe down on a chat's message field closes the keyboard, from 60 pixels. LLM guide: no change.
 - E15: a hold zooms in on a chat's message after 0.8 seconds, not after a second. LLM guide: no change.
 - E15: a reply in a chat starts with a swipe to the right on a message's bubble, not to the left, and not with one that starts beside the bubble. LLM guide: no change.
 - E15: the selected message in a chat shows its reply button, by touch too, and a click on a reply button answers also while a message is selected. LLM guide: no change.
