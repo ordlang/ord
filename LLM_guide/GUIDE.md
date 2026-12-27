@@ -161,7 +161,7 @@ Full rules and functions: [references/formulas.md](references/formulas.md).
 
 ## Searches in brief
 
-A query looks like the node lines it matches: `+task`, `#urgent`, `[ ]`, `[[Acme Corp]]`, `[due:: 2026-10-10]`, `=(late)`, plain words (`jour*` for what starts with `jour`, `^date*` for IDs only). Space is and, `|` or, `!` not, parentheses group.
+A query looks like the node lines it matches: `+task`, `#urgent`, `[ ]`, `[[Acme Corp]]`, `[due:: 2026-10-10]`, `=(late)`, plain words (`jour*` for what starts with `jour`, `^date*` for IDs only). Words and `[_name:: …]` find a label with a template by its result as well as by what is written: `"Goal 2"` and `goal*2` find `<<Goal {n}>>` with `n:: 2`. Space is and, `|` or, `!` not, parentheses group.
 
 ```
 ? +task ![x]

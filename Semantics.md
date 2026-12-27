@@ -409,7 +409,7 @@ Tests in Appendix A cover each rule of this section.
 
 - **M60.** A node with the type `search` (M53) is a **search node**. It is written only as an inline search, `? query` ([Ord specification](Ord_Specification.md) L28): its query is what follows the `?`, on one line, and its other settings, the view settings (M64), are its field lines. A filter too long for the line is better a calculated field on a type (M87), queried as `=(late)`. `search` written as a type any other way, as `+search`, `[_types:: search]` or a `_types::` line, gives the node no type `search` and makes no search, with no problem; a `query` field line under a search node is not read, with no problem either. On any other node, `query::` is an ordinary field. A search has no label of its own (L28): where a name is needed, it is named by its query.
 - **M61.** A query is terms, joined by spaces for and, `|` for or, and grouped by parentheses; `!` before a term or group negates it. A term is `+type`, `#tag`, a state trigger, a link, a mirror term `@` and a reference (M65), a field `[key:: value]`, or `[key::]` with no value, which is the formula `=($exists(key))`, a formula `=(…)`, or a word, which matches a node's text (M62).
-- **M62.** A node matches `+type` when it has the type, `#tag` when it has the tag or a tag nested under it, ignoring letter case (`#project` matches `#project/apollo`), or, when a field of one of its types with `tags:: true` (M47) would take the tag, when that field's value is what the tag would give it (with `tags:: true` and `options:: +project` on `project`, `#LU` matches a task with `project:: LU` as well as one written `#LU`), `[x]` and the other triggers when its state or its base is that state, a link when one of its fields refers to the node it resolves to, `[key:: value]` when one of its `key` values equals the text, ignoring letter case, or, when the text is a value form (L21) other than `text` (L35), is a value of the same form with the same value: numbers as numbers, so `[n:: 1.5]` matches `n:: 1.50`, and datetimes as the same time, so `[at:: 2026-10-15T14:30]` matches `at:: 2026-10-15 14:30` (a datetime with an offset matches one with the same moment, one without an offset only one without), a computed field's (M39) and a calculated field's (M87) values included, as the text their results are written as (a node by its ID or name), a formula when its result is true, and a word when its label contains it, ignoring letter case, or else its ID, one of its types, one of its tags, or one of its fields' keys or values as written does, system fields other than `_tags` left out: `be086` matches `Mentions be086`, `Event ^BE086` and a node with `ref:: BE086`. A word written with `*`, outside quotes, is a pattern that one of these texts must match whole, each `*` standing for any characters, none too, ignoring letter case: `jour*` matches a label, ID, type, tag, key or value that starts with `jour`, `*notes` one that ends with `notes`, and a label also matches when its name (M23) does. A word written `^word` matches a node's ID only, and `^journal*` the nodes whose IDs start with `journal`; `^` alone is a word. A quoted word is literal: `"jo*"` holds a `*`. A search node's **result order**, without a `sort` setting (M64), is the nodes whose labels hold its words (not its `^` words) first, then the others, each in file order. `$query()` gives its nodes in file order (M76).
+- **M62.** A node matches `+type` when it has the type, `#tag` when it has the tag or a tag nested under it, ignoring letter case (`#project` matches `#project/apollo`), or, when a field of one of its types with `tags:: true` (M47) would take the tag, when that field's value is what the tag would give it (with `tags:: true` and `options:: +project` on `project`, `#LU` matches a task with `project:: LU` as well as one written `#LU`), `[x]` and the other triggers when its state or its base is that state, a link when one of its fields refers to the node it resolves to, `[key:: value]` when one of its `key` values equals the text, ignoring letter case, or, when the text is a value form (L21) other than `text` (L35), is a value of the same form with the same value: numbers as numbers, so `[n:: 1.5]` matches `n:: 1.50`, and datetimes as the same time, so `[at:: 2026-10-15T14:30]` matches `at:: 2026-10-15 14:30` (a datetime with an offset matches one with the same moment, one without an offset only one without), a computed field's (M39) and a calculated field's (M87) values included, as the text their results are written as (a node by its ID or name), a formula when its result is true, and a word when its label, as written or as its name with its formulas' results (M11, M23), contains it, ignoring letter case, or else its ID, one of its types, one of its tags, or one of its fields' keys or values as written does, system fields other than `_tags` left out: `be086` matches `Mentions be086`, `Event ^BE086` and a node with `ref:: BE086`. A word written with `*`, outside quotes, is a pattern that one of these texts must match whole, each `*` standing for any characters, none too, ignoring letter case: `jour*` matches a label, ID, type, tag, key or value that starts with `jour`, `*notes` one that ends with `notes`, and a label also matches when its name (M23) does, as written or with its formulas' results. So `login`, `"Fix login"`, `fix*login` and `[_name:: Fix login]` match `<<Fix {what}>>` with `what:: login`, and `[_name:: <<Fix {what}>>]` matches it too. A word written `^word` matches a node's ID only, and `^journal*` the nodes whose IDs start with `journal`; `^` alone is a word. A quoted word is literal: `"jo*"` holds a `*`. A search node's **result order**, without a `sort` setting (M64), is the nodes whose labels hold its words (not its `^` words) first, then the others, each in file order. `$query()` gives its nodes in file order (M76).
 - **M63.** Nodes tagged `archived` match only queries that name `#archived`.
 - **M64.** A search node's view settings are `view`, `fields`, `sort`, `group` and `footer`. What they show, and how, is implementation; what they hold is specified here. A `view` holds how the results are shown, such as `list`, `table`, `columns`, the groups side by side, or `calendar`. A `fields` setting holds the **columns**, one field line each under it, on its anonymous node (C13), in order: `key::` with no value is the field `key` of each result, a system field (M11) included, as `_label::` or `_state::`, and `key:: =expr` is a **template column** named `key`, the formula's result evaluated on each result (M41), shown and never written. A column's child lines are the implementation's own, and nothing in this spec reads them. Without `fields`, an editor chooses the columns, such as the label and the fields of the results' types. A `sort` holds conditions as items (C15), applied in turn, each a field key, then optionally `asc` or `desc` and then optionally `number` (or `num`), `text` or `date`; the defaults are `asc` and `text`. Text compares as people read it, ignoring letter case and with each run of digits as a number, so `30` comes before `120`, and `Item 9` before `Item 10`. A `group` holds a field key; the results are grouped by its value. `sort` and `group` can also be field lines under the search's first `view` line, whatever its value, as a view of a node has them (M100); each counts there only when the search has none with a value of its own. `view`, `fields` and `footer` are only the search's own field lines. A `footer` holds `=expr`, evaluated with the list of the results' nodes as `$`, and is shown with the results, and with each group's; nothing else reads it, and it is never written into a file (M86).
 - **M65.** A query matches a node in its own place, never a mirror (M48), so a node mirrored in three places is one result. The term `@` and a reference, written as in a mirror line (L30) but with no space after `@`, matches the node the reference resolves to. A query is scoped by `$query(text, under)` (M76) to the nodes `under` owns, at any depth, and a node is in the scope when it or one of its mirrors is: a mirror owned by `under`, or by a node in the scope, puts its source in, so `$query("@anna", "Team")` finds `Anna` when `Team` holds `@ Anna`. A query has no terms of its own for a scope. A search node (M60) never matches a query: it is a query, not a result.
@@ -1728,6 +1728,44 @@ file "a.ord"
     type "search"
     result -> a.ord:13
   node "Bad" @25
+```
+
+```example graph M11 M23 M61 M62 M99
+--- a.ord
+<<Goal {n} +task>> #x
+	n:: 2
+Goal two
+<<{none}>>
+? "Goal 2"
+? goal*2
+? [_name:: goal 2]
+? [_name:: <<Goal {n} +task>>]
+? "goal {n"
+? goal* !"goal 2"
+.
+file "a.ord"
+  node "<<Goal {n} +task>> #x" @1
+    type "task"
+  node "Goal two" @3
+  node "<<{none}>>" @4
+  node "" @5
+    type "search"
+    result -> a.ord:1
+  node "" @6
+    type "search"
+    result -> a.ord:1
+  node "" @7
+    type "search"
+    result -> a.ord:1
+  node "" @8
+    type "search"
+    result -> a.ord:1
+  node "" @9
+    type "search"
+    result -> a.ord:1
+  node "" @10
+    type "search"
+    result -> a.ord:3
 ```
 
 ```example graph M64
