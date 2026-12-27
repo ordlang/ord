@@ -1,6 +1,6 @@
 # Ord diagnostics
 
-Every file reads; problems are diagnostics with a code, a severity and a position (C35 to C37). A code is the rule that gives it, so look it up in the Spec (C, L, F), Semantics (M) or CSV mapping (V). Codes with a `/`, such as `ord/outlier`, belong to an implementation.
+Every file reads; problems are diagnostics with a code, a severity and a position (C35 to C37). A code is the rule that gives it, so look it up in the Spec (C, L, F), Semantics (M), JSON mapping (J) or CSV mapping (V). Codes with a `/`, such as `ord/outlier`, belong to an implementation.
 
 Fix every error you caused. Fix warnings you caused unless the user wants the text as written.
 
@@ -9,6 +9,8 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | Code | Means | Usual fix |
 |---|---|---|
 | `C3.1`, `C3.2` | An odd whitespace character starts a line or touches `::` | Replace it with a space or tab |
+| `C9.1` | An indent has characters that add no level: spaces after tabs, tabs after spaces, or an odd space | Remove them, and check that the line has the parent you meant |
+| `C9.2` | A line is indented with spaces in a file that uses tabs, or the other way round | Indent it as the rest of the file |
 | `C29` | A block is never closed | Add the closing fence, as long as the opening one |
 | `C49` | Bytes that aren't UTF-8 | Re-save the file as UTF-8 |
 | `L8` | Two `^id` on one node line | Keep one |
@@ -36,6 +38,7 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `M22.3` | Text that is one node's ID and another's label; the ID wins | Use `[[^id]]` or `[["Label"]]` to say which |
 | `M23.1` | A label matches no node (of the field's types) | Fix the spelling, create the node, or reference by ID |
 | `M23.2` | A label matches several nodes | Reference by ID |
+| `M24.1` | A field has `reference:: false` and `options` that name a type; it is a reference field all the same | Remove `reference:: false`, or the `+type` option |
 | `M26` | A state that is neither built in nor defined by the node's types | Use a defined state or define it |
 | `M27.1`, `M28.1`, `M28.2` | A malformed custom state, a base that isn't built in, or a marker built in or used already | Fix the state's line under the type's `custom states` field |
 | `M27.2` | A value on a state's key line or on the `custom states` line, or a line under a state other than one `marker`, one `base` and `description`; it is ignored | Remove it, or move the value to `marker` or `base` |
@@ -49,7 +52,7 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `M44.1`, `M44.2` | A computed field is in, or depends on, a cycle | Break the cycle in the formulas, on the nodes and their types |
 | `M44.3` | A formula fails, e.g. a generator outside a `~` formula | Fix the formula |
 | `M46` | A value is none of the field's `options` | Use an option, or add it to `options` |
-| `M48.1` | A mirror's path names no file | Fix the path, relative to the file the mirror is in, with its extension |
+| `M48.1` | A mirror's path, or a path link, names no file | Fix the path: from the workspace's root when it starts with `/`, else relative to the file it is written in; a mirror's needs the extension |
 | `M50.1` | A mirror under its own source | Move or remove the mirror |
 | `M50.2` | Lines under a mirror | Move them into the source |
 | `M55.1` | Two `+_field` nodes for one key | Merge them |
@@ -59,6 +62,16 @@ Fix every error you caused. Fix warnings you caused unless the user wants the te
 | `M87.1` | A node writes a field its type calculates | Remove the line: the value is calculated |
 | `M87.2` | A calculated field's definition has a nested field, or a definition has a formula alone on a child line | Write the formula on the key's line; drop the nested field |
 | `M92` | A name or key of your own that starts with `_`, as `_due::`, `+_task`, `#_x` or `^_x` | Drop the `_`: it is only for system fields and system types |
+
+## JSON (JSON mapping)
+
+Given when converting to or from JSON.
+
+| Code | Means | Usual fix |
+|---|---|---|
+| `J19.1` | A `_json` field that isn't its file's only line, so it is an ordinary field | Remove the other lines, or rename the field |
+| `J25` | An Ord field `_ord` that would read back from JSON as a marker, not as a field | Rename the field |
+| `J28` | A JSON object has the same key twice; both are kept, a field line each | Remove or rename one, unless both are meant |
 
 ## CSV (CSV mapping)
 
