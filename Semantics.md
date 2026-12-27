@@ -343,7 +343,7 @@ Tests in Appendix A cover each rule of this section. The rules run from definiti
   	status:: open
   ```
 - **M84.** **A type definition edits its nodes.** A change to a type's field definitions is a change to its nodes, as an edit through a mirror is a change to its source (M48), except that it is written into each node's file. When a type gains a field definition, nested ones included, tools write it on each node of the type that doesn't have its key, as M37 does. When a field definition's `value` changes, tools rewrite the field on each node whose value is still the old one as written, ignoring spaces and tabs at either end, and leave it where the node writes another value: that node has changed it. A field definition renamed in place, its key changed and nothing else in the type's fields, renames the field on each node that has it, keeping the node's value. A field definition that is removed leaves its fields on the nodes as they are. A change reaches only the nodes the definition applies to (M36): on a node with a later type that defines the same key, the field is that type's, and stays as it is. A calculated field (M87) isn't written, so a change to its formula changes no file. When a `value` becomes a formula, tools remove the field from each node whose value is still the old one as written; a node that writes another value has the error `M87.1` until it is removed. When a formula becomes a plain value or none, tools write the field on each node as M37 does. When tools write these edits is the tool's ([Ord web editor](Ord_web_editor.md) E6).
-- **M46.** An `options` setting lists the values a field is meant to hold, as its items or as the labels of its node items without child lines (C13), in order. An item `+name` names a type instead, whose nodes the field refers to (M24); it is not an option. A value written for the field, other than a formula, on a node the definition applies to (M36), or the result of a calculated field (M87), that equals none of the options of the definition that applies (M36), ignoring letter case, is the warning `M46`, and the value stays. On a reference field such a value is a reference instead, and not the warning. Options say how a field is meant to be used, not its value type ([Ord web editor](Ord_web_editor.md) E5).
+- **M46.** An `options` setting lists the values a field is meant to hold, as its items or as the labels of its node items without child lines (C13), in order. An item `+name` names a type instead, whose nodes the field refers to (M24); it is not an option. A value written for the field, other than a formula, on a node the definition applies to (M36), or the result of a calculated field (M87), that equals none of the options of the definition that applies (M36), ignoring letter case, is the warning `M46`, and the value stays. For this warning, a link (Spec L10) or a mirror value (Spec L30) equals an option that is a link when both name the same node (M22), however each is written: with `options:: [[Part 1]]`, `[[Part 1]]`, `[[^p1]]` and `@Part 1` are that option when `^p1` is the ID of `Part 1`. Links that name two different nodes are never equal. Otherwise a link is compared by the text it names a node by: its label, or its ID without the `^` when it has no label. So `[[Gone]]`, which names no node, equals the option `[[Gone]]`, and so does the plain value `Gone`. On a reference field such a value is a reference instead, and not the warning. Options say how a field is meant to be used, not its value type ([Ord web editor](Ord_web_editor.md) E5).
 - **M47.** A `tags` setting of `true` (L27) lets the field's options (M46) be written as tags. On a node the definition applies to (M36), a tag that equals one of the options, ignoring letter case, is a value of that field instead, spelled as the option is, and the node doesn't have that tag: with `options:: bug; feature` and `tags:: true` on the `issue type` field, `Crash +issue #bug` has `issue type:: bug`. On other nodes the tag is a tag. An option is matched as written: `tech-debt` by `#tech-debt`, and `Tech Debt` by `[#Tech Debt]` (L29), never by `#tech-debt`. On a reference field (M24) whose `options` name types, a tag also names a node of those types, the value then referring to that node: first by its label as written, then by its name (M23), and last by its ID. On a reference field whose `options` name no type, `tags` lets only its other options be written as tags: a tag never names any node. With `options:: +project` and `tags:: true`, `#ord-notes` on a task refers to `Ord-notes +project ^abc123`, `#ord` to `Ord #new +project`, before a node whose ID is `ord`, and `[#Ord Notes]` (L29) to `Ord Notes +project`. A tag is matched only against what is written, never against a slug: `#ord-notes` doesn't name `Ord Notes +project`. When fields of two of a node's types take one tag, the last type's field has it (M36). The text stays as written.
 
 - **M39.** A formula (L12) can be written wherever a field's value goes, and is then a **formula item**: on a field line, alone or among other items (`total:: =(a + b)`, `tags:: draft; =(project._tags)`), in an inline field (`[total:: =(a + b)]`), or as a child line of a field line that holds only the formula and has no child lines of its own, which is the same item as the formula written on the field line:
@@ -1043,6 +1043,51 @@ file "a.ord"
     calc "score" "1"
 ! M46 a.ord:20:13
 ! M46 a.ord:21:9
+```
+
+```example graph M22 M46
+--- a.ord
+Part 1 ^p1
+Part 2 ^p2
+Task +_type
+	name:: task
+	fields::
+		part::
+			options:: [[Part 1]]; none
+A +task
+	part:: [[Part 1]]
+B +task
+	part:: [[^p1]]; none
+C +task
+	part:: Part 1
+D +task
+	part:: [[Part 2]]
+E +task
+	part:: [[Part 1^p2]]
+.
+file "a.ord"
+  node "Part 1" @1
+    id "p1"
+  node "Part 2" @2
+    id "p2"
+  node "Task" @3
+    type "_type"
+  node "A" @8
+    type "task"
+    ref "part" -> a.ord:1
+  node "B" @10
+    type "task"
+    ref "part" -> a.ord:1
+  node "C" @12
+    type "task"
+  node "D" @14
+    type "task"
+    ref "part" -> a.ord:2
+  node "E" @16
+    type "task"
+    ref "part" -> a.ord:2
+! M46 a.ord:15:9
+! M46 a.ord:17:9
 ```
 
 ```example graph M40 M87
