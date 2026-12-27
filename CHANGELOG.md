@@ -72,6 +72,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - E13, new (section 2): how the editor draws and changes a **checkbox that is a field's value** (L37), and what `[` writes where a field line has no value yet.
 - E13: a tap or click on a field's checkbox takes it from `[ ]` to `[y]`, `[n]` and back, drawn blue, green and red, where it went in the order a node's checkbox goes. Any other marker, such as `[x]`, goes to `[ ]`. LLM guide: checkboxes as values in GUIDE.md.
 - M96, E12: the new workspace setting `upload` names the folder added files are stored in: from the workspace's root, as `/pictures`, or with `./` from the note's folder, linked as `./login-page.png`. Without it they go in `/files/`, as before.
+- E11: every view with a group picker offers grouping by **tags and types**, also when no node there has any. LLM guide: the `group` setting in queries.md.
 - E11: a node's **list can be ungrouped**: with an empty `group::` under its `view::` line it shows the node's child nodes with no headings. LLM guide: Views of other nodes in queries.md.
 
 ### LLM guide
