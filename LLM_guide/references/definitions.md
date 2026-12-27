@@ -148,7 +148,7 @@ Every node can have these (M11). They can't be defined again (`M55.2`), and any 
 | `_parent` | `P` | Its owner | By indentation, or a `_parent` cell in CSV |
 | `_children` | `C` | The nodes it owns, in order | By indentation; a `_children` cell in CSV is ignored (`M14.3`) |
 | `_file` | `F` | The path of its file in the workspace | Can't be written (`M11.2`) |
-| `_backlinks` | `B` | The nodes that refer to it, by the key of the field that refers: `_backlinks.project`, and `_backlinks.references` for links and `_backlinks.mirrors` for mirrors | Can't be written |
+| `_backlinks` | `B` | The nodes that refer to it, by the key of the field that refers: `_backlinks.project`, and `_backlinks.references` for links and `_backlinks.mirrors` for mirrors | Can't be written (`M11.3`) |
 | `_json` | | The JSON value a whole file is | `_json:: 5` as the file's only line (JSON mapping J19) |
 
 A node has at most one `_label`, `_id`, `_state` and `_mirror` (`M10`). The marks can also be written as fields, as `_types:: task` or `[_id:: i42]`.
