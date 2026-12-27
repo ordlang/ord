@@ -44,6 +44,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### CSV mapping
 - V23: converting a CSV file to text keeps a **formula over several lines** a formula. Only `=(…)` and `~(…)` can run over lines in text (C52), so one such as `=$sum(…)` gets parentheses around its expression, `=($sum(…))`, and its line endings become `\n`; it was written in quotes, as text. A new test. LLM guide: Converting in csv.md.
+- V23, V14: an item or label with a **parenthesis left open**, such as the cell `=(a`, is quoted when a CSV file is converted to text, so it doesn't take in the lines after it up to a `)` (C52). An item that would take in the one after it in its cell, as `=(a` before `b)`, is quoted when CSV is written. A new test. LLM guide: Converting in csv.md.
 
 ### Ord web editor
 
