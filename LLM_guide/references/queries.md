@@ -85,6 +85,33 @@ View settings (Semantics M64); how they look is up to the editor:
 
 `view:: list`, `board` (cards in columns), `columns` (the nodes themselves in columns) or `chat` on a node that is no search, or as a root field of a file, shows its children that way; settings go under the `view::` line. An unknown value is ignored. `board` and `chat` are no views of a search.
 
+What the cards of a board show is set under `view::` too, each with a field's key or `=expr`:
+
+```
+Sprint
+	view:: board
+		title:: _name
+		subtitle:: client
+		icon:: =(due < $date() ? "🔥" : icon)
+		meta:: due; owner
+		counter:: =(C ? $count(C[S="done"]) & "/" & $count(C))
+	To do
+		Write the launch post +task #site
+			client:: [[Acme Corp]]
+			due:: 2026-12-28
+			owner:: Anna
+```
+
+| Setting | Shows | Without it |
+|---|---|---|
+| `title` | the main text | `_name`, the label without its last tags |
+| `subtitle` | a line under the title | nothing |
+| `icon` | an emoji, or one or two characters | the node's own `icon` field |
+| `meta` | short values without their names, several with `;` | the types, and the tags the title leaves out |
+| `counter` | a number or short value | `_children`, how many child nodes |
+
+Write only those that differ from what shows without them. An empty one, `meta::`, shows nothing. `fields::` under `view::` adds fields with their names. They do nothing on `columns`, `chat` or a search.
+
 In a chat, each child node is a message, in file order, with no fields needed:
 
 ```
