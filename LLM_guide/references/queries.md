@@ -52,7 +52,7 @@ View settings (Semantics M64); how they look is up to the editor:
 | `view` | `table`, `list`, `columns` (the groups side by side) or `calendar`; not `board`, which is only for other nodes |
 | `fields` | one child field line per field shown (below) |
 | `sort` | conditions separated by `;`, each `field <asc|desc> <number|num|text|date>`, asc and text by default, text comparing digits as numbers (`30` before `120`): `sort:: flow; due desc date` |
-| `group` | a field to group by: `group:: project`, or `_state`, `_tags` or `_types` |
+| `group` | a field to group by: `group:: project`, or `_state`, `_tags` or `_types`. A result with several values is in the group of each |
 | `footer` | `=expr` over the results, with their nodes as `$`: `=($sum(hours))`. Shown with each group or column |
 
 `sort` and `group` may also go under the `view::` line, as on a board of a node (M100). The search's own `sort::` or `group::` line comes first, so write each in one place only. `fields` and `footer` always go on the search's own lines:
