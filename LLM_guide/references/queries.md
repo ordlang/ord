@@ -47,17 +47,17 @@ View settings (Semantics M64); how they look is up to the editor:
 
 | Setting | Value |
 |---|---|
-| `view` | `table`, `list`, `board` or `calendar` |
+| `view` | `table`, `list`, `columns` (the groups side by side) or `calendar`; not `board`, which is only for other nodes |
 | `fields` | one child field line per field shown (below) |
 | `sort` | conditions separated by `;`, each `field <asc|desc> <number|num|text|date>`, asc and text by default, text comparing digits as numbers (`30` before `120`): `sort:: flow; due desc date` |
 | `group` | a field to group by: `group:: project` |
-| `footer` | `=expr` over the results, with their nodes as `$`: `=($sum(hours))`. Shown with each group, or board column |
+| `footer` | `=expr` over the results, with their nodes as `$`: `=($sum(hours))`. Shown with each group or column |
 
 `sort` and `group` may also go under the `view::` line, as on a board of a node (M100). The search's own `sort::` or `group::` line comes first, so write each in one place only. `fields` and `footer` always go on the search's own lines:
 
 ```
 ? +task ![x]
-	view:: board
+	view:: columns
 		group:: project
 		sort:: due
 	footer:: =($sum(hours))
@@ -83,7 +83,7 @@ View settings (Semantics M64); how they look is up to the editor:
 
 ## Views of other nodes (M100 to M103)
 
-`view:: list`, `board` or `chat` on a node that is no search, or as a root field of a file, shows its children that way; settings go under the `view::` line. An unknown value is ignored. `chat` is no view of a search.
+`view:: list`, `board` (cards in columns), `columns` (the nodes themselves in columns) or `chat` on a node that is no search, or as a root field of a file, shows its children that way; settings go under the `view::` line. An unknown value is ignored. `board` and `chat` are no views of a search.
 
 In a chat, each child node is a message, in file order, with no fields needed:
 
