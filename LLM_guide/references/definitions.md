@@ -143,7 +143,7 @@ Every node can have these (M11). They can't be defined again (`M55.2`), and any 
 | `_tags` | `G` | Its tags | `#urgent` |
 | `_reference` | | The nodes its links name | `[[Label]]` |
 | `_mirror` | | The node it is a mirror of | `@ Label` |
-| `_result` | `R` | The results of the formulas in its label | `<<{a} of {b}>>` as the label |
+| `_result` | `R` | The result of the template in its label | `<<{a} of {b}>>` as the label |
 | `_url` | | The URLs and paths in it | `https://…`, `/work/plan.ord` |
 | `_parent` | `P` | Its owner | By indentation, or a `_parent` cell in CSV |
 | `_children` | `C` | The nodes it owns, in order | By indentation; a `_children` cell in CSV is ignored (`M14.3`) |
