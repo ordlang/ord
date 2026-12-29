@@ -28,7 +28,7 @@ l1,timelog,Design work,i42,2026-10-20,3.5,
 - **New columns** go at the end of the header, with an empty cell in every existing row.
 - **Several values** in one cell are joined with `; `. A one-item list is `a;`.
 - **IDs are lazy.** A row needs an `_id` only when something refers to it or rows are under it.
-- **Quoting.** Quote a cell in `"…"` (doubling inner quotes) when it holds the delimiter, `"` or a line break. Write an item that holds `;` in Ord's `"` quotes, which CSV doubles: `"""x; y"""`.
+- **Quoting.** Quote a cell in `"…"` (doubling inner quotes) when it holds the delimiter, `"` or a line break. Write an item that holds `;` in Ord's `"` quotes, which CSV doubles: `"""x; y"""`. A value over several lines has real line breaks inside the CSV quotes, never `\n`, and needs no Ord quotes.
 - **Computed fields** are never columns.
 - **Delete means archive** when the user means "remove from views": add `archived` to the row's `_tags` cell.
 
