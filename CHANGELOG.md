@@ -51,6 +51,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 
 ### CSV mapping
 - V15: an edit of a CSV file keeps each **cell it doesn't change** as the file has it, with its spaces and quotes, so `a;b` isn't written as `a; b`, and the file's columns in their order, those without a name or without cells included. LLM guide: no change.
+- V15: an edit of a CSV file as Ord text also keeps the **label of a line it doesn't change**, with its forms, so `Send +task` isn't split into `_label` and `_types`, and the file's **rows in their order**, also where a row comes before its parent's. Before, every label with forms was split, and the rows came in the text's order. LLM guide: no change.
 - V23: converting a CSV file to text keeps a **formula over several lines** a formula. Only `=(…)` and `~(…)` can run over lines in text (C52), so one such as `=$sum(…)` gets parentheses around its expression, `=($sum(…))`, and its line endings become `\n`; it was written in quotes, as text. A new test. LLM guide: Converting in csv.md.
 - V23, V14: an item or label with a **parenthesis left open**, such as the cell `=(a`, is quoted when a CSV file is converted to text, so it doesn't take in the lines after it up to a `)` (C52). An item that would take in the one after it in its cell, as `=(a` before `b)`, is quoted when CSV is written. A new test. LLM guide: Converting in csv.md.
 
