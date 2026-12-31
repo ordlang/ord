@@ -64,6 +64,7 @@ From 0.4.0-draft, the specs in this repository share one version: the [Ord speci
 - E17, new (section 2): which **addresses** a tap or click on a link opens, by an allow list of schemes: the web, `mailto:`, `tel:` and similar. Any other, such as `javascript:`, is only copied. LLM guide: no change.
 - E11, E16: **columns**, on a search and on any other node: as a board, with the nodes drawn and edited as in the outline, and dragged by their grips.
 - E11: the head of a **board**, a list and columns, and a search's settings, have a menu to pick the fields that show, and on cards what each card setting (M100) shows. LLM guide: no change.
+- E18, new (section 6); E11: with **no file open**, the editor shows an empty background with tips. There is no scratch file any more. LLM guide: no change.
 - E11: how a **card** is laid out, with an icon, a subtitle, a meta line and a counter that the card settings (M100) fill. A card's types and last tags are under its title, not in it.
 - E11, E16, new (section 2): how the **board** looks, and how its cards are opened, moved and added, as the editor already does.
 - E11: on a board grouped by a field, a card whose value links to the same node as one of the field's options, written another way, is in the option's column. LLM guide: no change.
